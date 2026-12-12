@@ -361,7 +361,7 @@ textarea{white-space:pre-wrap!important;word-break:break-word!important}
 /* v44.6 - Tất cả NÚT vàng -> xám #8A8A8A cho đỡ chói. Chỉ nút, KHÔNG đụng: chữ giá, badge, thanh tiến trình, ô chọn màu vàng cho chữ (đó không phải nút) */
 .nut-tab-nhan.active,.nut-ba-cham-nhan-tin,.btn-vang,#nut-mo-link-phong-to,.hop-tuy-bien-ten .nut-kieu.active,.nut-doi-ma.dang-chon,#nut-luu-nhan-tu-do{background:#8A8A8A!important;color:#fff!important;border-color:#8A8A8A!important}
 button[style*="background:#FFD700"],a[style*="background:#FFD700"]{background:#8A8A8A!important;color:#fff!important;border-color:#8A8A8A!important}
-button[style*="background:none"][style*="color:#FFD700"]{color:#B0B0B0!important}
+button[style*="background:none"][style*="color:#FFD700"]{color:#FFD700!important}
 .nut-ba-cham-tab,.nut-ba-cham-bo-nho-tren{color:#B0B0B0!important}
 #khu-link-tong-hop{margin:10px 0 12px;background:#141414;border:1px solid #2a2a2a;border-radius:12px;padding:10px}
 #khu-link-tong-hop .tieu-de-link{color:#FFD700;font-size:13px;font-weight:700;margin:0 0 8px}
@@ -383,7 +383,7 @@ button[style*="background:none"][style*="color:#FFD700"]{color:#B0B0B0!important
 #hop-tuy-bien-ten{max-height:85vh!important;overflow-y:auto!important}
 body.la-chu .nut-cong-icon{display:inline-flex!important}
 
-#hop-hoi button[onclick="dongHopHoi(true)"]{color:#FFD700!important}
+#hop-hoi button[onclick*="dongHopHoi(true)"]{color:#FFD700!important}
 
 .nut-may-chup{display:none!important}
 .avatar-wrap{margin:62px 0 22px 12px!important;justify-content:flex-start!important}
@@ -527,10 +527,49 @@ body:not(.la-chu) #menu-bo-nho-tren{display:none!important}
 .hang-logo-nhan .ten-slogan-wrap{height:92px!important;max-height:92px!important}
 
 /* === Nut 3 cham menu chinh: dich len ngang voi nhan cua hang, chi dich doc === */
-.hang-logo-nhan .nut-ba-cham-dong{right:0!important;top:calc(50% - 12px)!important;transform:translateY(-50%)!important}
+.hang-logo-nhan .nut-ba-cham-dong{display:none!important;}
 
 /* === Bang admin (doi che do xem / edit): ngang hang voi nut 3 cham admin, lech sang phai, khoi de len logo === */
 .menu-admin-an{top:2px!important;left:34px!important;right:auto!important}
+
+#nut-luu-top-hop-nhan.nut-da-bam{background:#FFD700!important;color:#000!important;transform:scale(0.96)}
+#nut-xoa-sticker-nhan.nut-da-bam{background:#FF4444!important;color:#fff!important;transform:scale(0.96)}
+#nut-luu-top-hop-nhan,#nut-xoa-sticker-nhan{transition:all .15s ease}
+
+#toast-luu-xoa{position:fixed;top:60px;left:50%;transform:translateX(-50%);width:48px;height:48px;line-height:48px;text-align:center;border-radius:50%;background:#22C55E;color:#fff;font-size:28px;font-weight:700;z-index:99999;display:none;box-shadow:0 4px 18px rgba(0,0,0,.55)}
+#nut-luu-top-hop-nhan.nut-da-bam{background:#FFD700!important;color:#000!important;transform:scale(0.96)}
+#nut-xoa-sticker-nhan.nut-da-bam{background:#FF4444!important;color:#fff!important;transform:scale(0.96)}
+#nut-luu-top-hop-nhan:active{background:#FFD700!important;color:#000!important}
+#nut-xoa-sticker-nhan:active{background:#FF4444!important;color:#fff!important}
+
+/* Tất cả nút Lưu / Xóa đều sáng khi bấm */
+button:active{filter:brightness(1.5);transform:scale(0.97)}
+button.nut-da-bam{filter:brightness(1.5)!important;transform:scale(0.96)!important}
+
+.hop-tuy-bien-ten,.menu-dong,.menu-slide,.menu-home,.menu-icon,.menu-tab{overscroll-behavior:contain}
+
+/* Khóa cứng vuốt ngang trong menu - chỉ cho dọc */
+html,body{overflow-x:hidden!important;overscroll-behavior-x:none!important}
+body{touch-action:pan-y!important}
+.hop-tuy-bien-ten{touch-action:pan-y!important;overflow-x:hidden!important;overscroll-behavior-y:contain;overscroll-behavior-x:none}
+.hop-tuy-bien-ten input,.hop-tuy-bien-ten textarea{touch-action:pan-y!important}
+
+/* Thanh truot: cho keo ngang */
+.hop-tuy-bien-ten input[type=range], input[type=range], #thanh-kich-thuoc-sticker, #slider-mau-sang-toi{touch-action:pan-x!important;overflow:visible!important}
+#toast-luu-xoa{display:none!important;visibility:hidden!important}
+.hop-tuy-bien-ten{overscroll-behavior-y:auto!important;overscroll-behavior-x:none!important}
+
+/* FIX THANH PHONG - bo scale gay ket, noi cao, khoi phuc truot, chừa vuốt ngang */
+#hop-tuy-bien-ten #hang-phong-chu, #hang-phong-chu{ transform:none!important; width:100%!important; max-width:100%!important; display:flex!important; gap:8px!important; overflow-x:auto!important; overflow-y:hidden!important; padding:10px 4px 12px!important; margin:6px 0 10px!important; scrollbar-width:auto!important; -webkit-overflow-scrolling:touch!important; touch-action:pan-x!important; }
+#hang-phong-chu::-webkit-scrollbar{ height:8px!important; display:block!important; }
+#hang-phong-chu::-webkit-scrollbar-thumb{ background:#555!important; border-radius:4px!important; }
+#hang-phong-chu::-webkit-scrollbar-track{ background:#1A1A1A!important; }
+#hang-phong-chu .nut-phong-chu{ flex:0 0 auto!important; min-width:58px!important; min-height:48px!important; padding:10px 8px 8px!important; background:#222!important; border:1px solid #444!important; border-radius:8px!important; touch-action:pan-x!important; }
+#hang-phong-chu .nut-phong-chu .mau-phong{ font-size:14px!important; line-height:1.2!important; }
+#hop-link-gallery .ds-link-gal-x{ background:#3a1818!important; color:#FF4444!important; border:1px solid #6b2929!important; border-radius:6px!important; width:28px!important; height:28px!important; font-size:18px!important; font-weight:800!important; line-height:1!important; padding:0!important; flex-shrink:0!important; display:inline-flex!important; align-items:center!important; justify-content:center!important; }
+#hop-link-gallery .ds-link-gal-ba-cham, #hop-link-gallery .ds-link-gal-menu{ display:none!important; }
+#hop-link-gallery{ z-index:6900!important; }
+
 </style>
 <style>
 /* Thu nho 50% + goc tren phai cua anh - Gallery + Them san pham - SUA LOI DUOI CHE TREN */
@@ -574,14 +613,14 @@ body:not(.la-chu) #menu-bo-nho-tren{display:none!important}
 </head>
 
 
-<body>
+<body><div id="toast-luu-xoa"></div>
 <button type="button" class="nut-ba-cham-bo-nho-tren" onclick="event.stopPropagation();bamBaChamBoNhoTren(event)" aria-label="Thống kê bộ nhớ">•</button>
 <div id="menu-bo-nho-tren" class="menu-bo-nho-tren" onclick="event.stopPropagation()"><div class="bo-nho-ao-map"><div class="bo-nho-ao-tieu-de">BỘ NHỚ ẢO</div><div class="bo-nho-ao-thanh"><div class="bo-nho-ao-fill" id="bo-nho-ao-fill"></div></div><div class="bo-nho-ao-chu" id="bo-nho-ao-chu">Đang tính…</div></div><button type="button" onclick="xoaTatCaKhungVuongPhai()" style="color:#FF6B6B">Xóa tất cả ảnh SP Mới</button></div>
-<div class="nhan-tin-wrap"><button class="nut-nhan-tin" onclick="moLinkNhanTin()">Nhắn tin</button><button class="nut-ba-cham-nhan-tin" onclick="event.stopPropagation();bamBaChamNhanTin(event)">⋮</button><div id="menu-nhan-tin" class="menu-nhan-tin"><button onclick="doiChiTietNhanTin()">Chi tiết liên hệ</button><button onclick="xoaLinkNhanTin()">Xóa</button></div></div>
+<div class="nhan-tin-wrap"><button class="nut-nhan-tin" onclick="moLinkNhanTin()">Nhắn tin</button><button class="nut-ba-cham-nhan-tin" onclick="event.stopPropagation();bamBaChamNhanTin(event)">⋮</button><div id="menu-nhan-tin" class="menu-nhan-tin"><button onclick="doiChiTietNhanTin()">Chi tiết liên hệ</button><button onclick="lamSangNut(this,'');xoaLinkNhanTin()">Xóa</button></div></div>
 
-<div class="hang-logo-nhan"><div class="avatar-wrap"><img id="avatar" class="avatar" alt="" onclick="if(laChu())bamNutAvatar(event)" onerror="this.removeAttribute('src')"><button type="button" class="nut-may-chup" onclick="event.stopPropagation();bamNutAvatar(event)">📷</button><span class="dau-cong-logo">+</span><div id="menu-avatar" class="menu-avatar"><button onclick="doiAnhDaiDien()">Đổi ảnh đại diện</button><button onclick="xoaAnhDaiDien()" style="color:#FF6B6B">Xóa</button></div><input type="file" id="file-avatar" accept="image/*" class="file-an"></div>
+<div class="hang-logo-nhan"><div class="avatar-wrap"><img id="avatar" class="avatar" alt="" onclick="if(laChu())bamBaChamTen(event)" onerror="this.removeAttribute('src')"><button type="button" class="nut-may-chup" onclick="event.stopPropagation();bamBaChamTen(event)">📷</button><span class="dau-cong-logo" onclick="event.stopPropagation();if(laChu())bamBaChamTen(event)" style="cursor:pointer;pointer-events:auto">+</span><div id="menu-avatar" class="menu-avatar"><button onclick="doiAnhDaiDien()">Đổi ảnh đại diện</button><button onclick="lamSangNut(this,'');xoaAnhDaiDien()" style="color:#FF6B6B">Xóa</button></div><input type="file" id="file-avatar" accept="image/*" class="file-an"></div>
 
-<div class="ten-slogan-wrap"><div class="dong-ten"><p class="name" id="ten-thuong-hieu">TÊN CỬA HÀNG</p></div><div class="dong-slogan"><p class="bio" id="slogan">Slogan</p></div></div><button class="nut-ba-cham-dong" onclick="bamBaChamTen(event)">⋮</button></div>
+<div id="sticker-nhan-wrap" style="display:none;position:absolute;left:calc(50% + 24px);right:auto;top:-14px;z-index:5;width:36px;height:36px;pointer-events:none;transform-origin:top left;"><img id="sticker-nhan-img" style="width:100%;height:100%;object-fit:contain;display:block;" alt=""></div><div class="ten-slogan-wrap"><div class="dong-ten"><p class="name" id="ten-thuong-hieu">TÊN CỬA HÀNG</p></div><div class="dong-slogan"><p class="bio" id="slogan">Slogan</p></div></div><button class="nut-ba-cham-dong" onclick="bamBaChamTen(event)" style="display:none!important">⋮</button></div>
 
 <div class="icon-row"><div id="danh-sach-icon-moi"></div></div>
 
@@ -658,8 +697,8 @@ body:not(.la-chu) #menu-bo-nho-tren{display:none!important}
 <input type="file" id="file-up-anh-goc" accept="image/*,video/*" multiple class="file-an">
 <input type="file" id="file-up-video-goc" accept="image/*,video/*" multiple class="file-an">
 
-<div id="hop-them-icon" class="hop"><p style="color:#fff;font-size:14px;margin:0 0 10px">Thêm liên kết</p><input id="o-link-icon-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" autocomplete="off"><button class="btn-vang" onclick="taiIconMoi()">Tải icon</button><input type="file" id="file-icon-moi" accept="image/*" class="file-an"><img id="xem-truoc-icon-moi" alt="" style="display:none;width:44px;height:44px;border-radius:50%;object-fit:cover;margin:0 auto 10px"><div style="display:flex;justify-content:flex-end;gap:12px"><button onclick="dongHopThemIcon()" style="background:#333;color:#fff">Hủy</button><button onclick="luuIconMoi()" style="background:#FFD700;color:#000;font-weight:700">OK</button></div></div>
-<div id="hop-them-the-home" class="hop"><p style="color:#fff;font-size:15px;font-weight:700;margin:0 0 12px">Thêm thẻ liên kết</p><input id="o-ten-the-home-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><input id="o-link-the-home-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" autocomplete="off"><button class="btn-vang" onclick="taiIconTheHome()">Tải icon - Up từ máy</button><input type="file" id="file-icon-the-home-moi" accept="image/*" class="file-an"><img id="xem-truoc-icon-the-home" alt="" style="display:none;width:44px;height:44px;border-radius:12px;object-fit:cover;margin:0 auto 10px"><div style="display:flex;justify-content:flex-end;gap:12px"><button onclick="dongHopThemTheHome()" style="background:#333;color:#fff">Hủy</button><button onclick="luuTheHomeMoi()" style="background:#FFD700;color:#000;font-weight:700">OK - Thêm thẻ</button></div></div>
+<div id="hop-them-icon" class="hop"><p style="color:#fff;font-size:14px;margin:0 0 10px">Thêm liên kết</p><input id="o-link-icon-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" autocomplete="off"><button class="btn-vang" onclick="taiIconMoi()">Tải icon</button><input type="file" id="file-icon-moi" accept="image/*" class="file-an"><img id="xem-truoc-icon-moi" alt="" style="display:none;width:44px;height:44px;border-radius:50%;object-fit:cover;margin:0 auto 10px"><div style="display:flex;justify-content:flex-end;gap:12px"><button onclick="lamSangNut(this,'');luuIconMoi()" style="background:#FFD700;color:#000;font-weight:700">OK</button></div></div>
+<div id="hop-them-the-home" class="hop"><p style="color:#fff;font-size:15px;font-weight:700;margin:0 0 12px">Thêm thẻ liên kết</p><input id="o-ten-the-home-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><input id="o-link-the-home-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" autocomplete="off"><button class="btn-vang" onclick="taiIconTheHome()">Tải icon - Up từ máy</button><input type="file" id="file-icon-the-home-moi" accept="image/*" class="file-an"><img id="xem-truoc-icon-the-home" alt="" style="display:none;width:44px;height:44px;border-radius:12px;object-fit:cover;margin:0 auto 10px"><div style="display:flex;justify-content:flex-end;gap:12px"><button onclick="lamSangNut(this,'');luuTheHomeMoi()" style="background:#FFD700;color:#000;font-weight:700">OK - Thêm thẻ</button></div></div>
 
 <div id="hop-link-gallery" onclick="event.stopPropagation()">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px">
@@ -668,13 +707,13 @@ body:not(.la-chu) #menu-bo-nho-tren{display:none!important}
   </div>
   <div id="danh-sach-link-gal-hop" style="margin-bottom:8px"></div>
   <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:8px">
-    <button id="nut-xoa-tat-ca-link-gal" type="button" onclick="xoaTatCaLinkTheoNguon()" style="background:#2b2222;color:#FF9A9A;border:1px solid #5c2c2c;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700">Xóa tất cả</button>
-    <button onclick="dongQuanLyLinkCodinh()" style="background:#333;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:11px">Đóng</button>
-    <button id="nut-them-link-trong-hop" onclick="dongQuanLyLinkCodinh();moHopThemLinkTheoNguon()" style="background:#FFD700;color:#000;font-weight:700;border:none;padding:6px 12px;border-radius:8px;font-size:11px">＋ Thêm link</button>
+    <button id="nut-xoa-tat-ca-link-gal" type="button" onclick="lamSangNut(this,'');xoaTatCaLinkTheoNguon()" style="background:#2b2222;color:#FF9A9A;border:1px solid #5c2c2c;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700">Xóa tất cả</button>
+    
+    <button id="nut-them-link-trong-hop" onclick="lamSangNut(this,'');moHopThemLinkTheoNguon()" style="background:#FFD700;color:#000;font-weight:700;border:none;padding:6px 12px;border-radius:8px;font-size:11px">＋ Thêm link</button>
   </div>
 </div>
 
-<div id="hop-phong-to-anh" onclick="dongPhongToAnh()">
+<div id="hop-phong-to-anh" onclick="if(window._tapLaVuot) return; dongPhongToAnh()">
   <img id="anh-phong-to" src="" alt="" onclick="event.stopPropagation()">
   <video id="video-phong-to" controls playsinline onclick="event.stopPropagation()"></video>
   <div id="khung-link-phong-to" onclick="event.stopPropagation()" style="display:none;position:relative;z-index:6001;width:min(92vw,440px);background:#141414;border:1px solid #333;border-radius:16px;padding:18px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.85)">
@@ -719,7 +758,7 @@ body:not(.la-chu) #menu-bo-nho-tren{display:none!important}
 </div>
 
 <div id="hop-tuy-bien-ten" class="hop-tuy-bien-ten" onclick="event.stopPropagation()">
-  <div style="display:flex;justify-content:flex-end;margin:0 0 8px"><button type="button" id="nut-luu-top-hop-nhan" onclick="luuTenTuDo()">Lưu</button></div>
+  <div style="display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:6px 0 10px;min-height:64px"><button type="button" onclick="doiAnhDaiDien()" style="width:56px;height:56px;border-radius:50%;border:1px dashed rgba(255,255,255,0.45);background:#222;color:#FFD700;font-size:30px;line-height:1;flex-shrink:0;cursor:pointer" title="Thêm Avatar">+</button><button type="button" onclick="lamSangNut(this,'');xoaAnhDaiDien()" style="flex:1;text-align:center;background:transparent;border:none;color:#FF9A9A;font-size:14px;font-weight:600;cursor:pointer">Xóa Avatar</button><button type="button" id="nut-luu-top-hop-nhan" onclick="lamSangNut(this,'');luuTenTuDo()">Lưu</button></div>
   
   <div class="nhom-tab-nhan">
     <button type="button" id="tab-sua-ten" class="nut-tab-nhan active" onclick="chuyenMucSuaNhan('ten')">Nhãn cửa hàng</button>
@@ -727,17 +766,17 @@ body:not(.la-chu) #menu-bo-nho-tren{display:none!important}
   </div>
   <div id="khung-o-nhap-ten" style="position:relative"><textarea id="o-ten-tu-do" placeholder="" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" oninput="capNhatXemTruocTenTuDo()" style="text-transform:none;white-space:pre-wrap;word-break:break-word;padding-right:34px"></textarea><button type="button" id="nut-mau-trong-o-nhap" onclick="moMenuMauTuDo(event)" title="Màu" style="position:absolute;top:12px;right:10px;width:18px;height:18px;padding:0;border:2px solid #888;border-radius:50%;background:#FFFFFF;cursor:pointer;z-index:2"></button></div>
   <div id="hang-phong-chu" class="hang-phong-chu"></div>
-  <div id="khu-tieu-de-hop-nhat" onclick="event.stopPropagation()" style="display:flex;flex-direction:column;gap:8px;margin:2px 0 10px">
-<div id="khung-o-nhap-sp-moi" style="position:relative"><input id="o-tieu-de-vuong" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" oninput="luuTieuDeVuongTuInput(this)" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:16px;text-align:center"></div><input id="o-ten-home" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" oninput="luuTenHomeTuInput(this)" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:16px;text-align:left"><input id="o-ten-shop" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" oninput="luuTenShopTuInput(this)" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:16px;text-align:left"></div>
+  <div id="khu-tieu-de-hop-nhat" onclick="event.stopPropagation()" style="display:flex;flex-direction:column;gap:8px;margin:2px 0 10px"><div style="display:flex;gap:6px"><input id="o-ten-home" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Home" oninput="luuTenHomeTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"><input id="o-ten-shop" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Shop" oninput="luuTenShopTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"><div id="khung-o-nhap-sp-moi" style="flex:1;min-width:0;display:flex"><input id="o-tieu-de-vuong" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Tiêu đề" oninput="luuTieuDeVuongTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"></div></div></div>
   <div id="khu-link-tong-hop">
-    <div id="danh-sach-link-tong-hop"></div>
-    <button type="button" id="btn-them-link-tong-hop" onclick="themLinkTongHop()">+ Thêm link (0/10)</button>
-  </div>
+    <button type="button" id="btn-danh-sach-link-nhan" onclick="moDanhSachLinkNhan()" style="width:100%;background:#2b2b2b;color:#fff;border:1px solid #444;border-radius:8px;padding:9px;font-size:12px;font-weight:700;text-align:left">🔗 Danh sách link (<span id="so-link-nhan">0</span>/10)</button>
+    <div id="danh-sach-link-tong-hop" style="display:none"></div>
+    <button type="button" id="btn-them-link-tong-hop" onclick="themLinkTongHop()" style="display:none">+ Thêm link (0/10)</button>
+  </div><div id="khu-sticker-nhan" style="margin-top:10px;border-top:1px solid #333;padding-top:10px;"><p style="color:#fff;font-size:13px;font-weight:700;margin:0 0 8px">Sticker nhãn</p><div style="display:flex;gap:8px"><button type="button" onclick="chonStickerNhan()" style="flex:1;background:#2b2b2b;color:#fff;border:none;border-radius:8px;padding:8px;font-size:12px">+ Gắn PNG</button><button type="button" id="nut-xoa-sticker-nhan" onclick="xoaStickerNhan();lamSangNut(this,'')" style="background:#2b2b2b;color:#FF9A9A;border:none;border-radius:8px;padding:8px 12px;font-size:12px">Xóa</button></div><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="color:#bbb;font-size:12px;white-space:nowrap">Kích thước</span><input id="thanh-kich-thuoc-sticker" type="range" min="20" max="140" value="36" oninput="datKichThuocStickerNhan(this.value)" style="flex:1"></div><input type="file" id="file-sticker-nhan" accept="image/png,.png" class="file-an" onchange="luuStickerNhan(event)"></div>
 </div>
-<div id="hop-hoi"><p id="hop-hoi-tieu-de" style="color:#fff"></p><input id="hop-hoi-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><input id="hop-hoi-input-2" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" style="display:none;margin-top:8px"><textarea id="hop-hoi-textarea" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" style="display:none" placeholder=""></textarea><div id="hop-hoi-grip" class="hop-hoi-grip" style="display:none"></div><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="dongHopHoi(false)" style="background:none;border:none;color:#ccc">Hủy</button><button onclick="dongHopHoi(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
-<div id="hop-sp-lon" class="hop-lon"><p>⚙️ SP</p><label>Giá</label><input id="hop-sp-gia" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Tiêu đề</label><input id="hop-sp-tieude" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Chi tiết</label><textarea id="hop-sp-chitiet" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" placeholder=""></textarea><label>Link</label><input id="hop-sp-link" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="dongHopLonSP(false)" style="background:none;border:none;color:#ccc">Hủy</button><button onclick="dongHopLonSP(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
-<div id="hop-tn-lon" class="hop-lon"><p>⚙️ TN</p><label>Tiêu đề</label><input id="hop-tn-tieude" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Link</label><input id="hop-tn-link" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="dongHopLonTN(false)" style="background:none;border:none;color:#ccc">Hủy</button><button onclick="dongHopLonTN(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
-<div id="hop-goc-chup-lon" class="hop-lon"><p>⚙️ Góc chụp</p><div id="goc-chup-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"></div><div style="display:flex;gap:8px;margin-top:12px"><button onclick="themAnhGocChupBangLink()" style="flex:1;background:#333;color:#fff;border:none;border-radius:8px;padding:10px">Thêm bằng link</button><button onclick="xoaHetAnhGocChup()" style="flex:1;background:#333;color:#FF6B6B;border:none;border-radius:8px;padding:10px">Xóa</button></div><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="dongHopLonGocChup(false)" style="background:none;border:none;color:#ccc">Hủy</button><button onclick="dongHopLonGocChup(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
+<div id="hop-hoi"><p id="hop-hoi-tieu-de" style="color:#fff"></p><input id="hop-hoi-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><input id="hop-hoi-input-2" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" style="display:none;margin-top:8px"><textarea id="hop-hoi-textarea" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" style="display:none" placeholder=""></textarea><div id="hop-hoi-grip" class="hop-hoi-grip" style="display:none"></div><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopHoi(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
+<div id="hop-sp-lon" class="hop-lon"><p>⚙️ SP</p><label>Giá</label><input id="hop-sp-gia" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Tiêu đề</label><input id="hop-sp-tieude" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Chi tiết</label><textarea id="hop-sp-chitiet" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" placeholder=""></textarea><label>Link</label><input id="hop-sp-link" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopLonSP(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
+<div id="hop-tn-lon" class="hop-lon"><p>⚙️ TN</p><label>Tiêu đề</label><input id="hop-tn-tieude" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Link</label><input id="hop-tn-link" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopLonTN(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
+<div id="hop-goc-chup-lon" class="hop-lon"><p>⚙️ Góc chụp</p><div id="goc-chup-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"></div><div style="display:flex;gap:8px;margin-top:12px"><button onclick="themAnhGocChupBangLink()" style="flex:1;background:#333;color:#fff;border:none;border-radius:8px;padding:10px">Thêm bằng link</button><button onclick="lamSangNut(this,'');xoaHetAnhGocChup()" style="flex:1;background:#333;color:#FF6B6B;border:none;border-radius:8px;padding:10px">Xóa</button></div><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopLonGocChup(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
 
 <button id="nut-admin-an" class="nut-admin-an" onclick="event.stopPropagation();bamNutAdminAn(event)">⋮</button>
 
@@ -944,12 +983,12 @@ var hopHoiCb=null;
 var hopHoiLa2O=false;
 function hienHopHoiNhanTin(linkMacDinh,tenMacDinh,cb){var h=document.getElementById('hop-hoi');document.getElementById('hop-hoi-tieu-de').textContent='Cài đặt tin nhắn:';var inp=document.getElementById('hop-hoi-input');var inp2=document.getElementById('hop-hoi-input-2');var ta=document.getElementById('hop-hoi-textarea');var grip=document.getElementById('hop-hoi-grip');if(ta)ta.style.display='none';if(grip)grip.style.display='none';h.classList.remove('hop-hoi-rong');inp.style.display='block';inp.type='text';inp.placeholder='';inp.value=tenMacDinh||'';if(inp2){inp2.style.display='block';inp2.placeholder='';inp2.value=linkMacDinh||'';}h.style.display='block';inp.focus();hopHoiLa2O=true;hopHoiCb=function(v){if(v===null)cb(null);else cb({ten:inp.value,link:inp2?inp2.value:''});};}
 function hienHopHoi(tieuDe,macDinh,cb){var h=document.getElementById('hop-hoi');document.getElementById('hop-hoi-tieu-de').textContent=tieuDe;var inp=document.getElementById('hop-hoi-input');var ta=document.getElementById('hop-hoi-textarea');var grip=document.getElementById('hop-hoi-grip');var laChiTiet=/chi ti|mô tả|mo ta|ghi ch/i.test(tieuDe||'');if(laChiTiet&&ta){inp.style.display='none';ta.style.display='block';if(grip)grip.style.display='block';h.classList.add('hop-hoi-rong');ta.value=macDinh||'';h.style.display='block';ta.focus();}else{if(ta)ta.style.display='none';if(grip)grip.style.display='none';h.classList.remove('hop-hoi-rong');inp.style.display='block';if(/mật khẩu/i.test(tieuDe||'')){inp.type='password';inp.placeholder='';}else if(/tiêu đề/i.test(tieuDe||'')){inp.type='text';inp.placeholder='';}else{inp.type='text';inp.placeholder='';}inp.setAttribute('autocomplete','off');inp.value=macDinh||'';h.style.display='block';inp.focus();}hopHoiCb=cb}
-function dongHopHoi(ok){var h=document.getElementById('hop-hoi');var ta=document.getElementById('hop-hoi-textarea');var v='';if(ta&&ta.style.display!=='none'){v=ta.value;}else{v=document.getElementById('hop-hoi-input').value;}var inp2=document.getElementById('hop-hoi-input-2');if(inp2)inp2.style.display='none';var la2O=hopHoiLa2O;hopHoiLa2O=false;h.style.display='none';if(hopHoiCb)hopHoiCb(ok?v:null)}
+function dongHopHoi(ok, tuBamNgoai){var h=document.getElementById('hop-hoi');var ta=document.getElementById('hop-hoi-textarea');var v='';if(ta&&ta.style.display!=='none'){v=ta.value;}else{v=document.getElementById('hop-hoi-input').value;}var inp2=document.getElementById('hop-hoi-input-2');if(ok){ h.style.display='none'; if(inp2)inp2.style.display='none'; var cb=hopHoiCb; hopHoiCb=null; hopHoiLa2O=false; if(cb){ try{ cb(v); }catch(e){} } return; } if(!tuBamNgoai) return; if(inp2)inp2.style.display='none'; var la2O=hopHoiLa2O;hopHoiLa2O=false;h.style.display='none';if(hopHoiCb)hopHoiCb(null); hopHoiCb=null; }
 var hopLonSpCb=null, hopLonTnCb=null;
 function hienHopLonSP(gia,tieude,chitiet,link,cb){document.getElementById('hop-sp-gia').value=gia||'';document.getElementById('hop-sp-tieude').value=tieude||'';document.getElementById('hop-sp-chitiet').value=chitiet||'';document.getElementById('hop-sp-link').value=link||'';document.getElementById('hop-sp-lon').style.display='block';document.getElementById('hop-sp-gia').focus();hopLonSpCb=cb;}
-function dongHopLonSP(ok){var h=document.getElementById('hop-sp-lon');h.style.display='none';if(hopLonSpCb){if(ok){hopLonSpCb({gia:document.getElementById('hop-sp-gia').value, tieude:document.getElementById('hop-sp-tieude').value, chitiet:document.getElementById('hop-sp-chitiet').value, link:document.getElementById('hop-sp-link').value});}else{hopLonSpCb(null);} } hopLonSpCb=null;}
+function dongHopLonSP(ok, tuBamNgoai){var h=document.getElementById('hop-sp-lon');if(ok){ if(hopLonSpCb){ try{ hopLonSpCb({gia:document.getElementById('hop-sp-gia').value, tieude:document.getElementById('hop-sp-tieude').value, chitiet:document.getElementById('hop-sp-chitiet').value, link:document.getElementById('hop-sp-link').value}); }catch(e){} } hopLonSpCb=null; return; } if(!tuBamNgoai) return; h.style.display='none'; if(hopLonSpCb){ hopLonSpCb(null); } hopLonSpCb=null; }
 function hienHopLonTN(tieude,link,cb){document.getElementById('hop-tn-tieude').value=tieude||'';document.getElementById('hop-tn-link').value=link||'';document.getElementById('hop-tn-lon').style.display='block';document.getElementById('hop-tn-tieude').focus();hopLonTnCb=cb;}
-function dongHopLonTN(ok){var h=document.getElementById('hop-tn-lon');h.style.display='none';if(hopLonTnCb){if(ok){hopLonTnCb({tieude:document.getElementById('hop-tn-tieude').value, link:document.getElementById('hop-tn-link').value});}else{hopLonTnCb(null);} } hopLonTnCb=null;}
+function dongHopLonTN(ok, tuBamNgoai){var h=document.getElementById('hop-tn-lon');if(ok){ if(hopLonTnCb){ try{ hopLonTnCb({tieude:document.getElementById('hop-tn-tieude').value, link:document.getElementById('hop-tn-link').value}); }catch(e){} } hopLonTnCb=null; return; } if(!tuBamNgoai) return; h.style.display='none'; if(hopLonTnCb){ hopLonTnCb(null); } hopLonTnCb=null; }
 var hopLonGocChupDiv=null, hopLonGocChupVe=null, hopLonGocChupLuu=null, hopLonGocChupCb=null;
 function veGocChupGrid(){
   var grid=document.getElementById('goc-chup-grid'); if(!grid||!hopLonGocChupDiv) return;
@@ -990,7 +1029,7 @@ function xoaHetAnhGocChup(){
   hopLonGocChupDiv.dataset.anhPhu='[]'; veGocChupGrid(); if(hopLonGocChupVe) hopLonGocChupVe(); if(hopLonGocChupLuu) hopLonGocChupLuu();
 }
 function hienHopLonGocChup(div, veFn, luuFn, cb){ hopLonGocChupDiv=div; hopLonGocChupVe=veFn; hopLonGocChupLuu=luuFn; hopLonGocChupCb=cb; document.getElementById('hop-goc-chup-lon').style.display='block'; veGocChupGrid(); }
-function dongHopLonGocChup(ok){ document.getElementById('hop-goc-chup-lon').style.display='none'; if(hopLonGocChupCb){ hopLonGocChupCb(ok?true:null); } hopLonGocChupCb=null; }
+function dongHopLonGocChup(ok, tuBamNgoai){ if(ok){ if(hopLonGocChupCb){ try{ hopLonGocChupCb(true); }catch(e){} } hopLonGocChupCb=null; return; } if(!tuBamNgoai) return; document.getElementById('hop-goc-chup-lon').style.display='none'; if(hopLonGocChupCb){ hopLonGocChupCb(null); } hopLonGocChupCb=null; }
 
 
 
@@ -1121,11 +1160,11 @@ var linkNhanTin=getLS('nhan_tin');
 function moLinkNhanTin(){if(!linkNhanTin){if(laChu()){hienHopHoi('Chi tiết liên hệ:','',function(v){if(v!==null){linkNhanTin=(v||'').trim();setLS('nhan_tin',linkNhanTin);luuLenChoChung()}})}return}var u=linkNhanTin;if(u.indexOf('http')!==0)u='https://'+u;window.open(u,'_blank')}
 function bamBaChamNhanTin(e){if(e)e.stopPropagation();if(!laChu())return;var m=document.getElementById('menu-nhan-tin');if(!m)return;var d=m.style.display==='block';dongTatCaMenu();if(!d)m.style.display='block'}
 function doiChiTietNhanTin(){if(!laChu())return;hienHopHoi('Chi tiết liên hệ:',linkNhanTin,function(v){if(v!==null){linkNhanTin=(v||'').trim();setLS('nhan_tin',linkNhanTin);luuLenChoChung();var m=document.getElementById('menu-nhan-tin');if(m)m.style.display='none'}})}
-function xoaLinkNhanTin(){linkNhanTin='';setLS('nhan_tin','');luuLenChoChung();var m=document.getElementById('menu-nhan-tin');if(m)m.style.display='none'}
+function xoaLinkNhanTin(){linkNhanTin='';setLS('nhan_tin','');luuLenChoChung();}
 
 function bamNutAvatar(e){if(e)e.stopPropagation();if(!laChu())return;var m=document.getElementById('menu-avatar');if(!m)return;var d=m.style.display==='block';dongTatCaMenu();if(!d){m.style.display='block';m.style.zIndex='4500';}}
-function doiAnhDaiDien(){document.getElementById('menu-avatar').style.display='none';var inp=document.getElementById('file-avatar');inp.onchange=function(){var f=inp.files[0];if(!f)return;nenAnhFileThongMinh(f,function(dataUrl){var avEl=document.getElementById('avatar');if(avEl){avEl.src=dataUrl;avEl.style.visibility='visible';avEl.style.display='block';avEl.style.opacity='1';avEl.style.objectPosition='center center';}setLS('avatar',dataUrl);luuLenChoChung();inp.value=''})};inp.click()}
-function xoaAnhDaiDien(){document.getElementById('menu-avatar').style.display='none';var avEl=document.getElementById('avatar');if(avEl){avEl.removeAttribute('src');avEl.style.visibility='visible';avEl.style.opacity='0';}setLS('avatar','');luuLenChoChung()}
+function doiAnhDaiDien(){var inp=document.getElementById('file-avatar');inp.onchange=function(){var f=inp.files[0];if(!f)return;nenAnhFileThongMinh(f,function(dataUrl){var avEl=document.getElementById('avatar');if(avEl){avEl.src=dataUrl;avEl.style.visibility='visible';avEl.style.display='block';avEl.style.opacity='1';avEl.style.objectPosition='center center';}setLS('avatar',dataUrl);luuLenChoChung();inp.value=''})};inp.click()}
+function xoaAnhDaiDien(){var avEl=document.getElementById('avatar');if(avEl){avEl.removeAttribute('src');avEl.style.visibility='visible';avEl.style.opacity='0';}setLS('avatar','');luuLenChoChung()}
 
 function bamBaChamTen(e){if(e)e.stopPropagation();if(!laChu())return;dongTatCaMenu();moMenuChinhSuaNhan('ten');}
 function bamBaChamSlogan(e){if(e)e.stopPropagation();if(!laChu())return;var m=document.getElementById('menu-slogan');if(!m)return;var d=m.style.display==='block';dongTatCaMenu();if(!d){m.style.display='block';m.style.position='fixed';m.style.zIndex='5000';try{var btn=(e&&e.currentTarget)||e.target;var r=btn.getBoundingClientRect();m.style.top=(r.bottom+24)+'px';m.style.left='50%';m.style.transform='translateX(-50%)'}catch(err){m.style.top='255px';m.style.left='50%';m.style.transform='translateX(-50%)'}}}
@@ -1234,7 +1273,7 @@ function xemTruocMaMauTuDo(v){
 function luuMaMauTuDo(){
   var fin=tinhMauCuoiTuGoc();
   var val=rgbSangHex(fin.r,fin.g,fin.b);
-  chonMauTrongHop(val.toUpperCase()); dongMenuMauTuDo();
+  chonMauTrongHop(val.toUpperCase());
 }
 function layTrangThaiKieuHienTai(){
   return mucSuaNhanHienTai === 'slogan' ? trangThaiKieuSlogan : trangThaiKieuTen;
@@ -1496,14 +1535,12 @@ function luuTenTuDo(){
     setLS('mau_ten', mauTamTen);
     document.title = val.replace(/\n+/g,' ') + ' - Store';
   }
-  dongHopTuyBienTen();
-  var mt = document.getElementById('menu-ten');
-  if(mt) mt.style.display = 'none';
   luuLenChoChung();
 }
 
 /* ===== MENU TỔNG HỢP - LIÊN KẾT (tích hợp vào menu tên cửa hàng, cùng kho icons với hàng ngang trên cùng) ===== */
 function capNhatDanhSachLinkTongHop(){
+  try{ var cnt=document.querySelectorAll('#danh-sach-icon-moi .icon-item').length; var elCnt=document.getElementById('so-link-nhan'); if(elCnt) elCnt.textContent=cnt; var btnThem=document.getElementById('btn-them-link-tong-hop'); if(btnThem) btnThem.textContent='+ Thêm link ('+cnt+'/10)'; }catch(e){}
   var box=document.getElementById('danh-sach-link-tong-hop'); if(!box) return;
   var items=document.querySelectorAll('#danh-sach-icon-moi .icon-item');
   box.innerHTML='';
@@ -1889,7 +1926,7 @@ var iconMoiTam='';
 function moHopThemIcon(){if(!laChu())return;var h=document.getElementById('hop-them-icon');var inp=document.getElementById('o-link-icon-moi');if(inp)inp.value='';var pv=document.getElementById('xem-truoc-icon-moi');if(pv)pv.style.display='none';iconMoiTam='';h.style.display='block';if(inp)inp.focus()}
 function dongHopThemIcon(){document.getElementById('hop-them-icon').style.display='none'}
 function taiIconMoi(){var inp=document.getElementById('o-link-icon-moi');var link=(inp?inp.value:'').trim();var pv=document.getElementById('xem-truoc-icon-moi');if(!link){var f=document.getElementById('file-icon-moi');f.onchange=function(){var file=f.files[0];if(!file)return;docFileGocDataUrl(file,function(dataUrl){iconMoiTam=dataUrl;if(pv){pv.src=dataUrl;pv.style.display='block'}})};f.click();return}try{var u=new URL(link.indexOf('http')===0?link:'https://'+link);var fav='https://www.google.com/s2/favicons?domain='+u.hostname+'&sz=64';iconMoiTam=fav;if(pv){pv.src=fav;pv.style.display='block'}}catch(e){if(pv){pv.removeAttribute('src');pv.style.display='none'}}}
-function luuIconMoi(){var inp=document.getElementById('o-link-icon-moi');var link=(inp?inp.value:'').trim();if(!link){if(inp)inp.focus();return}taoIcon(link,iconMoiTam||'');luuIcons();document.getElementById('hop-them-icon').style.display='none';iconMoiTam=''}
+function luuIconMoi(){var inp=document.getElementById('o-link-icon-moi');var link=(inp?inp.value:'').trim();if(!link){if(inp)inp.focus();return}taoIcon(link,iconMoiTam||'');luuIcons();iconMoiTam=''}
 function taoIcon(link,icon){var wrap=document.getElementById('danh-sach-icon-moi');if(!wrap)return;var div=document.createElement('div');div.className='icon-item';div.dataset.link=link||'';var imgSrc=icon||'';if(!imgSrc){try{var u=new URL(link.indexOf('http')===0?link:'https://'+link);imgSrc='https://www.google.com/s2/favicons?domain='+u.hostname+'&sz=64'}catch(e){imgSrc=SVG_ICON_FALLBACK}}div.innerHTML='<img src="'+imgSrc+'" alt="" onclick="moLinkIcon(this)"><button class="nut-ba-cham-icon" onclick="event.stopPropagation();bamBaChamIcon(event,this)">⋮</button><div class="menu-icon"><button onclick="doiLinkIcon(this)">Đổi link</button><button onclick="doiIconUpload(this)">Đổi icon</button><button onclick="xoaIcon(this)" style="color:#FF6B6B">Xóa</button></div>';div.querySelector('img').onerror=function(){if(this.src!==SVG_ICON_FALLBACK)this.src=SVG_ICON_FALLBACK;};wrap.appendChild(div);return div}
 function bamBaChamIcon(e,btn){
   if(e)e.stopPropagation();
@@ -1919,7 +1956,7 @@ var iconHomeTam='';
 function themTheHomeMoi(){if(!laChu())return;var h=document.getElementById('hop-them-the-home');var t=document.getElementById('o-ten-the-home-moi');var l=document.getElementById('o-link-the-home-moi');if(t)t.value='';if(l)l.value='';iconHomeTam='';var pv=document.getElementById('xem-truoc-icon-the-home');if(pv)pv.style.display='none';h.style.display='block';if(t)t.focus()}
 function dongHopThemTheHome(){document.getElementById('hop-them-the-home').style.display='none'}
 function taiIconTheHome(){var f=document.getElementById('file-icon-the-home-moi');f.onchange=function(){var file=f.files[0];if(!file)return;docFileGocDataUrl(file,function(dataUrl){iconHomeTam=dataUrl;var pv=document.getElementById('xem-truoc-icon-the-home');if(pv){pv.src=dataUrl;pv.style.display='block'}})};f.click()}
-function luuTheHomeMoi(){var tEl=document.getElementById('o-ten-the-home-moi');var lEl=document.getElementById('o-link-the-home-moi');var _rawTen=(tEl?tEl.value:'');var ten=_rawTen.trim()? _rawTen:'';var link=(lEl?lEl.value:'').trim();if(!ten){if(tEl)tEl.focus();return}taoCardHome({ten:ten,link:link,icon:iconHomeTam||''});dongHopThemTheHome();luuHome()}
+function luuTheHomeMoi(){var tEl=document.getElementById('o-ten-the-home-moi');var lEl=document.getElementById('o-link-the-home-moi');var _rawTen=(tEl?tEl.value:'');var ten=_rawTen.trim()? _rawTen:'';var link=(lEl?lEl.value:'').trim();if(!ten){if(tEl)tEl.focus();return}taoCardHome({ten:ten,link:link,icon:iconHomeTam||''});luuHome()}
 function taoCardHome(o){
   var wrap=document.getElementById('danh-sach-home');
   if(!wrap)return;
@@ -3646,8 +3683,6 @@ function chonMauTieuDeVuong(mau){
 }
 function xoaTatCaKhungVuongPhai(){
   if(!laChu())return;
-  var m = document.getElementById('menu-vuong-phai');
-  if(m)m.style.display = 'none';
   var cur = layDuLieuKhungVuong();
   if(!cur.anhHaiNua[0] && !cur.anhHaiNua[1] && !cur.anhHaiNua[2])return;
   if(!confirm('Xóa hết cả 3 ảnh trong hộp SP Mới?'))return;
@@ -4199,6 +4234,7 @@ function moKiemSoatXoaLinkShop(){
 
 function xoaTatCaLinkTheoNguon(){
   if(!laChu())return;
+  if(nguonQuanLyLink==='nhan'){ var items=document.querySelectorAll('#danh-sach-icon-moi .icon-item'); if(!items.length)return; items.forEach(function(it){ it.remove(); }); try{luuIcons();}catch(e){} try{capNhatDanhSachLinkTongHop();}catch(e){} veDanhSachLinkHop(); return; }
   var isShop=(nguonQuanLyLink==='shop');
   var arr=isShop?layDanhSachLinkShop():layDanhSachLinkCodinh();
   if(!arr.length)return;
@@ -4343,6 +4379,7 @@ function moHopThemLinkCodinh(){
 }
 function moHopThemLinkTheoNguon(){
   if(nguonQuanLyLink==='shop')moHopThemLinkShop();
+  else if(nguonQuanLyLink==='nhan')moHopThemLinkNhan();
   else moHopThemLinkCodinh();
 }
 function moQuanLyLinkCodinh(){
@@ -4358,11 +4395,15 @@ function dongQuanLyLinkCodinh(){
   var hop=document.getElementById('hop-link-gallery');
   if(hop)hop.style.display='none';
 }
+function layDanhSachLinkNhan(){ var arr=[]; try{ document.querySelectorAll('#danh-sach-icon-moi .icon-item').forEach(function(it){ var l=(it.dataset.link||'').trim(); if(l) arr.push(l); }); }catch(e){} return arr.slice(0,10); }
+function moDanhSachLinkNhan(){ if(!laChu())return; nguonQuanLyLink='nhan'; veDanhSachLinkHop(); var hop=document.getElementById('hop-link-gallery'); if(hop){ hop.style.zIndex='6900'; hop.style.display='block'; } }
+function moHopThemLinkNhan(){ if(!laChu())return; var cur=layDanhSachLinkNhan(); if(cur.length>=10){ hienHopHoi('Đã đạt tối đa 10 link! Vui lòng xóa bớt trước khi thêm.','',function(){}); return; } hienHopHoi('Dán link vào Nhãn cửa hàng ('+(cur.length+1)+'/10):','',function(v){ if(v===null)return; v=(v||'').trim(); if(!v)return; taoIcon(v,''); try{luuIcons();}catch(e){} try{capNhatDanhSachLinkTongHop();}catch(e){} try{veDanhSachLinkHop();}catch(e){} }); }
 function veDanhSachLinkHop(){
   var isShop=(nguonQuanLyLink==='shop');
-  var arr=isShop?layDanhSachLinkShop():layDanhSachLinkCodinh();
+  var isNhan=(nguonQuanLyLink==='nhan');
+  var arr=isNhan?layDanhSachLinkNhan():(isShop?layDanhSachLinkShop():layDanhSachLinkCodinh());
   var titleEl=document.getElementById('tieu-de-hop-link-gal');
-  var prefix=isShop?(cheDoKiemSoatXoaLink?'Kiểm soát xóa link Shop':'Danh sách link Shop'):'Link đã gắn';
+  var prefix=isNhan?'Link đã gắn':(isShop?(cheDoKiemSoatXoaLink?'Kiểm soát xóa link Shop':'Danh sách link Shop'):'Link đã gắn');
   if(titleEl){
     titleEl.innerHTML=prefix+' (<span id="so-link-gal-hop">'+arr.length+'</span>/10)';
   }else{
@@ -4384,31 +4425,12 @@ function veDanhSachLinkHop(){
   arr.forEach(function(u,idx){
     var row=document.createElement('div');
     row.className='ds-link-gal-item';
-    var delQuickHtml=(isShop&&cheDoKiemSoatXoaLink)?'<button type="button" class="act-quick-del-link" title="Xóa link này" style="background:#3a1818;color:#FF7B7B;border:1px solid #6b2929;border-radius:6px;padding:3px 7px;font-size:10px;font-weight:700;flex-shrink:0">Xóa</button>':'';
-    row.innerHTML='<span style="color:#FFD700;font-weight:700">'+(idx+1)+'.</span><span class="ds-link-gal-ten"></span>'+delQuickHtml+'<button type="button" class="ds-link-gal-ba-cham">⋮</button><div class="ds-link-gal-menu"><button type="button" class="act-del-link" style="color:#FF6B6B">Xóa link</button></div>';
+    row.innerHTML='<span style="color:#FFD700;font-weight:700">'+(idx+1)+'.</span><span class="ds-link-gal-ten"></span><button type="button" class="ds-link-gal-x" title="Xóa link này">×</button>';
     row.querySelector('.ds-link-gal-ten').textContent=u;
-    var quickBtn=row.querySelector('.act-quick-del-link');
-    if(quickBtn){
-      quickBtn.addEventListener('click',function(e){
-        e.stopPropagation();
-        if(!laChu())return;
-        var curArr=isShop?layDanhSachLinkShop():layDanhSachLinkCodinh();
-        curArr.splice(idx,1);
-        if(isShop)luuDanhSachLinkShop(curArr); else luuDanhSachLinkCodinh(curArr);
-        veDanhSachLinkHop();
-      });
-    }
-    var menu=row.querySelector('.ds-link-gal-menu');
-    row.querySelector('.ds-link-gal-ba-cham').addEventListener('click',function(e){
-      e.stopPropagation();
-      var dangMo=menu.classList.contains('mo');
-      document.querySelectorAll('.ds-link-gal-menu.mo').forEach(function(gm){gm.classList.remove('mo')});
-      if(!dangMo)menu.classList.add('mo');
-    });
-
-    menu.querySelector('.act-del-link').addEventListener('click',function(e){
+    row.querySelector('.ds-link-gal-x').addEventListener('click',function(e){
       e.stopPropagation();
       if(!laChu())return;
+      if(isNhan){ xoaLinkTongHop(idx); veDanhSachLinkHop(); return; }
       var curArr=isShop?layDanhSachLinkShop():layDanhSachLinkCodinh();
       curArr.splice(idx,1);
       if(isShop)luuDanhSachLinkShop(curArr); else luuDanhSachLinkCodinh(curArr);
@@ -4663,7 +4685,6 @@ function taiAnhGalleryCodinh(){
 }
 function xoaTatCaGallery(nhanh){
   if(!laChu())return;
-  dongTatCaMenu();
   if(nhanh === 'shop'){
     layDanhSachMediaShop().forEach(function(m){ var s=m.src||m.anh||''; if(laKeyBoNhoAo(s)) xoaKhoiBoNhoAo(s.slice(7)); });
     boNhoTam.datMediaTam('shop', []);
@@ -6021,7 +6042,7 @@ function kichMaVaTrinhChieuGallery(){
 
 document.addEventListener('DOMContentLoaded',function(){try{caiVuotChuyenTab();}catch(e){} try{ if(typeof khoiTaoVuotTay==='function') khoiTaoVuotTay(); }catch(e){} try{ if(typeof capNhatMapBoNhoAo==='function') capNhatMapBoNhoAo(); }catch(e){}});
 </script>
-<div id="hop-chia-se-nang-cao" class="hop-chia-se-overlay" onclick="dongHopChiaSeNenTang()">
+<div id="hop-chia-se-nang-cao" class="hop-chia-se-overlay" onclick="if(window._tapLaVuot) return; dongHopChiaSeNenTang()">
   <div class="hop-chia-se-sheet" onclick="event.stopPropagation()">
     <p class="hop-chia-se-tieu-de">Chia sẻ</p>
     <p id="hop-chia-se-link-hien" class="hop-chia-se-link"></p>
@@ -6037,10 +6058,10 @@ document.addEventListener('DOMContentLoaded',function(){try{caiVuotChuyenTab();}
       <button type="button" class="nut-chia-se-nen-tang" onclick="chiaSeQuaNenTang('copy')"><span>🔗</span><span>Sao chép</span></button>
       <button type="button" class="nut-chia-se-nen-tang" onclick="chiaSeQuaNenTang('more')"><span>⋯</span><span>Thêm…</span></button>
     </div>
-    <button type="button" class="hop-chia-se-dong" onclick="dongHopChiaSeNenTang()">Đóng</button>
+    
   </div>
 </div>
-<div id="nen-mo-mau-tu-do" onclick="event.stopPropagation();dongMenuMauTuDo()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:6850"></div>
+<div id="nen-mo-mau-tu-do" onclick="if(window._tapLaVuot) return; event.stopPropagation();dongMenuMauTuDo()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:6850"></div>
 <div id="menu-mau-tu-do" onclick="event.stopPropagation()" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#232323;border:1px solid #555;border-radius:14px;padding:16px 12px 14px;width:min(220px,calc(100vw - 32px));overflow:hidden;box-sizing:border-box;z-index:6950;box-shadow:0 16px 40px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.06)">
   
   
@@ -6054,8 +6075,8 @@ document.addEventListener('DOMContentLoaded',function(){try{caiVuotChuyenTab();}
     </div>
   <div style="margin:16px 0 22px;padding:0 12px;box-sizing:border-box;overflow:hidden">     <input id="slider-mau-sang-toi" type="range" min="0" max="100" value="50" oninput="capNhatMauSangToi()" style="display:none">     <div id="thanh-sang-toi-moi" style="position:relative;width:100%;height:24px;overflow:hidden;border-radius:13px;background:linear-gradient(90deg,#000000 0%,#FFFFFF 100%);border:1px solid #FFFFFF;box-shadow:0 0 8px rgba(255,255,255,.45);touch-action:none;cursor:pointer"><div id="nut-thanh-sang-toi-moi" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:3px solid #000000;box-shadow:0 0 0 1px #FFFFFF,0 0 10px rgba(255,255,255,.95);pointer-events:none"></div></div>   </div>
   <div style="display:flex;gap:8px;justify-content:flex-end">
-    <button type="button" onclick="dongMenuMauTuDo()" style="background:#333;color:#FFD700;border:none;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px">Đóng</button>
-    <button type="button" onclick="luuMaMauTuDo()" style="background:#8A8A8A;color:#FFD700;border:none;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px">OK</button>
+    
+    <button type="button" onclick="lamSangNut(this,'');luuMaMauTuDo()" style="background:#8A8A8A;color:#FFD700;border:none;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px">OK</button>
   </div>
 </div>
 
@@ -6178,5 +6199,92 @@ function capNhatTuThanhMoi(clientX){
   }catch(e){}
 })();
 </script>
+
+<script>
+/* Sticker nhãn - chỉ cho gắn PNG, không can thiệp gì khác */
+function chonStickerNhan(){ try{ var f=document.getElementById('file-sticker-nhan'); if(f) f.click(); }catch(e){} }
+function hienStickerNhan(src){ try{ var w=document.getElementById('sticker-nhan-wrap'); var im=document.getElementById('sticker-nhan-img'); if(!w||!im) return; if(src){ im.src=src; w.style.display='block'; } else { w.style.display='none'; im.removeAttribute('src'); } }catch(e){} }
+function luuStickerNhan(e){ try{ var file=e.target.files&&e.target.files[0]; if(!file) return; var isPng=(file.type==='image/png'||file.name.toLowerCase().endsWith('.png')); if(!isPng){ alert('Chỉ nhận file PNG thôi em nhé'); e.target.value=''; return; } var rd=new FileReader(); rd.onload=function(){ try{ localStorage.setItem('dw_sticker_nhan', rd.result); }catch(err){} hienStickerNhan(rd.result); }; rd.readAsDataURL(file); }catch(err){} }
+function layKichThuocStickerNhan(){ try{ var v=parseInt(localStorage.getItem('dw_sticker_nhan_size')||'36'); if(isNaN(v)) v=36; return Math.max(20, Math.min(140, v)); }catch(e){ return 36; } }
+function apDungKichThuocStickerNhan(){ try{ var s=layKichThuocStickerNhan(); var w=document.getElementById('sticker-nhan-wrap'); if(w){ w.style.width=s+'px'; w.style.height=s+'px'; } var r=document.getElementById('thanh-kich-thuoc-sticker'); if(r) r.value=s; }catch(e){} }
+function doiKichThuocStickerNhan(d){ try{ var s=layKichThuocStickerNhan()+d; s=Math.max(20, Math.min(140, s)); localStorage.setItem('dw_sticker_nhan_size', String(s)); apDungKichThuocStickerNhan(); }catch(e){} }
+function datKichThuocStickerNhan(v){ try{ var s=parseInt(v); if(isNaN(s)) return; s=Math.max(20, Math.min(140, s)); localStorage.setItem('dw_sticker_nhan_size', String(s)); apDungKichThuocStickerNhan(); }catch(e){} }
+
+function hienToastLuuXoa(txt){ return; }
+function lamSangNut(btn, txtFlash){ try{ if(!btn) return; btn.classList.add('nut-da-bam'); setTimeout(function(){ try{ btn.classList.remove('nut-da-bam'); }catch(e){} }, 1200); }catch(e){} }
+
+/* Phản hồi cho TOÀN BỘ nút Lưu / Xóa trong file - không cần sửa từng nút */
+document.addEventListener('click', function(e){
+  try{
+    var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if(!btn) return;
+    if(btn.id==='nut-luu-top-hop-nhan' || btn.id==='nut-xoa-sticker-nhan') return; // 2 nút này đã có toast riêng, tránh hiện 2 lần
+    var txt = (btn.textContent||'').trim();
+    var idCls = (btn.id||'') + ' ' + (btn.className||'') + ' ' + (btn.getAttribute('onclick')||'');
+    var isLuu = txt.indexOf('Lưu')!==-1 || txt.indexOf('lưu')!==-1 || /luu|save/i.test(idCls);
+    var isXoa = txt.indexOf('Xóa')!==-1 || txt.indexOf('Xoá')!==-1 || txt.indexOf('xóa')!==-1 || /xoa|delete|del-link|act-xoa|act-sp-xoa|quick-del/i.test(idCls);
+    if(!isLuu && !isXoa) return;
+    lamSangNut(btn, '');
+  }catch(err){}
+}, true);
+
+function xoaStickerNhan(){ try{ localStorage.removeItem('dw_sticker_nhan'); }catch(e){} hienStickerNhan(''); var f=document.getElementById('file-sticker-nhan'); if(f) f.value=''; }
+(function(){ try{ var s=localStorage.getItem('dw_sticker_nhan'); if(s) hienStickerNhan(s); apDungKichThuocStickerNhan(); }catch(e){} })();
+</script>
+
+<script>
+/* Bấm ra ngoài màn hình là tự thoát - mọi menu/popup. Lưu không thoát, Xóa không thoát. Không còn nút Thoát riêng. */
+/* THAO TÁC THÔNG MINH: phân biệt VUỐT vs CHẠM - chỉ CHẠM mới thoát, VUỐT để cuộn thì không thoát */
+var _tapStartX=0,_tapStartY=0,_tapStartT=0,_tapLaVuot=false; window._tapLaVuot=false;
+(function(){
+  try{
+    document.addEventListener('touchstart', function(e){ try{ var t=e.touches[0]; _tapStartX=t.clientX; _tapStartY=t.clientY; _tapStartT=Date.now(); _tapLaVuot=false; }catch(err){} }, {passive:true, capture:true});
+    document.addEventListener('touchmove', function(e){ try{ if(!e.touches[0]) return; var dx=Math.abs(e.touches[0].clientX-_tapStartX); var dy=Math.abs(e.touches[0].clientY-_tapStartY); if(dx>12||dy>12){ _tapLaVuot=true; window._tapLaVuot=true; } }catch(err){} }, {passive:true, capture:true});
+    document.addEventListener('touchend', function(){ try{ if(_tapLaVuot){ setTimeout(function(){ _tapLaVuot=false; window._tapLaVuot=false; }, 350); } }catch(err){} }, {passive:true, capture:true});
+  }catch(err){}
+})();
+(function(){
+  function menuDangMo(el){ try{ if(!el) return false; var cs=getComputedStyle(el); return el.style.display==='block' || (cs.display!=='none' && el.offsetHeight>0 && el.offsetWidth>0); }catch(e){ return false; } }
+  function dongTatCaKhiBamNgoai(e){
+    try{
+      if(typeof _tapLaVuot!=='undefined' && _tapLaVuot) return; // đang VUỐT để cuộn -> không thoát, chỉ CHẠM mới thoát
+      var t=e.target;
+      if(!t || !t.closest) return;
+      // Bảng Link đang mở trên cùng: bấm ra ngoài bảng Link (kể cả bấm vào menu Nhãn ở dưới) thì chỉ đóng bảng Link, giữ nguyên menu Nhãn
+      var hopLinkGal=document.getElementById('hop-link-gallery');
+      if(hopLinkGal && menuDangMo(hopLinkGal) && !t.closest('#hop-link-gallery')){ try{ if(typeof dongQuanLyLinkCodinh==='function') dongQuanLyLinkCodinh(); }catch(err){} try{ if(typeof kiemTraKhoaCuon==='function') kiemTraKhoaCuon(); }catch(err){} return; }
+      // Bấm trong menu/popup thì không thoát
+      if(t.closest('.hop-tuy-bien-ten, #hop-hoi, #hop-sp-lon, #hop-tn-lon, #hop-phong-to-anh, #menu-mau-tu-do, #nen-mo-mau-tu-do, .menu-dong, .menu-slide, .menu-home, .menu-icon, .menu-tab, .menu-vuong-phai, .menu-nhan-tin, .menu-avatar, .menu-admin-an, .hop, #hop-link-gallery, #hop-chia-se-nang-cao, #hop-them-icon, #hop-them-the-home, #menu-bo-nho-tren')) return;
+      // Bấm nút mở menu (3 chấm, icon, mắt xem...) thì để nó tự mở, không thoát ngay
+      if(t.closest('.nut-ba-cham-dong, .nut-ba-cham-home, .nut-ba-cham-slide, .nut-ba-cham-tab, .nut-ba-cham-vuong, .nut-ba-cham-nhan-tin, .nut-may-chup, .icon-item, #nut-mat-xem, #nut-admin-an, #nut-chia-se-app, #nut-luu-top-hop-nhan')) return;
+      // Không có menu nào mở thì thôi
+      var hopNhan=document.getElementById('hop-tuy-bien-ten');
+      var hopHoi=document.getElementById('hop-hoi');
+      var hopSP=document.getElementById('hop-sp-lon');
+      var hopTN=document.getElementById('hop-tn-lon');
+      var hopPhong=document.getElementById('hop-phong-to-anh');
+      var menuMau=document.getElementById('menu-mau-tu-do');
+      var hopLink2=document.getElementById('hop-link-gallery');
+      var coMenuMo = menuDangMo(hopNhan) || menuDangMo(hopHoi) || menuDangMo(hopSP) || menuDangMo(hopTN) || menuDangMo(hopPhong) || menuDangMo(menuMau) || menuDangMo(hopLink2) || document.querySelector('.menu-dong[style*="block"], .menu-slide[style*="block"], .menu-home[style*="block"], .menu-icon[style*="block"], .menu-tab[style*="block"], .menu-vuong-phai[style*="block"], .menu-nhan-tin[style*="block"], .menu-avatar[style*="block"]');
+      if(!coMenuMo) return;
+      // Thoát tất cả, không lưu, không hiện tick xanh
+      try{ if(menuDangMo(hopNhan) && typeof dongHopTuyBienTen==='function') dongHopTuyBienTen(); }catch(err){}
+      try{ if(menuDangMo(hopHoi) && typeof dongHopHoi==='function') dongHopHoi(false, true); }catch(err){}
+      try{ if(menuDangMo(hopSP) && typeof dongHopLonSP==='function') dongHopLonSP(false, true); }catch(err){}
+      try{ if(menuDangMo(hopTN) && typeof dongHopLonTN==='function') dongHopLonTN(false, true); }catch(err){}
+      try{ if(menuDangMo(hopPhong) && typeof dongPhongToAnh==='function') dongPhongToAnh(); }catch(err){}
+      try{ if(menuDangMo(menuMau) && typeof dongMenuMauTuDo==='function') dongMenuMauTuDo(); }catch(err){}
+      try{ var _hl=document.getElementById('hop-link-gallery'); if(menuDangMo(_hl) && typeof dongQuanLyLinkCodinh==='function') dongQuanLyLinkCodinh(); }catch(err){}
+      try{ if(typeof dongTatCaMenu==='function') dongTatCaMenu(); }catch(err){}
+      try{ if(typeof kiemTraKhoaCuon==='function') kiemTraKhoaCuon(); }catch(err){}
+    }catch(err){}
+  }
+  document.addEventListener('click', dongTatCaKhiBamNgoai, true);
+})();
+</script>
 </body>
+
+
+
+
 </html>
