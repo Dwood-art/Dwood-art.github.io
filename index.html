@@ -648,6 +648,20 @@ img,video{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #dem-phong-to{ background:rgba(0,0,0,.65) !important; }
 </style>
 
+
+<style>
+/* KHÁCH: ẩn 3 chấm + 2/5 trong khung SP mới - chỉ chủ mới thấy. Không đụng tên, không đụng gì khác */
+body:not(.la-chu) #danh-sach-sp .card-sp .nut-ba-cham-home,
+body.che-do-khach #danh-sach-sp .card-sp .nut-ba-cham-home,
+body:not(.la-chu) #danh-sach-sp .card-sp .menu-home,
+body.che-do-khach #danh-sach-sp .card-sp .menu-home{
+  display:none !important; visibility:hidden !important; pointer-events:none !important;
+}
+body:not(.la-chu) #danh-sach-sp .card-sp .badge-anh,
+body.che-do-khach #danh-sach-sp .card-sp .badge-anh{
+  display:none !important; visibility:hidden !important; pointer-events:none !important;
+}
+</style>
 </head>
 
 
@@ -3193,14 +3207,26 @@ function renderNuaKhung(el, src, idx){
   var laVideoCu = !!src && (src.indexOf('data:video/')===0 || (typeof laLinkVideo==='function' && laLinkVideo(src)));
   if(laVideoCu){if(plus)plus.style.display='inline';return;}
   if(!src){ if(plus)plus.style.display='inline'; return; }
-  // Bộ nhớ ảo: nếu src là vstore:xxx thì giải mã từ IndexedDB ra Blob URL rồi mới vẽ
+  // Gắn y hệt Gallery: tạo <img> trước rồi gọi ganSrcBoNhoAoChoEl — hàm này tự thử lại từ cloud 3 lần (1s, 2.5s, 5s)
   if(laKeyBoNhoAo(src)){
     if(plus)plus.style.display='none';
-    layUrlTuBoNhoAo(src, function(urlThuc){
-      if(!urlThuc){ if(plus)plus.style.display='inline'; return; }
-      var im2 = document.createElement('img'); im2.src=urlThuc; im2.alt='';
-      el.insertBefore(im2, plus||null);
-    });
+    var im2 = document.createElement('img');
+    im2.alt='';
+    im2.setAttribute('data-loai','image');
+    im2.setAttribute('data-src',src);
+    im2.onerror=function(){
+      if(src && src.indexOf('vstore:')===0){
+        var _self=this;
+        setTimeout(function(){ try{ if(typeof ganSrcBoNhoAoChoEl==='function') ganSrcBoNhoAoChoEl(_self, src); }catch(e){} }, 500);
+      }
+    };
+    el.insertBefore(im2, plus||null);
+    if(typeof ganSrcBoNhoAoChoEl==='function'){ ganSrcBoNhoAoChoEl(im2, src); }
+    else{
+      layUrlTuBoNhoAo(src, function(urlThuc){
+        if(urlThuc){ im2.src=urlThuc; } else if(plus) plus.style.display='inline';
+      });
+    }
     return;
   }
   var im = document.createElement('img'); im.src=src; im.alt='';
@@ -3630,7 +3656,7 @@ function upAnhNuaKhung(idx){
     nenAnhFileThongMinh(f, function(dataNen){
       try{inp.remove();}catch(e){}
       if(!dataNen || dataNen.indexOf('data:video/')===0) return;
-      var keyAo = 'vuong_' + idx + '_' + Date.now() + '_' + Math.floor(Math.random()*10000);
+      var keyAo = 'vuong_' + idx; // Key cố định như file cũ: vuong_0/1/2, doc cloud luôn có sẵn nên ẩn danh lấy ngay
       var blobAo = dataUrlSangBlob(dataNen);
       // Lưu vào BỘ NHỚ ẢO 6GB, kiểm tra giới hạn trước khi ghi
       luuVaoBoNhoAo(keyAo, blobAo).then(function(){ try{ghiNhoFileKhiUp(f, keyAo);}catch(e){}
@@ -4933,13 +4959,14 @@ function dongBoMediaVstoreLenFirestore(dataObj){
     if(!uniqueKeys.length) return Promise.resolve();
     var tasks = uniqueKeys.map(function(k){
       return dwMediaColRef.doc(k).get().then(function(doc){
-        if(doc && doc.exists && (doc.data() || {}).dataUrl) return;
+        // 3 ô vuông: key cố định nên luôn ghi đè để ẩn danh thấy ảnh mới nhất. Key khác giữ nguyên.
+        if(k.indexOf('vuong_')!==0 && doc && doc.exists && (doc.data() || {}).dataUrl) return;
         var pBlob = idbMap[k] ? Promise.resolve(idbMap[k]) : layTuBoNhoAo(k);
         return pBlob.then(function(blob){
           if(!blob) return;
           // App riêng: up ảnh GỐC lên Storage (không nén), lưu link vào Firestore để máy khác tải nét
           try{
-            if(typeof firebase!=='undefined' && firebase.storage){
+            if(k.indexOf('vuong_')!==0 && typeof firebase!=='undefined' && firebase.storage){
               var stRef = firebase.storage().ref('dw_media/' + k);
               return stRef.put(blob).then(function(){ return stRef.getDownloadURL(); }).then(function(downloadUrl){
                 if(!downloadUrl) return;
@@ -6709,6 +6736,32 @@ html body #hop-phong-to-anh.mo{ background:#000 !important; background-color:#00
 html body #anh-phong-to, html body #video-phong-to{ position:absolute !important; inset:0 !important; width:100vw !important; height:100dvh !important; height:100vh !important; max-width:100vw !important; max-height:100dvh !important; max-height:100vh !important; object-fit:contain !important; background:#000 !important; background-color:#000 !important; will-change:transform,opacity,filter; backface-visibility:hidden; }
 html body #dem-phong-to{ background:rgba(0,0,0,.65) !important; }
 </style>
+<style id="fix-nhan-len-bang-avatar">
+/* Chỉ đưa nhãn cửa hàng lên thêm 10px - không đụng gì khác */
+.hang-logo-nhan .ten-slogan-wrap{transform:translateY(calc(-50% - 10px))!important}
+</style>
+<style id="fix-slogan-ha-17px">
+/* Chỉ hạ slogan xuống 10px (đã nâng lên lại 7px) - không đụng tên cửa hàng */
+.hang-logo-nhan .dong-slogan{transform:translateY(10px)!important}
+</style>
+<script id="fix-luu-thoat-menu-nhan">
+/* Nut Luu trong menu nhan cua hang: bam Luu la thoat luon */
+(function(){
+  if(typeof luuTenTuDo!=='function')return;
+  if(window.__daGanLuuThoat)return;
+  window.__daGanLuuThoat=true;
+  var goc=luuTenTuDo;
+  luuTenTuDo=function(){
+    var ta=document.getElementById('o-ten-tu-do');
+    if(typeof mucSuaNhanHienTai!=='undefined' && mucSuaNhanHienTai!=='slogan' && ta && !(ta.value||'').trim()){
+      return goc();
+    }
+    var kq=goc();
+    try{dongHopTuyBienTen();}catch(e){}
+    return kq;
+  };
+})();
+</script>
 </body>
 
 
