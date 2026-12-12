@@ -15,20 +15,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Montserrat:wght@300;500;700&family=Bebas+Neue&family=Cinzel:wght@400;700&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Oswald:wght@400;600&family=Jost:wght@300;500&family=Rye&family=Smokum&family=Great+Vibes&display=swap" rel="stylesheet">
 <title>Store</title>
-<meta name="description" content="DW ART - Gỗ lũa nghệ thuật">
+<meta name="description" content="DW ART">
 <meta property="fb:app_id" content="4498035380408144">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DW ART">
 <meta property="og:title" content="Store">
-<meta property="og:description" content="DW ART - Gỗ lũa nghệ thuật">
+<meta property="og:description" content="DW ART">
 <meta property="og:url" content="https://dwood-art.github.io/">
-<meta property="og:image" content="https://dwood-art.github.io/preview.jpg">
+<meta property="og:image" content="https://dwood-art.github.io/preview.jpg?v=20261213">
 <meta property="og:image:width" content="1440">
 <meta property="og:image:height" content="756">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Store">
-<meta name="twitter:description" content="DW ART - Gỗ lũa nghệ thuật">
-<meta name="twitter:image" content="https://dwood-art.github.io/preview.jpg">
+<meta name="twitter:description" content="DW ART">
+<meta name="twitter:image" content="https://dwood-art.github.io/preview.jpg?v=20261213">
 
 <style>
 #slider-mau-sang-toi{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:6px;background:linear-gradient(90deg,#000000 0%,#FFFFFF 100%);border:1px solid #FFFFFF;outline:none;box-shadow:0 0 8px rgba(255,255,255,.55)}
@@ -289,7 +289,7 @@ body:not(.la-chu) .nut-admin-an,body.che-do-khach .nut-admin-an{opacity:0;color:
 
 .menu-admin-an{display:none;position:fixed;top:30px;left:4px;background:#1A1A1A;border:1px solid #2A2A2A;border-radius:8px;padding:4px;z-index:6002;width:48px;min-width:48px;max-width:48px;box-shadow:0 6px 16px rgba(0,0,0,.7)}
 .menu-admin-an button{display:flex;align-items:center;justify-content:center;width:100%;background:#2c2c2c;color:#fff;border:none;padding:4px 2px;border-radius:5px;margin:2px 0;text-align:center;font-size:12px}
-.menu-admin-an button.nut-dang-xuat-nho{padding:3px 2px;font-size:9px;border-radius:5px;background:#2a2222;color:#FF6B6B}
+.menu-admin-an button.nut-dang-xuat-nho{padding:3px 2px;font-size:9px;border-radius:5px;background:#2a2222;color:#FFD700}
 
 .nut-mat-xem{position:fixed;top:6px;left:6px;width:32px;height:32px;border-radius:50%;background:rgba(26,26,26,.92);border:1px solid #666;color:#fff;font-size:16px;font-weight:700;line-height:1;display:none;align-items:center;justify-content:center;padding:0;z-index:7000;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 body.che-do-khach .nut-mat-xem{display:flex!important;opacity:1!important;pointer-events:auto!important}
@@ -335,7 +335,7 @@ body.la-chu .gallery-co-dinh .nut-ba-cham-slide{display:block}
 .nut-phong-chu .ten-phong{font-size:5px;color:#bbb;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nut-phong-chu .ghi-phong{font-size:5px;color:#FFD700;margin-top:1px}
 #o-ten-tu-do,.name,#ten-thuong-hieu,#slogan{text-transform:none!important;white-space:pre-wrap!important;word-break:break-word!important}
-#o-ten-tu-do{font-weight:400!important;font-size:18px!important;letter-spacing:0!important;min-height:56px;max-height:160px!important;line-height:1.4}
+#o-ten-tu-do{font-weight:400!important;font-size:18px;letter-spacing:0!important;min-height:56px;max-height:160px!important;line-height:1.4}
 #khu-mau-hop-nhan{display:block;text-align:center;margin:8px 0 12px;padding-left:0;width:100%}
 #khu-mau-hop-nhan .mau-row{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:center!important;gap:8px;margin:0 auto!important;padding:0;width:100%}
 #khu-mau-hop-nhan .mau-dot{flex-shrink:0!important}
@@ -555,7 +555,7 @@ body{touch-action:pan-y!important}
 .hop-tuy-bien-ten input,.hop-tuy-bien-ten textarea{touch-action:pan-y!important}
 
 /* Thanh truot: cho keo ngang */
-.hop-tuy-bien-ten input[type=range], input[type=range], #thanh-kich-thuoc-sticker, #slider-mau-sang-toi{touch-action:pan-x!important;overflow:visible!important}
+.hop-tuy-bien-ten input[type=range], input[type=range], #thanh-kich-thuoc-sticker, #thanh-kich-thuoc-nhan, #thanh-kich-thuoc-slogan, #slider-mau-sang-toi{touch-action:pan-x!important;overflow:visible!important}
 #toast-luu-xoa{display:none!important;visibility:hidden!important}
 .hop-tuy-bien-ten{overscroll-behavior-y:auto!important;overscroll-behavior-x:none!important}
 
@@ -610,15 +610,35 @@ body{touch-action:pan-y!important}
 /* Slogan tren bang co voi slogan duoi - 15px = © DW ART */
 .hang-logo-nhan .bio{font-size:15px!important;line-height:1.1!important}
 </style>
+<style>
+/* Khung kính râm - CHỈ khung ngoài, không cho vào mọi thẻ con để không chồng khung */
+.menu-nhan-tin,.menu-avatar,.menu-home,.menu-slide,.menu-icon,.menu-tab,.menu-vuong-phai,.menu-bo-nho-tren,.menu-admin-an,.menu-dong,.menu-gon-phai,.hop,.hop-lon,.hop-tuy-bien-ten,.hop-them-icon,.hop-hoi,.hop-chia-se-sheet,.card,.card-sp,.tab,.slideshow,.goc-chup-o,.thong-bao-chia-se{background:rgba(0,0,0,0.58)!important;border:1px solid rgba(255,255,255,0.10)!important;box-shadow:0 8px 28px rgba(0,0,0,0.28)!important;backdrop-filter:blur(10px) saturate(120%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important}
+/* Nút bên trong: trong suốt, KHÔNG blur, để không chồng blur */
+.menu-nhan-tin button,.menu-avatar button,.menu-home button,.menu-slide button,.menu-icon button,.menu-tab button,.menu-vuong-phai button,.hop-tuy-bien-ten button,.hop-lon button,.hop button,.card button,.card-sp button{background:transparent!important;border:1px solid rgba(255,255,255,0.08)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+/* Giữ nút Lưu vàng */
+#nut-luu-top-hop-nhan,.nut-tab-nhan.active,.nut-kieu.active{background-color:#FFD700!important;color:#000!important;border-color:#FFD700!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+/* Khung ngoài trang để trong suốt thật */
+body,#phan-home,#phan-shop,#khung-bia-shop,.icon-row{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Watermark cuối trang: không khung, không kính râm, trong suốt, chỉ hiện chữ */
+.dw-footer-watermark,.dw-footer-watermark *{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+img,video{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<style>
+/* Avatar / Nhãn cửa hàng / Slogan: KHÔNG có khung, không kính râm, trong suốt, chỉ hiện nội dung */
+#khung-bia-shop,#khung-bia-shop *, .hang-logo-nhan,.hang-logo-nhan *, .hang-logo,.hang-logo *, .avatar,.bio,.ten-shop,.slogan{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline:none!important}
+/* Trong menu cài đặt: hàng avatar + ô Nhãn/Slogan cũng không có khung riêng, chỉ hộp menu ngoài có kính râm */
+#hop-tuy-bien-ten > div:first-child, #hop-tuy-bien-ten .nhom-tab-nhan, #hop-tuy-bien-ten #khung-o-nhap-ten, #hop-tuy-bien-ten #khu-kich-thuoc-nhan-slogan, #hop-tuy-bien-ten #khung-o-nhap-ten textarea{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hop-tuy-bien-ten .nhom-tab-nhan button, #hop-tuy-bien-ten > div:first-child button{background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
 </head>
 
 
 <body><div id="toast-luu-xoa"></div>
 <button type="button" class="nut-ba-cham-bo-nho-tren" onclick="event.stopPropagation();bamBaChamBoNhoTren(event)" aria-label="Thống kê bộ nhớ">•</button>
-<div id="menu-bo-nho-tren" class="menu-bo-nho-tren" onclick="event.stopPropagation()"><div class="bo-nho-ao-map"><div class="bo-nho-ao-tieu-de">BỘ NHỚ ẢO</div><div class="bo-nho-ao-thanh"><div class="bo-nho-ao-fill" id="bo-nho-ao-fill"></div></div><div class="bo-nho-ao-chu" id="bo-nho-ao-chu">Đang tính…</div></div><button type="button" onclick="xoaTatCaKhungVuongPhai()" style="color:#FF6B6B">Xóa tất cả ảnh SP Mới</button></div>
+<div id="menu-bo-nho-tren" class="menu-bo-nho-tren" onclick="event.stopPropagation()"><div class="bo-nho-ao-map"><div class="bo-nho-ao-tieu-de">BỘ NHỚ ẢO</div><div class="bo-nho-ao-thanh"><div class="bo-nho-ao-fill" id="bo-nho-ao-fill"></div></div><div class="bo-nho-ao-chu" id="bo-nho-ao-chu">Đang tính…</div></div><button type="button" onclick="xoaTatCaKhungVuongPhai()" style="color:#FFD700">Xóa tất cả ảnh SP Mới</button></div>
 <div class="nhan-tin-wrap"><button class="nut-nhan-tin" onclick="moLinkNhanTin()">Nhắn tin</button><button class="nut-ba-cham-nhan-tin" onclick="event.stopPropagation();bamBaChamNhanTin(event)">⋮</button><div id="menu-nhan-tin" class="menu-nhan-tin"><button onclick="doiChiTietNhanTin()">Chi tiết liên hệ</button><button onclick="lamSangNut(this,'');xoaLinkNhanTin()">Xóa</button></div></div>
 
-<div class="hang-logo-nhan"><div class="avatar-wrap"><img id="avatar" class="avatar" alt="" onclick="if(laChu())bamBaChamTen(event)" onerror="this.removeAttribute('src')"><button type="button" class="nut-may-chup" onclick="event.stopPropagation();bamBaChamTen(event)">📷</button><span class="dau-cong-logo" onclick="event.stopPropagation();if(laChu())bamBaChamTen(event)" style="cursor:pointer;pointer-events:auto">+</span><div id="menu-avatar" class="menu-avatar"><button onclick="doiAnhDaiDien()">Đổi ảnh đại diện</button><button onclick="lamSangNut(this,'');xoaAnhDaiDien()" style="color:#FF6B6B">Xóa</button></div><input type="file" id="file-avatar" accept="image/*" class="file-an"></div>
+<div class="hang-logo-nhan"><div class="avatar-wrap"><img id="avatar" class="avatar" alt="" onclick="if(laChu())bamBaChamTen(event)" onerror="this.removeAttribute('src')"><button type="button" class="nut-may-chup" onclick="event.stopPropagation();bamBaChamTen(event)">📷</button><span class="dau-cong-logo" onclick="event.stopPropagation();if(laChu())bamBaChamTen(event)" style="cursor:pointer;pointer-events:auto">+</span><div id="menu-avatar" class="menu-avatar"><button onclick="doiAnhDaiDien()">Đổi ảnh đại diện</button><button onclick="lamSangNut(this,'');xoaAnhDaiDien()" style="color:#FFD700">Xóa</button></div><input type="file" id="file-avatar" accept="image/*" class="file-an"></div>
 
 <div id="sticker-nhan-wrap" style="display:none;position:absolute;left:calc(50% + 24px);right:auto;top:-14px;z-index:5;width:36px;height:36px;pointer-events:none;transform-origin:top left;"><img id="sticker-nhan-img" style="width:100%;height:100%;object-fit:contain;display:block;" alt=""></div><div class="ten-slogan-wrap"><div class="dong-ten"><p class="name" id="ten-thuong-hieu">TÊN CỬA HÀNG</p></div><div class="dong-slogan"><p class="bio" id="slogan">Slogan</p></div></div><button class="nut-ba-cham-dong" onclick="bamBaChamTen(event)" style="display:none!important">⋮</button></div>
 
@@ -658,14 +678,14 @@ body{touch-action:pan-y!important}
       <div class="menu-slide menu-lon-gallery" id="menu-codinh">
         <div class="hang-up-anh-video"><button onclick="upAnhCodinh()">+ Ảnh</button><button onclick="upVideoCodinh()">+ Video</button></div>
         <label>Tiêu đề</label><input id="tieu-de-codinh-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" oninput="luuTieuDeCodinhTuInput(this)">
-        <button onclick="moQuanLyLinkCodinh()">🔗 Danh sách link</button>
-        <button onclick="xoaTatCaGallery('home')" style="color:#FF6B6B">🗑 Xóa tất cả</button>
+        <button onclick="moQuanLyLinkCodinh()">🔗 <span style="color:#FFD700">Danh sách link</span></button>
+        <button onclick="xoaTatCaGallery('home')" style="color:#FFD700">🗑 Xóa tất cả</button>
       </div>
     </div>
     <div class="slideshow" id="slideshow-codinh" style="cursor:pointer"> <img class="slide-codinh hien" alt=""> </div> <div class="cham-wrap" id="cham-codinh"><span class="cham cham-sang"></span></div>
   </div>
   <!-- DAU CHIM CUOI TRANG HOME - #111111 BAN CHUAN -->
-  <div class="dw-footer-watermark" style="width:100%;box-sizing:border-box;padding:28px 16px 36px 32px;text-align:left;background:#000000;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1;">© DW ART<div class="slogan-duoi-watermark" style="margin-top:16px;color:#222222;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1;text-align:left;">Credibility is the foundation</div></div>
+  <div class="dw-footer-watermark" style="width:100%;box-sizing:border-box;padding:28px 16px 36px 32px;text-align:left;background:transparent;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1;">© DW ART<div class="slogan-duoi-watermark" style="margin-top:16px;color:#222222;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1;text-align:left;">Credibility is the foundation</div></div>
 </div>
 
 <div id="phan-shop" style="display:none">
@@ -676,8 +696,8 @@ body{touch-action:pan-y!important}
       <div class="menu-slide menu-lon-gallery" id="menu-slide">
         <div class="hang-up-anh-video"><button onclick="upAnhSlide()">+ Ảnh</button><button onclick="upVideoSlide()">+ Video</button></div>
         <label>Tiêu đề</label><input id="tieu-de-slide-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" oninput="luuTieuDeSlideTuInput(this)">
-        <button onclick="moQuanLyLinkShop()">🔗 Danh sách link (<span id="dem-link-shop-menu">0</span>/10)</button>
-        <button onclick="xoaTatCaGallery('shop')" style="color:#FF6B6B">🗑 Xóa tất cả</button>
+        <button onclick="moQuanLyLinkShop()">🔗 <span style="color:#FFD700">Danh sách link</span> (<span id="dem-link-shop-menu">0</span>/10)</button>
+        <button onclick="xoaTatCaGallery('shop')" style="color:#FFD700">🗑 Xóa tất cả</button>
       </div>
     </div>
     <div class="slideshow" id="slideshow" style="cursor:pointer">
@@ -698,7 +718,7 @@ body{touch-action:pan-y!important}
 <input type="file" id="file-up-video-goc" accept="image/*,video/*" multiple class="file-an">
 
 <div id="hop-them-icon" class="hop"><p style="color:#fff;font-size:14px;margin:0 0 10px">Thêm liên kết</p><input id="o-link-icon-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" autocomplete="off"><button class="btn-vang" onclick="taiIconMoi()">Tải icon</button><input type="file" id="file-icon-moi" accept="image/*" class="file-an"><img id="xem-truoc-icon-moi" alt="" style="display:none;width:44px;height:44px;border-radius:50%;object-fit:cover;margin:0 auto 10px"><div style="display:flex;justify-content:flex-end;gap:12px"><button onclick="lamSangNut(this,'');luuIconMoi()" style="background:#FFD700;color:#000;font-weight:700">OK</button></div></div>
-<div id="hop-them-the-home" class="hop"><p style="color:#fff;font-size:15px;font-weight:700;margin:0 0 12px">Thêm thẻ liên kết</p><input id="o-ten-the-home-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><input id="o-link-the-home-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" autocomplete="off"><button class="btn-vang" onclick="taiIconTheHome()">Tải icon - Up từ máy</button><input type="file" id="file-icon-the-home-moi" accept="image/*" class="file-an"><img id="xem-truoc-icon-the-home" alt="" style="display:none;width:44px;height:44px;border-radius:12px;object-fit:cover;margin:0 auto 10px"><div style="display:flex;justify-content:flex-end;gap:12px"><button onclick="lamSangNut(this,'');luuTheHomeMoi()" style="background:#FFD700;color:#000;font-weight:700">OK - Thêm thẻ</button></div></div>
+<div id="hop-them-the-home" class="hop" onclick="event.stopPropagation()"><p style="color:#fff;font-size:15px;font-weight:700;margin:0 0 12px">Thêm thẻ liên kết</p><input id="o-ten-the-home-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><input id="o-link-the-home-moi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" autocomplete="off"><button class="btn-vang" onclick="taiIconTheHome()">Tải icon - Up từ máy</button><input type="file" id="file-icon-the-home-moi" accept="image/*" class="file-an"><img id="xem-truoc-icon-the-home" alt="" style="display:none;width:44px;height:44px;border-radius:12px;object-fit:cover;margin:0 auto 10px"><div style="display:flex;justify-content:flex-end;gap:12px"><button onclick="lamSangNut(this,'');luuTheHomeMoi()" style="background:none;border:none;color:#FFD700;font-weight:700">OK - Thêm thẻ</button></div></div>
 
 <div id="hop-link-gallery" onclick="event.stopPropagation()">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px">
@@ -707,7 +727,7 @@ body{touch-action:pan-y!important}
   </div>
   <div id="danh-sach-link-gal-hop" style="margin-bottom:8px"></div>
   <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:8px">
-    <button id="nut-xoa-tat-ca-link-gal" type="button" onclick="lamSangNut(this,'');xoaTatCaLinkTheoNguon()" style="background:#2b2222;color:#FF9A9A;border:1px solid #5c2c2c;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700">Xóa tất cả</button>
+    <button id="nut-xoa-tat-ca-link-gal" type="button" onclick="lamSangNut(this,'');xoaTatCaLinkTheoNguon()" style="background:#2b2222;color:#FFD700;border:1px solid #5c2c2c;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700">Xóa tất cả</button>
     
     <button id="nut-them-link-trong-hop" onclick="lamSangNut(this,'');moHopThemLinkTheoNguon()" style="background:#FFD700;color:#000;font-weight:700;border:none;padding:6px 12px;border-radius:8px;font-size:11px">＋ Thêm link</button>
   </div>
@@ -758,25 +778,25 @@ body{touch-action:pan-y!important}
 </div>
 
 <div id="hop-tuy-bien-ten" class="hop-tuy-bien-ten" onclick="event.stopPropagation()">
-  <div style="display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:6px 0 10px;min-height:64px"><button type="button" onclick="doiAnhDaiDien()" style="width:56px;height:56px;border-radius:50%;border:1px dashed rgba(255,255,255,0.45);background:#222;color:#FFD700;font-size:30px;line-height:1;flex-shrink:0;cursor:pointer" title="Thêm Avatar">+</button><button type="button" onclick="lamSangNut(this,'');xoaAnhDaiDien()" style="flex:1;text-align:center;background:transparent;border:none;color:#FF9A9A;font-size:14px;font-weight:600;cursor:pointer">Xóa Avatar</button><button type="button" id="nut-luu-top-hop-nhan" onclick="lamSangNut(this,'');luuTenTuDo()">Lưu</button></div>
+  <div style="display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:6px 0 10px;min-height:64px"><button type="button" onclick="doiAnhDaiDien()" style="width:56px;height:56px;border-radius:50%;border:1px dashed rgba(255,255,255,0.45);background:#222;color:#FFD700;font-size:30px;line-height:1;flex-shrink:0;cursor:pointer" title="Thêm Avatar">+</button><button type="button" onclick="lamSangNut(this,'');xoaAnhDaiDien()" style="flex:1;text-align:center;background:transparent;border:none;color:#FFD700;font-size:14px;font-weight:600;cursor:pointer">Xóa Avatar</button><button type="button" id="nut-luu-top-hop-nhan" onclick="lamSangNut(this,'');luuTenTuDo()">Lưu</button></div>
   
   <div class="nhom-tab-nhan">
     <button type="button" id="tab-sua-ten" class="nut-tab-nhan active" onclick="chuyenMucSuaNhan('ten')">Nhãn cửa hàng</button>
     <button type="button" id="tab-sua-slogan" class="nut-tab-nhan" onclick="chuyenMucSuaNhan('slogan')">Slogan</button>
   </div>
   <div id="khung-o-nhap-ten" style="position:relative"><textarea id="o-ten-tu-do" placeholder="" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" oninput="capNhatXemTruocTenTuDo()" style="text-transform:none;white-space:pre-wrap;word-break:break-word;padding-right:34px"></textarea><button type="button" id="nut-mau-trong-o-nhap" onclick="moMenuMauTuDo(event)" title="Màu" style="position:absolute;top:12px;right:10px;width:18px;height:18px;padding:0;border:2px solid #888;border-radius:50%;background:#FFFFFF;cursor:pointer;z-index:2"></button></div>
-  <div id="hang-phong-chu" class="hang-phong-chu"></div>
+  <div id="khu-kich-thuoc-nhan-slogan" style="display:flex;flex-direction:column;gap:8px;margin:10px 0"><div style="display:flex;align-items:center;gap:8px"><span style="color:#bbb;font-size:12px;white-space:nowrap;width:48px">Nhãn</span><input id="thanh-kich-thuoc-nhan" type="range" min="60" max="150" value="100" oninput="datKichThuocNhan(this.value)" style="flex:1"><span id="nhan-kich-thuoc-nhan" style="color:#FFD700;font-size:12px;width:36px;text-align:right">100%</span></div><div style="display:flex;align-items:center;gap:8px"><span style="color:#bbb;font-size:12px;white-space:nowrap;width:48px">Slogan</span><input id="thanh-kich-thuoc-slogan" type="range" min="60" max="150" value="100" oninput="datKichThuocSlogan(this.value)" style="flex:1"><span id="nhan-kich-thuoc-slogan" style="color:#FFD700;font-size:12px;width:36px;text-align:right">100%</span></div></div><div id="khu-nen-toan-shop" style="margin-top:2px;border-top:1px solid rgba(255,255,255,0.10);padding-top:10px"><p style="color:#fff;font-size:13px;font-weight:700;margin:0 0 8px">Ảnh nền toàn bộ shop</p><div style="display:flex;gap:10px;align-items:center"><img id="nen-toan-shop-xem-truoc" src="" alt="Ảnh nền toàn bộ shop" style="width:96px;height:50px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.25);background:transparent;flex-shrink:0"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" onclick="chonNenToanShop()" style="background:transparent;color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:11px">+ Đổi nền shop</button><button type="button" onclick="xoaNenToanShop();lamSangNut(this,'')" style="background:transparent;color:#FFD700;border:none;border-radius:8px;padding:7px 10px;font-size:11px">Xóa nền</button></div></div><input type="file" id="file-nen-toan-shop" accept="image/*" class="file-an" onchange="luuNenToanShop(event)"></div><div id="hang-phong-chu" class="hang-phong-chu"></div>
   <div id="khu-tieu-de-hop-nhat" onclick="event.stopPropagation()" style="display:flex;flex-direction:column;gap:8px;margin:2px 0 10px"><div style="display:flex;gap:6px"><input id="o-ten-home" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Home" oninput="luuTenHomeTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"><input id="o-ten-shop" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Shop" oninput="luuTenShopTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"><div id="khung-o-nhap-sp-moi" style="flex:1;min-width:0;display:flex"><input id="o-tieu-de-vuong" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Tiêu đề" oninput="luuTieuDeVuongTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"></div></div></div>
   <div id="khu-link-tong-hop">
-    <button type="button" id="btn-danh-sach-link-nhan" onclick="moDanhSachLinkNhan()" style="width:100%;background:#2b2b2b;color:#fff;border:1px solid #444;border-radius:8px;padding:9px;font-size:12px;font-weight:700;text-align:left">🔗 Danh sách link (<span id="so-link-nhan">0</span>/10)</button>
+    <button type="button" id="btn-danh-sach-link-nhan" onclick="moDanhSachLinkNhan()" style="width:100%;background:#2b2b2b;color:#fff;border:1px solid #444;border-radius:8px;padding:9px;font-size:12px;font-weight:700;text-align:left">🔗 <span style="color:#FFD700">Danh sách link</span> (<span id="so-link-nhan">0</span>/10)</button>
     <div id="danh-sach-link-tong-hop" style="display:none"></div>
     <button type="button" id="btn-them-link-tong-hop" onclick="themLinkTongHop()" style="display:none">+ Thêm link (0/10)</button>
-  </div><div id="khu-sticker-nhan" style="margin-top:10px;border-top:1px solid #333;padding-top:10px;"><p style="color:#fff;font-size:13px;font-weight:700;margin:0 0 8px">Sticker nhãn</p><div style="display:flex;gap:8px"><button type="button" onclick="chonStickerNhan()" style="flex:1;background:#2b2b2b;color:#fff;border:none;border-radius:8px;padding:8px;font-size:12px">+ Gắn PNG</button><button type="button" id="nut-xoa-sticker-nhan" onclick="xoaStickerNhan();lamSangNut(this,'')" style="background:#2b2b2b;color:#FF9A9A;border:none;border-radius:8px;padding:8px 12px;font-size:12px">Xóa</button></div><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="color:#bbb;font-size:12px;white-space:nowrap">Kích thước</span><input id="thanh-kich-thuoc-sticker" type="range" min="20" max="140" value="36" oninput="datKichThuocStickerNhan(this.value)" style="flex:1"></div><input type="file" id="file-sticker-nhan" accept="image/png,.png" class="file-an" onchange="luuStickerNhan(event)"></div>
+  </div><div id="khu-sticker-nhan" style="margin-top:10px;border-top:1px solid #333;padding-top:10px;"><p style="color:#fff;font-size:13px;font-weight:700;margin:0 0 8px">Sticker nhãn</p><div style="display:flex;gap:8px"><button type="button" onclick="chonStickerNhan()" style="flex:1;background:#2b2b2b;color:#fff;border:none;border-radius:8px;padding:8px;font-size:12px">+ Gắn PNG</button><button type="button" id="nut-luu-sticker-nhan" onclick="luuStickerNhanRieng();lamSangNut(this,'')" style="background:#FFD700;color:#000;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700">Lưu sticker</button><button type="button" id="nut-xoa-sticker-nhan" onclick="xoaStickerNhan();lamSangNut(this,'')" style="background:#2b2b2b;color:#FFD700;border:none;border-radius:8px;padding:8px 12px;font-size:12px">Xóa</button></div><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="color:#bbb;font-size:12px;white-space:nowrap">Kích thước</span><input id="thanh-kich-thuoc-sticker" type="range" min="20" max="140" value="36" oninput="datKichThuocStickerNhan(this.value)" style="flex:1"></div><input type="file" id="file-sticker-nhan" accept="image/png,.png" class="file-an" onchange="xemTruocStickerNhan(event)"></div>
 </div>
 <div id="hop-hoi"><p id="hop-hoi-tieu-de" style="color:#fff"></p><input id="hop-hoi-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><input id="hop-hoi-input-2" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" style="display:none;margin-top:8px"><textarea id="hop-hoi-textarea" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" style="display:none" placeholder=""></textarea><div id="hop-hoi-grip" class="hop-hoi-grip" style="display:none"></div><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopHoi(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
 <div id="hop-sp-lon" class="hop-lon"><p>⚙️ SP</p><label>Giá</label><input id="hop-sp-gia" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Tiêu đề</label><input id="hop-sp-tieude" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Chi tiết</label><textarea id="hop-sp-chitiet" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" placeholder=""></textarea><label>Link</label><input id="hop-sp-link" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopLonSP(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
 <div id="hop-tn-lon" class="hop-lon"><p>⚙️ TN</p><label>Tiêu đề</label><input id="hop-tn-tieude" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><label>Link</label><input id="hop-tn-link" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder=""><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopLonTN(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
-<div id="hop-goc-chup-lon" class="hop-lon"><p>⚙️ Góc chụp</p><div id="goc-chup-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"></div><div style="display:flex;gap:8px;margin-top:12px"><button onclick="themAnhGocChupBangLink()" style="flex:1;background:#333;color:#fff;border:none;border-radius:8px;padding:10px">Thêm bằng link</button><button onclick="lamSangNut(this,'');xoaHetAnhGocChup()" style="flex:1;background:#333;color:#FF6B6B;border:none;border-radius:8px;padding:10px">Xóa</button></div><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopLonGocChup(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
+<div id="hop-goc-chup-lon" class="hop-lon"><p>⚙️ Góc chụp</p><div id="goc-chup-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"></div><div style="display:flex;gap:8px;margin-top:12px"><button onclick="themAnhGocChupBangLink()" style="flex:1;background:#333;color:#fff;border:none;border-radius:8px;padding:10px">Thêm bằng link</button><button onclick="lamSangNut(this,'');xoaHetAnhGocChup()" style="flex:1;background:#333;color:#FFD700;border:none;border-radius:8px;padding:10px">Xóa</button></div><div style="display:flex;justify-content:flex-end;gap:16px;margin-top:16px"><button onclick="lamSangNut(this,'');dongHopLonGocChup(true)" style="background:none;border:none;color:#FFD700;font-weight:700">OK</button></div></div>
 
 <button id="nut-admin-an" class="nut-admin-an" onclick="event.stopPropagation();bamNutAdminAn(event)">⋮</button>
 
@@ -973,7 +993,7 @@ function nenAnhUpload(file,maxW,chatLuong,cb){
   docFileGocDataUrl(file, cb);
 }
 
-function dongTatCaMenu(){ var mb=document.getElementById('menu-bo-nho-tren'); if(mb) mb.style.display='none'; 
+function dongTatCaMenu(){ try{ if(typeof huyXemTruocStickerNhan==='function') huyXemTruocStickerNhan(); }catch(e){} var mb=document.getElementById('menu-bo-nho-tren'); if(mb) mb.style.display='none'; 
   document.querySelectorAll('.menu-dong,.menu-icon,.menu-home,.menu-slide,.menu-tab,.menu-vuong-phai,.menu-nhan-tin,.menu-avatar,.menu-admin-an').forEach(function(m){m.style.display='none'});
   document.querySelectorAll('.ds-link-gal-menu.mo').forEach(function(gm){gm.classList.remove('mo')});
 }
@@ -1396,13 +1416,13 @@ function capNhatNutKieuTen(){
 }
 
 function capNhatXemTruocTenTuDo(){
-  /* NHẬP TỰ DO: không đụng vào giá trị, không ép phông, không ép cỡ, không ép đậm - chỉ đổi màu xem trước */
   var ta = document.getElementById('o-ten-tu-do');
   if(!ta)return;
   var st0 = layTrangThaiKieuHienTai();
   ta.style.textTransform='none';
   ta.style.fontFamily = st0.fontFamily || layFontFamilyTuCfg({phongChu: st0.phongChu, script: st0.script});
   ta.style.color = (mucSuaNhanHienTai === 'slogan') ? mauTamSlogan : mauTamTen;
+  try{ if(mucSuaNhanHienTai==='slogan'){ var scS=(typeof layKichThuocSlogan==='function')?layKichThuocSlogan():100; ta.style.setProperty('font-size',(15*scS/100).toFixed(1)+'px','important'); } else { var scN=(typeof layKichThuocNhan==='function')?layKichThuocNhan():100; ta.style.setProperty('font-size',(22*scN/100).toFixed(1)+'px','important'); } ta.style.setProperty('line-height','1.15','important'); }catch(e){}
 }
 
 function chonPhongChuNhan(preset){
@@ -1535,7 +1555,7 @@ function luuTenTuDo(){
     setLS('mau_ten', mauTamTen);
     document.title = val.replace(/\n+/g,' ') + ' - Store';
   }
-  luuLenChoChung();
+  try{ _dangLuuMenuLon=true; }catch(e){} try{ luuLenChoChung(); }catch(e){} setTimeout(function(){ try{ _dangLuuMenuLon=false; }catch(e){} }, 600);
 }
 
 /* ===== MENU TỔNG HỢP - LIÊN KẾT (tích hợp vào menu tên cửa hàng, cùng kho icons với hàng ngang trên cùng) ===== */
@@ -1927,7 +1947,7 @@ function moHopThemIcon(){if(!laChu())return;var h=document.getElementById('hop-t
 function dongHopThemIcon(){document.getElementById('hop-them-icon').style.display='none'}
 function taiIconMoi(){var inp=document.getElementById('o-link-icon-moi');var link=(inp?inp.value:'').trim();var pv=document.getElementById('xem-truoc-icon-moi');if(!link){var f=document.getElementById('file-icon-moi');f.onchange=function(){var file=f.files[0];if(!file)return;docFileGocDataUrl(file,function(dataUrl){iconMoiTam=dataUrl;if(pv){pv.src=dataUrl;pv.style.display='block'}})};f.click();return}try{var u=new URL(link.indexOf('http')===0?link:'https://'+link);var fav='https://www.google.com/s2/favicons?domain='+u.hostname+'&sz=64';iconMoiTam=fav;if(pv){pv.src=fav;pv.style.display='block'}}catch(e){if(pv){pv.removeAttribute('src');pv.style.display='none'}}}
 function luuIconMoi(){var inp=document.getElementById('o-link-icon-moi');var link=(inp?inp.value:'').trim();if(!link){if(inp)inp.focus();return}taoIcon(link,iconMoiTam||'');luuIcons();iconMoiTam=''}
-function taoIcon(link,icon){var wrap=document.getElementById('danh-sach-icon-moi');if(!wrap)return;var div=document.createElement('div');div.className='icon-item';div.dataset.link=link||'';var imgSrc=icon||'';if(!imgSrc){try{var u=new URL(link.indexOf('http')===0?link:'https://'+link);imgSrc='https://www.google.com/s2/favicons?domain='+u.hostname+'&sz=64'}catch(e){imgSrc=SVG_ICON_FALLBACK}}div.innerHTML='<img src="'+imgSrc+'" alt="" onclick="moLinkIcon(this)"><button class="nut-ba-cham-icon" onclick="event.stopPropagation();bamBaChamIcon(event,this)">⋮</button><div class="menu-icon"><button onclick="doiLinkIcon(this)">Đổi link</button><button onclick="doiIconUpload(this)">Đổi icon</button><button onclick="xoaIcon(this)" style="color:#FF6B6B">Xóa</button></div>';div.querySelector('img').onerror=function(){if(this.src!==SVG_ICON_FALLBACK)this.src=SVG_ICON_FALLBACK;};wrap.appendChild(div);return div}
+function taoIcon(link,icon){var wrap=document.getElementById('danh-sach-icon-moi');if(!wrap)return;var div=document.createElement('div');div.className='icon-item';div.dataset.link=link||'';var imgSrc=icon||'';if(!imgSrc){try{var u=new URL(link.indexOf('http')===0?link:'https://'+link);imgSrc='https://www.google.com/s2/favicons?domain='+u.hostname+'&sz=64'}catch(e){imgSrc=SVG_ICON_FALLBACK}}div.innerHTML='<img src="'+imgSrc+'" alt="" onclick="moLinkIcon(this)"><button class="nut-ba-cham-icon" onclick="event.stopPropagation();bamBaChamIcon(event,this)">⋮</button><div class="menu-icon"><button onclick="doiLinkIcon(this)">Đổi link</button><button onclick="doiIconUpload(this)">Đổi icon</button><button onclick="xoaIcon(this)" style="color:#FFD700">Xóa</button></div>';div.querySelector('img').onerror=function(){if(this.src!==SVG_ICON_FALLBACK)this.src=SVG_ICON_FALLBACK;};wrap.appendChild(div);return div}
 function bamBaChamIcon(e,btn){
   if(e)e.stopPropagation();
   if(!laChu())return;
@@ -1956,7 +1976,7 @@ var iconHomeTam='';
 function themTheHomeMoi(){if(!laChu())return;var h=document.getElementById('hop-them-the-home');var t=document.getElementById('o-ten-the-home-moi');var l=document.getElementById('o-link-the-home-moi');if(t)t.value='';if(l)l.value='';iconHomeTam='';var pv=document.getElementById('xem-truoc-icon-the-home');if(pv)pv.style.display='none';h.style.display='block';if(t)t.focus()}
 function dongHopThemTheHome(){document.getElementById('hop-them-the-home').style.display='none'}
 function taiIconTheHome(){var f=document.getElementById('file-icon-the-home-moi');f.onchange=function(){var file=f.files[0];if(!file)return;docFileGocDataUrl(file,function(dataUrl){iconHomeTam=dataUrl;var pv=document.getElementById('xem-truoc-icon-the-home');if(pv){pv.src=dataUrl;pv.style.display='block'}})};f.click()}
-function luuTheHomeMoi(){var tEl=document.getElementById('o-ten-the-home-moi');var lEl=document.getElementById('o-link-the-home-moi');var _rawTen=(tEl?tEl.value:'');var ten=_rawTen.trim()? _rawTen:'';var link=(lEl?lEl.value:'').trim();if(!ten){if(tEl)tEl.focus();return}taoCardHome({ten:ten,link:link,icon:iconHomeTam||''});luuHome()}
+function luuTheHomeMoi(){var tEl=document.getElementById('o-ten-the-home-moi');var lEl=document.getElementById('o-link-the-home-moi');var _rawTen=(tEl?tEl.value:'');var ten=_rawTen.trim()? _rawTen:'';var link=(lEl?lEl.value:'').trim();if(!ten){if(tEl)tEl.focus();return}taoCardHome({ten:ten,link:link,icon:iconHomeTam||''});luuHome();try{iconHomeTam='';}catch(e){}try{if(typeof dongHopThemTheHome==='function')dongHopThemTheHome();}catch(e){}}
 function taoCardHome(o){
   var wrap=document.getElementById('danh-sach-home');
   if(!wrap)return;
@@ -1968,7 +1988,7 @@ function taoCardHome(o){
   var iconHtml=o.icon?'<img class="card-img" src="'+o.icon+'" alt="">':'<div class="card-img" style="display:flex;align-items:center;justify-content:center;font-size:24px">🔗</div>';
   var link=o.link||'';
   div.dataset.link=link;
-  div.innerHTML=iconHtml+'<div class="card-text"><p class="card-title"></p><p class="card-sub"></p></div><button type="button" class="nut-ba-cham-home">⋮</button><div class="menu-home"><button type="button" class="act-link">Gắn link</button><button type="button" class="act-ten">Đổi tên thẻ</button><button type="button" class="act-icon">Thay đổi icon</button><button type="button" class="act-xoa" style="color:#FF6B6B">Xóa</button></div>';
+  div.innerHTML=iconHtml+'<div class="card-text"><p class="card-title"></p><p class="card-sub"></p></div><button type="button" class="nut-ba-cham-home">⋮</button><div class="menu-home"><button type="button" class="act-link">Gắn link</button><button type="button" class="act-ten">Đổi tên thẻ</button><button type="button" class="act-icon">Thay đổi icon</button><button type="button" class="act-xoa" style="color:#FFD700">Xóa</button></div>';
   div.querySelector('.card-title').textContent=tenHienThi;
 
   var btnMore=div.querySelector('.nut-ba-cham-home');
@@ -2155,7 +2175,7 @@ function taoSanPham(anh,ten,chiTiet,gia,link,anhPhu,nhanTin,nhanTinTen){
   div.dataset.anhGoc=anh||'';
   div.dataset.nhanTin=(nhanTin||'').trim()||'https://m.me/DaculaWood.ART';
   div.dataset.nhanTinTen=(nhanTinTen||'').trim()||'Nhắn tin';
-  div.innerHTML='<div class="anh-sp-wrap"><img class="anh-sp" alt=""><span class="badge-anh"></span></div><div class="anh-phu-row"></div><div class="khung-thong-tin-sp"><button type="button" class="nut-nhan-tin-sp">Nhắn tin</button><div class="card-text"><p class="card-title"></p><p class="card-sub"></p><p class="card-gia"></p><a class="link-sp"></a></div></div><button type="button" class="nut-ba-cham-home">⋮</button><div class="menu-home"><button type="button" class="act-sp-sp">⚙️ SP</button><button type="button" class="act-sp-gocchup">⚙️ Góc chụp</button><button type="button" class="act-sp-tn">⚙️ TN</button><button type="button" class="act-sp-xoa" style="color:#FF6B6B">Xóa</button></div>';
+  div.innerHTML='<div class="anh-sp-wrap"><img class="anh-sp" alt=""><span class="badge-anh"></span></div><div class="anh-phu-row"></div><div class="khung-thong-tin-sp"><button type="button" class="nut-nhan-tin-sp">Nhắn tin</button><div class="card-text"><p class="card-title"></p><p class="card-sub"></p><p class="card-gia"></p><a class="link-sp"></a></div></div><button type="button" class="nut-ba-cham-home">⋮</button><div class="menu-home"><button type="button" class="act-sp-sp">⚙️ SP</button><button type="button" class="act-sp-gocchup">⚙️ Góc chụp</button><button type="button" class="act-sp-tn">⚙️ TN</button><button type="button" class="act-sp-xoa" style="color:#FFD700">Xóa</button></div>';
 
   var mainImg=div.querySelector('img.anh-sp');
   if(mainImg && anh){
@@ -3388,7 +3408,7 @@ function capNhatMapBoNhoAo(){
         if(fill) fill.style.width = pct+'%';
         var chu = document.getElementById('bo-nho-ao-chu');
         if(chu) chu.innerHTML = 'Đã dùng: <b>'+dinhDangMB(info.used)+' / '+dinhDangMB(info.limit)+'</b><br>Còn trống: <b>'+dinhDangMB(Math.max(0, info.limit-info.used))+'</b><br>File up từ máy: <b>'+info.count+' file</b><br>Link: <b>0 link</b><br>Like: <b>0</b>';
-        if(fill){ fill.style.background = pct>=90 ? 'linear-gradient(90deg,#FF3B30,#FF6B6B)' : pct>=70 ? 'linear-gradient(90deg,#FF9D00,#FFD700)' : 'linear-gradient(90deg,#FFD700,#FF9D00)'; }
+        if(fill){ fill.style.background = pct>=90 ? 'linear-gradient(90deg,#FF3B30,#FFD700)' : pct>=70 ? 'linear-gradient(90deg,#FF9D00,#FFD700)' : 'linear-gradient(90deg,#FFD700,#FF9D00)'; }
       }catch(e){}
       try{
         moBoNhoAo().then(function(db){
@@ -5152,7 +5172,7 @@ function duLieuTrangMoi(){
   };
 }
 
-function layHetDuLieuShop(){
+var _dangLuuMenuLon=false; function layHetDuLieuShop(){
   var data=duLieuTrangMoi();
   data['dw_updated_at_'+K]=String(layMocThoiGianCapNhat()||Date.now());
   data['dw_deleted_keys_'+K]=JSON.stringify(layDanhSachDaXoa());
@@ -5160,6 +5180,7 @@ function layHetDuLieuShop(){
     if(window.localStorage){
       for(var i=0;i<localStorage.length;i++){
         var k=localStorage.key(i);
+        if(_dangLuuMenuLon && (k==='dw_sticker_nhan'||k==='dw_sticker_nhan_v4'||k==='dw_sticker_nhan_size')){ continue; }
         if(k&&k.indexOf('dw_')===0&&k!==('dw_la_chu_'+K)&&k!==('dw_active_tab_'+K)){
           data[k]=localStorage.getItem(k);
         }
@@ -6061,7 +6082,7 @@ document.addEventListener('DOMContentLoaded',function(){try{caiVuotChuyenTab();}
     
   </div>
 </div>
-<div id="nen-mo-mau-tu-do" onclick="if(window._tapLaVuot) return; event.stopPropagation();dongMenuMauTuDo()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:6850"></div>
+<div id="nen-mo-mau-tu-do" onclick="if(window._tapLaVuot) return; event.stopPropagation();dongMenuMauTuDo()" style="display:none;position:fixed;inset:0;background:transparent;z-index:6850"></div>
 <div id="menu-mau-tu-do" onclick="event.stopPropagation()" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#232323;border:1px solid #555;border-radius:14px;padding:16px 12px 14px;width:min(220px,calc(100vw - 32px));overflow:hidden;box-sizing:border-box;z-index:6950;box-shadow:0 16px 40px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.06)">
   
   
@@ -6202,9 +6223,25 @@ function capNhatTuThanhMoi(clientX){
 
 <script>
 /* Sticker nhãn - chỉ cho gắn PNG, không can thiệp gì khác */
+var _phienStickerNhan=0;
 function chonStickerNhan(){ try{ var f=document.getElementById('file-sticker-nhan'); if(f) f.click(); }catch(e){} }
-function hienStickerNhan(src){ try{ var w=document.getElementById('sticker-nhan-wrap'); var im=document.getElementById('sticker-nhan-img'); if(!w||!im) return; if(src){ im.src=src; w.style.display='block'; } else { w.style.display='none'; im.removeAttribute('src'); } }catch(e){} }
-function luuStickerNhan(e){ try{ var file=e.target.files&&e.target.files[0]; if(!file) return; var isPng=(file.type==='image/png'||file.name.toLowerCase().endsWith('.png')); if(!isPng){ alert('Chỉ nhận file PNG thôi em nhé'); e.target.value=''; return; } var rd=new FileReader(); rd.onload=function(){ try{ localStorage.setItem('dw_sticker_nhan', rd.result); }catch(err){} hienStickerNhan(rd.result); }; rd.readAsDataURL(file); }catch(err){} }
+function hienStickerNhan(src){ try{ var w=document.getElementById('sticker-nhan-wrap'); var im=document.getElementById('sticker-nhan-img'); if(!w||!im) return; if(src){ im.src=src; w.style.display='block'; } else { w.style.display='none'; try{ im.src=''; }catch(e){} im.removeAttribute('src'); } }catch(e){} }
+var _stickerNhanTam=null; function luuStickerNhanRieng(){ try{ if(!_stickerNhanTam){ try{ if(typeof danhDauDaXoa==='function') danhDauDaXoa('sticker_nhan'); }catch(e){} return; } var tam=_stickerNhanTam; try{ localStorage.setItem('dw_sticker_nhan', tam); }catch(e){} try{ if(typeof setLS==='function') setLS('sticker_nhan', tam); }catch(e){} _stickerNhanTam=null; try{ if(typeof capNhatMocThoiGian==='function') capNhatMocThoiGian(); }catch(e){} }catch(e){} } function xemTruocStickerNhan(e){ try{ var file=e.target.files&&e.target.files[0]; if(!file) return; var isPng=(file.type==='image/png'||file.name.toLowerCase().endsWith('.png')); if(!isPng){ alert('Chỉ nhận file PNG thôi em nhé'); e.target.value=''; return; } var phien=++_phienStickerNhan; var rd=new FileReader(); rd.onload=function(){ try{ if(phien!==_phienStickerNhan) return; _stickerNhanTam=rd.result; hienStickerNhan(rd.result); }catch(err){} }; rd.readAsDataURL(file); }catch(err){} } function luuStickerNhan(e){ try{ xemTruocStickerNhan(e); }catch(err){} } function huyXemTruocStickerNhan(){ try{ if(!_stickerNhanTam) return; _stickerNhanTam=null; try{ var f0=document.getElementById('file-sticker-nhan'); if(f0) f0.value=''; }catch(e){} var daLuu=''; try{ daLuu=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} if(!daLuu){ try{ var daXoa=false; try{ if(typeof layDanhSachDaXoa==='function') daXoa=layDanhSachDaXoa().indexOf('sticker_nhan')!==-1; }catch(e){} if(!daXoa) daLuu=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } hienStickerNhan(daLuu||''); }catch(e){} }
+var ANH_NHAN_DIEN_EP_VERSION="2026-12-12-nhan-dien-1";
+var _phienAnhNhanDien=0;
+function layAnhNhanDienChiaSe(){ try{ return getLS('anh_nhan_dien_chia_se')||''; }catch(e){ return ''; } }
+function hienAnhNhanDienChiaSe(){ try{ var custom=layAnhNhanDienChiaSe(); var img=document.getElementById('anh-nhan-dien-xem-truoc'); var src=custom||'https://dwood-art.github.io/preview.jpg?v=20261213'; if(img) img.src=src; }catch(e){} }
+function chonAnhNhanDienChiaSe(){ try{ var f=document.getElementById('file-anh-nhan-dien'); if(f) f.click(); }catch(e){} }
+function luuAnhNhanDienThongMinh(e){ try{ var file=e.target.files&&e.target.files[0]; if(!file) return; var phien=++_phienAnhNhanDien; var rd=new FileReader(); rd.onload=function(){ try{ if(phien!==_phienAnhNhanDien) return; try{ if(typeof setLS==='function'){ setLS('anh_nhan_dien_chia_se', rd.result); setLS('anh_nhan_dien_ep_version', ANH_NHAN_DIEN_EP_VERSION); } }catch(err){} hienAnhNhanDienChiaSe(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){} }catch(err){} }; rd.readAsDataURL(file); }catch(err){} }
+function xoaAnhNhanDienChiaSe(){ try{ _phienAnhNhanDien++; }catch(e){} try{ var f0=document.getElementById('file-anh-nhan-dien'); if(f0) f0.value=''; }catch(e){} try{ if(typeof setLS==='function') setLS('anh_nhan_dien_chia_se',''); }catch(e){} hienAnhNhanDienChiaSe(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }
+function epAnhNhanDienChiaSe(){ try{ var v=''; try{ v=getLS('anh_nhan_dien_ep_version')||''; }catch(e){} if(v===ANH_NHAN_DIEN_EP_VERSION) return; try{ if(typeof setLS==='function'){ setLS('anh_nhan_dien_chia_se',''); setLS('anh_nhan_dien_ep_version', ANH_NHAN_DIEN_EP_VERSION); } }catch(e){} hienAnhNhanDienChiaSe(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }catch(e){} }
+function layKichThuocNhan(){ try{ var v=parseInt(getLS('kich_thuoc_nhan')||''); if(!isNaN(v)) return Math.max(60,Math.min(150,v)); return 100; }catch(e){ return 100; } }
+function layKichThuocSlogan(){ try{ var v=parseInt(getLS('kich_thuoc_slogan')||''); if(!isNaN(v)) return Math.max(60,Math.min(150,v)); return layKichThuocNhan(); }catch(e){ return 100; } }
+function apDungKichThuocNhan(){ try{ var pct=layKichThuocNhan(); var sc=pct/100; var r=document.getElementById('thanh-kich-thuoc-nhan'); if(r) r.value=pct; var lbl=document.getElementById('nhan-kich-thuoc-nhan'); if(lbl) lbl.textContent=pct+'%'; var nm=document.getElementById('ten-thuong-hieu'); if(nm){ nm.style.setProperty('font-size',(22*sc).toFixed(1)+'px','important'); } try{ if(typeof capNhatXemTruocTenTuDo==='function') capNhatXemTruocTenTuDo(); }catch(e){} }catch(e){} }
+function apDungKichThuocSlogan(){ try{ var pct=layKichThuocSlogan(); var sc=pct/100; var r=document.getElementById('thanh-kich-thuoc-slogan'); if(r) r.value=pct; var lbl=document.getElementById('nhan-kich-thuoc-slogan'); if(lbl) lbl.textContent=pct+'%'; var sl=document.getElementById('slogan'); if(sl){ sl.style.setProperty('font-size',(15*sc).toFixed(1)+'px','important'); } try{ if(typeof capNhatXemTruocTenTuDo==='function') capNhatXemTruocTenTuDo(); }catch(e){} }catch(e){} }
+function apDungKichThuocNhanSlogan(){ try{ apDungKichThuocNhan(); apDungKichThuocSlogan(); }catch(e){} }
+function datKichThuocNhan(v){ try{ var pct=parseInt(v); if(isNaN(pct)) return; pct=Math.max(60,Math.min(150,pct)); try{ if(typeof setLS==='function') setLS('kich_thuoc_nhan',String(pct)); }catch(e){} apDungKichThuocNhan(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }catch(e){} }
+function datKichThuocSlogan(v){ try{ var pct=parseInt(v); if(isNaN(pct)) return; pct=Math.max(60,Math.min(150,pct)); try{ if(typeof setLS==='function') setLS('kich_thuoc_slogan',String(pct)); }catch(e){} apDungKichThuocSlogan(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }catch(e){} }
 function layKichThuocStickerNhan(){ try{ var v=parseInt(localStorage.getItem('dw_sticker_nhan_size')||'36'); if(isNaN(v)) v=36; return Math.max(20, Math.min(140, v)); }catch(e){ return 36; } }
 function apDungKichThuocStickerNhan(){ try{ var s=layKichThuocStickerNhan(); var w=document.getElementById('sticker-nhan-wrap'); if(w){ w.style.width=s+'px'; w.style.height=s+'px'; } var r=document.getElementById('thanh-kich-thuoc-sticker'); if(r) r.value=s; }catch(e){} }
 function doiKichThuocStickerNhan(d){ try{ var s=layKichThuocStickerNhan()+d; s=Math.max(20, Math.min(140, s)); localStorage.setItem('dw_sticker_nhan_size', String(s)); apDungKichThuocStickerNhan(); }catch(e){} }
@@ -6218,7 +6255,7 @@ document.addEventListener('click', function(e){
   try{
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if(!btn) return;
-    if(btn.id==='nut-luu-top-hop-nhan' || btn.id==='nut-xoa-sticker-nhan') return; // 2 nút này đã có toast riêng, tránh hiện 2 lần
+    if(btn.id==='nut-luu-top-hop-nhan' || btn.id==='nut-xoa-sticker-nhan' || btn.id==='nut-luu-sticker-nhan') return; // 2 nút này đã có toast riêng, tránh hiện 2 lần
     var txt = (btn.textContent||'').trim();
     var idCls = (btn.id||'') + ' ' + (btn.className||'') + ' ' + (btn.getAttribute('onclick')||'');
     var isLuu = txt.indexOf('Lưu')!==-1 || txt.indexOf('lưu')!==-1 || /luu|save/i.test(idCls);
@@ -6228,8 +6265,8 @@ document.addEventListener('click', function(e){
   }catch(err){}
 }, true);
 
-function xoaStickerNhan(){ try{ localStorage.removeItem('dw_sticker_nhan'); }catch(e){} hienStickerNhan(''); var f=document.getElementById('file-sticker-nhan'); if(f) f.value=''; }
-(function(){ try{ var s=localStorage.getItem('dw_sticker_nhan'); if(s) hienStickerNhan(s); apDungKichThuocStickerNhan(); }catch(e){} })();
+function xoaStickerNhan(){ try{ _phienStickerNhan++; }catch(e){} try{ _stickerNhanTam=null; }catch(e){} try{ var f0=document.getElementById('file-sticker-nhan'); if(f0) f0.value=''; }catch(e){} hienStickerNhan(''); try{ localStorage.removeItem('dw_sticker_nhan'); }catch(e){} try{ localStorage.removeItem('dw_sticker_nhan_v4'); }catch(e){} try{ if(typeof danhDauDaXoa==='function') danhDauDaXoa('sticker_nhan'); }catch(e){} }
+(function(){ try{ var s=''; try{ s=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} if(!s){ try{ var daXoa=false; try{ if(typeof layDanhSachDaXoa==='function') daXoa=layDanhSachDaXoa().indexOf('sticker_nhan')!==-1; }catch(e){} if(!daXoa) s=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } if(s) hienStickerNhan(s); apDungKichThuocStickerNhan(); try{ if(!getLS('kich_thuoc_slogan')&&getLS('kich_thuoc_nhan')) setLS('kich_thuoc_slogan', getLS('kich_thuoc_nhan')); }catch(e){} apDungKichThuocNhanSlogan(); try{ epAnhNhanDienChiaSe(); hienAnhNhanDienChiaSe(); }catch(e){} }catch(e){} })();
 </script>
 
 <script>
@@ -6265,10 +6302,10 @@ var _tapStartX=0,_tapStartY=0,_tapStartT=0,_tapLaVuot=false; window._tapLaVuot=f
       var hopPhong=document.getElementById('hop-phong-to-anh');
       var menuMau=document.getElementById('menu-mau-tu-do');
       var hopLink2=document.getElementById('hop-link-gallery');
-      var coMenuMo = menuDangMo(hopNhan) || menuDangMo(hopHoi) || menuDangMo(hopSP) || menuDangMo(hopTN) || menuDangMo(hopPhong) || menuDangMo(menuMau) || menuDangMo(hopLink2) || document.querySelector('.menu-dong[style*="block"], .menu-slide[style*="block"], .menu-home[style*="block"], .menu-icon[style*="block"], .menu-tab[style*="block"], .menu-vuong-phai[style*="block"], .menu-nhan-tin[style*="block"], .menu-avatar[style*="block"]');
+      var hopThemThe=document.getElementById('hop-them-the-home'); var coMenuMo = menuDangMo(hopNhan) || menuDangMo(hopHoi) || menuDangMo(hopSP) || menuDangMo(hopTN) || menuDangMo(hopPhong) || menuDangMo(menuMau) || menuDangMo(hopLink2) || menuDangMo(hopThemThe) || document.querySelector('.menu-dong[style*="block"], .menu-slide[style*="block"], .menu-home[style*="block"], .menu-icon[style*="block"], .menu-tab[style*="block"], .menu-vuong-phai[style*="block"], .menu-nhan-tin[style*="block"], .menu-avatar[style*="block"]');
       if(!coMenuMo) return;
       // Thoát tất cả, không lưu, không hiện tick xanh
-      try{ if(menuDangMo(hopNhan) && typeof dongHopTuyBienTen==='function') dongHopTuyBienTen(); }catch(err){}
+      try{ if(menuDangMo(hopNhan) && typeof dongHopTuyBienTen==='function') dongHopTuyBienTen(); }catch(err){} try{ if(menuDangMo(hopThemThe) && typeof dongHopThemTheHome==='function') dongHopThemTheHome(); }catch(err){}
       try{ if(menuDangMo(hopHoi) && typeof dongHopHoi==='function') dongHopHoi(false, true); }catch(err){}
       try{ if(menuDangMo(hopSP) && typeof dongHopLonSP==='function') dongHopLonSP(false, true); }catch(err){}
       try{ if(menuDangMo(hopTN) && typeof dongHopLonTN==='function') dongHopLonTN(false, true); }catch(err){}
@@ -6282,6 +6319,201 @@ var _tapStartX=0,_tapStartY=0,_tapStartT=0,_tapLaVuot=false; window._tapLaVuot=f
   document.addEventListener('click', dongTatCaKhiBamNgoai, true);
 })();
 </script>
+<script>
+function layNenToanShop(){ try{ return getLS('nen_toan_shop')||''; }catch(e){ return ''; } }
+function apDungNenToanShop(){ try{ var nen=layNenToanShop(); var lop=document.getElementById('nen-co-dinh'); if(!lop){ lop=document.createElement('div'); lop.id='nen-co-dinh'; document.body.prepend(lop); } if(nen){ lop.style.setProperty('background-image','url('+JSON.stringify(nen)+')','important'); lop.style.setProperty('background-size','cover','important'); lop.style.setProperty('background-position','center','important'); lop.style.setProperty('background-repeat','no-repeat','important'); lop.style.display='block'; } else { lop.style.removeProperty('background-image'); lop.style.display='none'; } document.body.style.removeProperty('background-image'); document.body.style.removeProperty('background-size'); document.body.style.removeProperty('background-position'); document.body.style.removeProperty('background-repeat'); document.body.style.removeProperty('background-attachment'); }catch(e){} }
+function hienNenToanShop(){ try{ var nen=layNenToanShop(); var th=document.getElementById('nen-toan-shop-xem-truoc'); if(th){ if(nen){ th.src=nen; th.style.opacity='1'; } else { th.removeAttribute('src'); th.style.opacity='0.35'; } } apDungNenToanShop(); }catch(e){} }
+var _phienNenToanShop=0;
+function chonNenToanShop(){ try{ var f=document.getElementById('file-nen-toan-shop'); if(f) f.click(); }catch(e){} }
+function luuNenToanShop(e){ try{ var file=e.target.files&&e.target.files[0]; if(!file) return; var phien=++_phienNenToanShop; var rd=new FileReader(); rd.onload=function(){ try{ if(phien!==_phienNenToanShop) return; try{ if(typeof setLS==='function') setLS('nen_toan_shop', rd.result); }catch(err){} hienNenToanShop(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){} }catch(err){} }; rd.readAsDataURL(file); }catch(err){} }
+function xoaNenToanShop(){ try{ _phienNenToanShop++; }catch(e){} try{ var f0=document.getElementById('file-nen-toan-shop'); if(f0) f0.value=''; }catch(e){} try{ if(typeof setLS==='function') setLS('nen_toan_shop',''); }catch(e){} hienNenToanShop(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }
+document.addEventListener('DOMContentLoaded',function(){ try{ hienNenToanShop(); }catch(e){} try{ apDungNenToanShop(); }catch(e){} });
+</script>
+<style>
+/* Kính râm ĐẬM - bổ sung các phần còn đen: thanh Home/Shop, 3 ô +, nút phông, nút link, nút 3 chấm */
+.tabs,.tabs-outer,.tab,.goc-chup-o,.nut-phong-chu,.nut-tab-nhan,.nut-kieu,.nut-them-the,.nut-ba-cham-home,.nut-ba-cham-slide,.nut-nhan-tin-sp,.nut-chia-se-nen-tang,.ds-link-gal-ba-cham,.card-img,.link-tong-hop-btn,.hang-up-anh-video button,.hop-tuy-bien-ten .nut-kieu,.hop-tuy-bien-ten input,.hop-tuy-bien-ten select{background:rgba(0,0,0,0.58)!important;border:1px solid rgba(255,255,255,0.15)!important;box-shadow:0 8px 28px rgba(0,0,0,0.30)!important;backdrop-filter:blur(10px) saturate(120%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important;transition:background-color .35s ease,filter .35s ease,box-shadow .35s ease}
+/* 3 ô + : giữ viền đứt nhưng sáng viền lên để thấy là kính râm, không đen đặc */
+.goc-chup-o{border:1px dashed rgba(255,255,255,0.28)!important}
+/* Thanh Home/Shop ngoài: kính râm đậm, bo tròn */
+.tabs{background:rgba(0,0,0,0.58)!important}
+/* Nút Home/Shop đang chọn: SÁNG LÊN khi chuyển cảnh - kính sáng, không đen, không trắng đặc */
+.tab.tab-trang{background:rgba(255,255,255,0.20)!important;color:#fff!important;border:1px solid rgba(255,255,255,0.38)!important;box-shadow:0 0 18px rgba(255,255,255,0.22)!important;filter:brightness(1.30)!important;-webkit-backdrop-filter:blur(10px) saturate(140%)!important;backdrop-filter:blur(10px) saturate(140%)!important}
+/* Sáng lên khi chuyển cảnh Home <-> Shop */
+#phan-home.tab-mo,#phan-shop.tab-mo{animation:sang-khi-chuyen .45s ease}
+@keyframes sang-khi-chuyen{0%{filter:brightness(0.85)}45%{filter:brightness(1.28)}100%{filter:brightness(1)}}
+/* Giữ nút Lưu vàng, tab Nhãn/Slogan đang chọn vàng */
+#nut-luu-top-hop-nhan,.nut-tab-nhan.active,.nut-kieu.active{background-color:#FFD700!important;color:#000!important;border-color:#FFD700!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+/* Avatar / Nhãn / Slogan: KHÔNG khung - giữ nguyên */
+#khung-bia-shop,#khung-bia-shop *, .hang-logo-nhan,.hang-logo-nhan *, .hang-logo,.hang-logo *, .avatar,.bio,.ten-shop,.slogan{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline:none!important}
+#hop-tuy-bien-ten > div:first-child, #hop-tuy-bien-ten .nhom-tab-nhan, #hop-tuy-bien-ten #khung-o-nhap-ten, #hop-tuy-bien-ten #khu-kich-thuoc-nhan-slogan, #hop-tuy-bien-ten #khung-o-nhap-ten textarea{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.dw-footer-watermark,.dw-footer-watermark *{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<style>
+/* Chỉ 3 khung ảnh nhỏ ở trên làm trong suốt mờ + xốp - còn lại khôi phục mặc định */
+/* 1. Ba khung ảnh nhỏ ở trên: trong suốt, mờ, xốp */
+.goc-chup-o{background-color:rgba(255,255,255,0.06)!important;background-image:radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)!important;background-size:8px 8px!important;border:1px dashed rgba(255,255,255,0.35)!important;box-shadow:inset 0 0 18px rgba(255,255,255,0.08), 0 4px 18px rgba(0,0,0,0.18)!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important;color:rgba(255,255,255,0.85)!important}
+/* 2. Menu chính + các khung shop: khôi phục mặc định, KHÔNG trong suốt, KHÔNG kính râm, KHÔNG blur */
+.hop-tuy-bien-ten,.menu-nhan-tin,.menu-avatar,.menu-home,.menu-slide,.menu-icon,.menu-tab,.menu-vuong-phai,.menu-bo-nho-tren,.menu-admin-an,.menu-dong,.menu-gon-phai,.hop,.hop-lon,.hop-them-icon,.hop-hoi,.hop-chia-se-sheet{background:#1A1A1A!important;border:1px solid #333!important;box-shadow:0 14px 36px rgba(0,0,0,0.60)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tabs{background:#0c0c0c!important;border:1px solid #262626!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tab{background:#000!important;color:#fff!important;border:1px solid transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;animation:none!important}
+.tab.tab-trang{background:#fff!important;color:#000!important;border:1px solid #fff!important;box-shadow:none!important;filter:none!important}
+.card{background:#000!important;border:1px solid #2A2A2A!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card-sp{background:#111!important;border:1px solid #2A2A2A!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.slideshow{background:#111!important;border:1px solid #222!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nut-phong-chu{background:#222!important;border:1px solid #444!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nut-tab-nhan{background:#242424!important;border:1px solid #3d3d3d!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nut-kieu{background:#242424!important;border:1px solid #3d3d3d!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nut-them-the,.nut-ba-cham-home,.nut-ba-cham-slide,.nut-nhan-tin-sp,.nut-chia-se-nen-tang,.ds-link-gal-ba-cham,.card-img,.link-tong-hop-btn,.hang-up-anh-video button{background:#222!important;border:1px solid #444!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#phan-home.tab-mo,#phan-shop.tab-mo{animation:none!important;filter:none!important}
+/* Giữ nút Lưu vàng */
+#nut-luu-top-hop-nhan,.nut-tab-nhan.active,.nut-kieu.active{background-color:#FFD700!important;color:#000!important;border-color:#FFD700!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+/* Avatar / Nhãn / Slogan: KHÔNG khung - giữ nguyên */
+#khung-bia-shop,#khung-bia-shop *, .hang-logo-nhan,.hang-logo-nhan *, .hang-logo,.hang-logo *, .avatar,.bio,.ten-shop,.slogan{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline:none!important}
+.dw-footer-watermark,.dw-footer-watermark *{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<style>
+/* Menu chính Nhãn cửa hàng: khôi phục nền mặc định, giữ nguyên chức năng */
+#hop-tuy-bien-ten{background:#1A1A1A!important;border:1px solid #333!important;box-shadow:0 14px 36px rgba(0,0,0,0.88)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hop-tuy-bien-ten textarea,#hop-tuy-bien-ten select,#hop-tuy-bien-ten input[type="text"]{background:#222!important;color:#fff!important;border:1px solid #3a3a3a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Nút Lưu của menu Nhãn cửa hàng: đang đen -> chuyển thành VÀNG */
+#nut-luu-top-hop-nhan,#nut-luu-nhan-tu-do{background:#FFD700!important;background-color:#FFD700!important;color:#000!important;border:none!important;border-color:#FFD700!important;font-weight:700!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
+#nut-luu-top-hop-nhan:active,#nut-luu-nhan-tu-do:active{background:#FFD700!important;color:#000!important}
+/* Giữ 3 khung ảnh nhỏ ở trên: trong suốt mờ + xốp */
+.goc-chup-o{background-color:rgba(255,255,255,0.06)!important;background-image:radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)!important;background-size:8px 8px!important;border:1px dashed rgba(255,255,255,0.35)!important;box-shadow:inset 0 0 18px rgba(255,255,255,0.08), 0 4px 18px rgba(0,0,0,0.18)!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important}
+</style>
+<style>
+/* FIX NHÃN / SLOGAN BỊ NHẢY CHÉO - do CSS trong suốt cũ đè lên (độ ưu tiên cao hơn) */
+/* Gỡ lớp trong suốt cho nút trong menu Nhãn cửa hàng, khôi phục nền mặc định */
+#hop-tuy-bien-ten{background:#1A1A1A!important;border:1px solid #333!important;box-shadow:0 14px 36px rgba(0,0,0,0.88)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Nút tab Nhãn / Slogan: CHƯA BẤM = TRẮNG, BẤM VÀO = VÀNG - độ ưu tiên cao nhất để thắng lớp transparent cũ */
+#hop-tuy-bien-ten .nhom-tab-nhan button.nut-tab-nhan{background:#242424!important;background-color:#242424!important;color:#fff!important;border:1px solid #3d3d3d!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hop-tuy-bien-ten .nhom-tab-nhan button.nut-tab-nhan.active{background:#FFD700!important;background-color:#FFD700!important;color:#000!important;border:1px solid #FFD700!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Nút Lưu ở trên cùng: VÀNG chữ đen, nhìn rõ như trong ảnh tham chiếu */
+#hop-tuy-bien-ten > div:first-child button#nut-luu-top-hop-nhan{background:#FFD700!important;background-color:#FFD700!important;color:#000!important;border:none!important;border-color:#FFD700!important;font-weight:700!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hop-tuy-bien-ten button#nut-luu-nhan-tu-do{background:#FFD700!important;background-color:#FFD700!important;color:#000!important;border:none!important;font-weight:700!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Các nút khác trong menu giữ nền mặc định, không trong suốt */
+#hop-tuy-bien-ten button.nut-kieu{background:#2a2a2a!important;color:#eee!important;border:1px solid #444!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hop-tuy-bien-ten button.nut-kieu.active{background:#FFD700!important;color:#000!important;border-color:#FFD700!important}
+/* Giữ 3 khung ảnh nhỏ ở trên: trong suốt mờ + xốp */
+.goc-chup-o{background-color:rgba(255,255,255,0.06)!important;background-image:radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)!important;background-size:8px 8px!important;border:1px dashed rgba(255,255,255,0.35)!important;box-shadow:inset 0 0 18px rgba(255,255,255,0.08), 0 4px 18px rgba(0,0,0,0.18)!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important}
+</style>
+<style>
+/* CHỈ LÀM 3 Ô VUÔNG Ở TRÊN - Menu chính giữ nguyên, không đụng */
+#khung-vuong-phai .khung-nua-trai,#khung-vuong-phai .khung-nua-giua,#khung-vuong-phai .khung-nua-phai{background-color:rgba(255,255,255,0.06)!important;background-image:radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)!important;background-size:8px 8px!important;border:1px dashed rgba(128,128,128,0.45)!important;box-shadow:inset 0 0 18px rgba(255,255,255,0.10), 0 4px 18px rgba(0,0,0,0.12)!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important}
+#khung-vuong-phai .khung-nua-trai img,#khung-vuong-phai .khung-nua-giua img,#khung-vuong-phai .khung-nua-phai img{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Giữ dấu + nhìn rõ trên nền trong suốt */
+#khung-vuong-phai .dau-cong-nua{color:#777!important}
+</style>
+<style>
+/* PHẦN TIẾP THEO: Home / Shop + Thêm thẻ + Thẻ đã hiển thị - trong suốt mờ + xốp - Menu chính giữ nguyên */
+#phan-home .tabs-outer .tabs,#phan-shop .tabs-outer .tabs,.tabs-outer .tabs{background-color:rgba(255,255,255,0.06)!important;background-image:radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)!important;background-size:8px 8px!important;border:1px dashed rgba(128,128,128,0.45)!important;box-shadow:inset 0 0 18px rgba(255,255,255,0.10), 0 4px 18px rgba(0,0,0,0.12)!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important}
+/* Nút Home / Shop chưa chọn: mờ xốp, chữ trắng */
+.tabs .tab{background-color:rgba(0,0,0,0.12)!important;background-image:radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)!important;background-size:8px 8px!important;color:#fff!important;border:1px dashed rgba(128,128,128,0.35)!important;box-shadow:none!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important}
+/* Nút đang chọn: trắng mờ xốp, chữ đen - vẫn nhìn rõ HOM đang chọn như trong video */
+.tabs .tab.tab-trang{background-color:rgba(255,255,255,0.88)!important;background-image:radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px)!important;color:#000!important;border:1px solid rgba(255,255,255,0.6)!important;box-shadow:0 0 14px rgba(255,255,255,0.18)!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important}
+/* Nút ↑ giữa Home / Shop */
+.tabs #nut-chia-se-app{background-color:rgba(255,255,255,0.06)!important;color:#fff!important;border:1px dashed rgba(128,128,128,0.35)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+/* Nút + Thêm thẻ */
+#phan-home .nut-them-the,#phan-shop .nut-them-the{background-color:rgba(255,255,255,0.06)!important;background-image:radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)!important;background-size:8px 8px!important;border:1px dashed rgba(128,128,128,0.45)!important;color:#fff!important;box-shadow:inset 0 0 18px rgba(255,255,255,0.10), 0 4px 18px rgba(0,0,0,0.12)!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important}
+/* Thẻ đã hiển thị: Facebook, Vị trí, thẻ link... */
+#phan-home .card,#danh-sach-home .card,#phan-shop .card-sp,#danh-sach-home .card-sp{background-color:rgba(255,255,255,0.06)!important;background-image:radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)!important;background-size:8px 8px!important;border:1px dashed rgba(128,128,128,0.45)!important;box-shadow:inset 0 0 18px rgba(255,255,255,0.10), 0 4px 18px rgba(0,0,0,0.12)!important;backdrop-filter:blur(12px) saturate(130%)!important;-webkit-backdrop-filter:blur(12px) saturate(130%)!important}
+/* Hộp Thêm thẻ liên kết: trong suốt mờ xốp */
+#hop-them-the-home{background-color:rgba(255,255,255,0.08)!important;background-image:radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px)!important;background-size:8px 8px!important;border:1px dashed rgba(128,128,128,0.45)!important;box-shadow:inset 0 0 18px rgba(255,255,255,0.10), 0 10px 28px rgba(0,0,0,0.18)!important;backdrop-filter:blur(14px) saturate(130%)!important;-webkit-backdrop-filter:blur(14px) saturate(130%)!important}
+#hop-them-the-home input,#hop-them-the-home button{background-color:rgba(0,0,0,0.12)!important;color:#fff!important;border:1px dashed rgba(128,128,128,0.35)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+</style>
+<style>
+/* KÍNH RÂM TRƠN MỊN - BỎ HẾT CHẤM CHẤM - giữ trong suốt, không còn xốp */
+.goc-chup-o,#khung-vuong-phai .khung-nua-trai,#khung-vuong-phai .khung-nua-giua,#khung-vuong-phai .khung-nua-phai,.tabs-outer .tabs,.tabs .tab,#phan-home .nut-them-the,#phan-shop .nut-them-the,#phan-home .card,#danh-sach-home .card,#phan-shop .card-sp,#danh-sach-home .card-sp,#hop-them-the-home{background-image:none!important;background-size:auto!important}
+.goc-chup-o,#khung-vuong-phai .khung-nua-trai,#khung-vuong-phai .khung-nua-giua,#khung-vuong-phai .khung-nua-phai{background-color:rgba(0,0,0,0.32)!important;border:1px solid rgba(255,255,255,0.14)!important;box-shadow:0 4px 18px rgba(0,0,0,0.22)!important;backdrop-filter:blur(10px) saturate(120%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important}
+.tabs-outer .tabs{background-color:rgba(0,0,0,0.32)!important;border:1px solid rgba(255,255,255,0.14)!important;box-shadow:0 4px 18px rgba(0,0,0,0.22)!important;backdrop-filter:blur(10px) saturate(120%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important}
+.tabs .tab{background-color:rgba(0,0,0,0.32)!important;color:#fff!important;border:1px solid rgba(255,255,255,0.14)!important;box-shadow:none!important;backdrop-filter:blur(10px) saturate(120%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important}
+.tabs .tab.tab-trang{background-color:rgba(255,255,255,0.88)!important;color:#000!important;border:1px solid rgba(255,255,255,0.6)!important;box-shadow:0 0 14px rgba(255,255,255,0.18)!important;backdrop-filter:blur(10px) saturate(120%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important}
+.tabs #nut-chia-se-app{background-color:rgba(0,0,0,0.32)!important;color:#fff!important;border:1px solid rgba(255,255,255,0.14)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
+#phan-home .nut-them-the,#phan-shop .nut-them-the{background-color:rgba(0,0,0,0.32)!important;color:#fff!important;border:1px solid rgba(255,255,255,0.14)!important;box-shadow:0 4px 18px rgba(0,0,0,0.22)!important;backdrop-filter:blur(10px) saturate(120%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important}
+#phan-home .card,#danh-sach-home .card,#phan-shop .card-sp,#danh-sach-home .card-sp{background-color:rgba(0,0,0,0.32)!important;border:1px solid rgba(255,255,255,0.14)!important;box-shadow:0 4px 18px rgba(0,0,0,0.22)!important;backdrop-filter:blur(10px) saturate(120%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important}
+#hop-them-the-home{background-color:rgba(0,0,0,0.38)!important;border:1px solid rgba(255,255,255,0.14)!important;box-shadow:0 10px 28px rgba(0,0,0,0.30)!important;backdrop-filter:blur(12px) saturate(120%)!important;-webkit-backdrop-filter:blur(12px) saturate(120%)!important}
+#hop-them-the-home input,#hop-them-the-home button{background-color:rgba(0,0,0,0.32)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,0.14)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
+</style>
+<style>
+/* BỎ 1 KHUNG VUÔNG THỪA Ở MỤC HOME / SHOP - chỉ còn mũi tên, không còn ô vuông */
+.tabs-outer{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tabs #nut-chia-se-app,.tabs-outer .tabs #nut-chia-se-app,#nut-chia-se-app{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline:none!important;padding:0 6px!important;min-width:0!important}
+</style>
+<style>
+/* ỔN ĐỊNH LẠI - Gỡ lớp phủ mờ + vệt trắng lớn ở dưới cùng khi kéo lên - Giữ nguyên mọi thứ khác */
+html{background:#000!important}
+body{background-color:#000!important;background-attachment:scroll!important;overflow-x:hidden!important}
+/* Gỡ blur chuyển cảnh gây lớp phủ mờ trên màn hình */
+#phan-home,#phan-shop{transition:opacity .20s ease,transform .20s ease!important;filter:none!important;will-change:auto!important;transform:none!important}
+#phan-home.tab-mo,#phan-shop.tab-mo,#phan-home.tab-an,#phan-shop.tab-an,#phan-home.tab-vao-mo,#phan-shop.tab-vao-mo{filter:none!important;animation:none!important}
+/* Gỡ quầng trắng gây vệt trắng ở dưới */
+.tabs .tab.tab-trang{box-shadow:none!important;filter:none!important}
+.goc-chup-o,#khung-vuong-phai .khung-nua-trai,#khung-vuong-phai .khung-nua-giua,#khung-vuong-phai .khung-nua-phai,.tabs-outer .tabs,.tabs .tab,#phan-home .nut-them-the,#phan-shop .nut-them-the,#phan-home .card,#danh-sach-home .card,#phan-shop .card-sp,#danh-sach-home .card-sp,#hop-them-the-home{box-shadow:0 4px 14px rgba(0,0,0,0.22)!important}
+/* Lớp phủ mờ khi không mở phải ẩn hẳn, không để lại vệt */
+#nen-mo-mau-tu-do,.hop-chia-se-overlay,#hop-phong-to-anh{display:none!important;visibility:hidden!important;pointer-events:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hop-chia-se-overlay.mo{display:flex!important;visibility:visible!important;pointer-events:auto!important}
+#hop-phong-to-anh.mo{display:flex!important;visibility:visible!important;pointer-events:auto!important}
+</style>
+<style>
+/* KHÓA CỨNG ẢNH NỀN - Ảnh nền đứng yên, mọi thứ nằm trên mặt ảnh nền và vuốt tự do */
+html{background:#000!important}
+body{background-color:#000!important;background-image:none!important;background-attachment:scroll!important}
+
+/* Nội dung nằm trên mặt ảnh nền, vuốt tự do */
+
+</style>
+<style>
+/* FIX NỀN GIẬT / NHẢY + THANH ĐEN CUỐI TRANG - Chỉ sửa nền, giữ nguyên tất cả còn lại */
+/* 1. Khóa cứng chiều cao nền bằng viewport lớn - thanh địa chỉ co lại cũng không resize, không giật */
+
+/* 2. Chặn kéo quá đà làm hở thanh đen ở cuối trang */
+
+/* 3. Bỏ 80px đen cuối trang của body, chuyển xuống chân trang để cuối trang vẫn là ảnh nền */
+
+
+/* 4. Bỏ blur tính lại trên từng pixel khi vuốt - đây mới là thứ làm giật chính, màu kính râm giữ nguyên */
+.goc-chup-o,#khung-vuong-phai .khung-nua-trai,#khung-vuong-phai .khung-nua-giua,#khung-vuong-phai .khung-nua-phai,.tabs-outer .tabs,.tabs .tab,#phan-home .nut-them-the,#phan-shop .nut-them-the,#phan-home .card,#danh-sach-home .card,#phan-shop .card-sp,#danh-sach-home .card-sp,#hop-them-the-home{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<style>
+/* NỀN TÁCH RIÊNG - Đứng yên, không liên quan gì tới vuốt */
+html{background:#000!important}
+body{background:transparent!important;background-color:transparent!important;background-image:none!important}
+#nen-co-dinh{position:fixed!important;top:0!important;left:0!important;width:100%!important;height:100%!important;height:100dvh!important;z-index:-1!important;pointer-events:none!important;background-color:#000!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+</style>
+<style>
+/* CHỐT NỀN - Khóa cứng + Tách lớp trong suốt + Lớp phủ trong suốt - Hết giật */
+/* 1. Đa nền tảng: điện thoại + máy tính đều dùng 1 lớp nền duy nhất, khóa bằng viewport lớn */
+html{background:#000!important}
+body{background:transparent!important;background-color:transparent!important;background-image:none!important;-webkit-overflow-scrolling:touch!important;isolation:isolate!important}
+/* 2. Khóa cứng hình nền: đứng yên tuyệt đối, không vẽ lại khi vuốt */
+#nen-co-dinh{position:fixed!important;top:0!important;left:0!important;width:100%!important;height:100vh!important;height:100dvh!important;height:100lvh!important;z-index:-1!important;pointer-events:none!important;overflow:hidden!important;contain:strict!important;transform:translateZ(0)!important;-webkit-transform:translateZ(0)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;background-color:#000!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+/* 3. Tách lớp trong suốt ra khỏi nền: nội dung nằm trên 1 lớp riêng, không trộn với nền */
+body > *:not(#nen-co-dinh){isolation:isolate!important}
+/* 4. Lớp phủ phải trong suốt luôn - không còn lớp đen mờ bắt máy vẽ lại */
+#nen-mo-mau-tu-do,.hop-chia-se-overlay,#hop-phong-to-anh,.nen-mo,.overlay{background:transparent!important;background-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* 5. Bỏ hết blur trên lớp trong suốt + menu - màu kính râm giữ nguyên, chỉ bỏ blur gây giật */
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<style>
+/* BỎ LỚP PHỦ HOÀN TOÀN - Menu vẫn trong suốt vì trong suốt là của chính menu */
+/* Lớp phủ đen làm tối nền sau menu: bỏ hẳn, không còn chặn vuốt, không còn giật */
+#nen-mo-mau-tu-do{display:none!important;visibility:hidden!important;pointer-events:none!important;background:transparent!important}
+/* Lớp phủ sau sheet chia sẻ: bỏ màu đen, chỉ giữ sheet, nền sau hiện rõ */
+.hop-chia-se-overlay{background:transparent!important;background-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Menu vẫn trong suốt: trong suốt là background rgba của chính menu, không phải lớp phủ */
+.hop-tuy-bien-ten,#hop-them-the-home,.menu-nhan-tin,.menu-avatar,.menu-home,.menu-slide,.menu-icon,.menu-tab{background-color:rgba(0,0,0,0.32)!important;background-image:none!important;border:1px solid rgba(255,255,255,0.14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hop-them-the-home input,#hop-them-the-home button{background-color:rgba(0,0,0,0.32)!important;color:#fff!important;border:1px solid rgba(255,255,255,0.14)!important}
+</style>
+<style>
+/* CHỮ XÓA / XÓA TẤT CẢ / OK THÊM THẺ MÀU VÀNG */
+button[style*="color:#FFD700"]{color:#FFD700!important}
+.act-xoa,.act-sp-xoa,.ds-link-gal-x{color:#FFD700!important}
+</style>
+<style>
+/* OK THÊM THẺ VÀNG THẬT - đè lên rule trắng #hop-them-the-home button */
+#hop-them-the-home button[onclick*="luuTheHomeMoi"]{color:#FFD700!important;background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hop-them-the-home button[onclick*="luuTheHomeMoi"].nut-da-bam{color:#FFD700!important;background:transparent!important}
+</style>
 </body>
 
 
