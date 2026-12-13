@@ -1732,7 +1732,7 @@ function moHopThemIcon(){if(!laChu())return;var h=document.getElementById('hop-t
 function dongHopThemIcon(){document.getElementById('hop-them-icon').style.display='none'}
 function taiIconMoi(){var inp=document.getElementById('o-link-icon-moi');var link=(inp?inp.value:'').trim();var pv=document.getElementById('xem-truoc-icon-moi');if(!link){var f=document.getElementById('file-icon-moi');f.onchange=function(){var file=f.files[0];if(!file)return;docFileGocDataUrl(file,function(dataUrl){iconMoiTam=dataUrl;if(pv){pv.src=dataUrl;pv.style.display='block'}})};f.click();return}try{var u=new URL(link.indexOf('http')===0?link:'https://'+link);var fav='https://www.google.com/s2/favicons?domain='+u.hostname+'&sz=64';iconMoiTam=fav;if(pv){pv.src=fav;pv.style.display='block'}}catch(e){if(pv){pv.removeAttribute('src');pv.style.display='none'}}}
 function luuIconMoi(){var inp=document.getElementById('o-link-icon-moi');var link=(inp?inp.value:'').trim();if(!link){if(inp)inp.focus();return}taoIcon(link,iconMoiTam||'');luuIcons();iconMoiTam=''}
-function taoIcon(link,icon){var wrap=document.getElementById('danh-sach-icon-moi');if(!wrap)return;var div=document.createElement('div');div.className='icon-item';div.dataset.link=link||'';var imgSrc=icon||'';if(!imgSrc){try{var u=new URL(link.indexOf('http')===0?link:'https://'+link);imgSrc='https://www.google.com/s2/favicons?domain='+u.hostname+'&sz=64'}catch(e){imgSrc=SVG_ICON_FALLBACK}}div.innerHTML='<img src="'+imgSrc+'" alt="" onclick="moLinkIcon(this)"><button class="nut-ba-cham-icon" onclick="event.stopPropagation();bamBaChamIcon(event,this)">⋮</button><div class="menu-icon"><button onclick="doiLinkIcon(this)">Đổi link</button><button onclick="doiIconUpload(this)">Đổi icon</button><button onclick="xoaIcon(this)" style="color:#FFD700">Xóa</button></div>';div.querySelector('img').onerror=function(){if(this.src!==SVG_ICON_FALLBACK)this.src=SVG_ICON_FALLBACK;};wrap.appendChild(div);return div}
+function taoIcon(link,icon){var wrap=document.getElementById('danh-sach-icon-moi');if(!wrap)return;var div=document.createElement('div');div.className='icon-item';div.dataset.link=link||'';var imgSrc=icon||'';if(!imgSrc){imgSrc=SVG_ICON_FALLBACK;}div.innerHTML='<img src="'+imgSrc+'" alt="" onclick="moLinkIcon(this)"><button class="nut-ba-cham-icon" onclick="event.stopPropagation();bamBaChamIcon(event,this)">⋮</button><div class="menu-icon"><button onclick="doiLinkIcon(this)">Đổi link</button><button onclick="doiIconUpload(this)">Đổi icon</button><button onclick="xoaIcon(this)" style="color:#FFD700">Xóa</button></div>';div.querySelector('img').onerror=function(){if(this.src!==SVG_ICON_FALLBACK)this.src=SVG_ICON_FALLBACK;};wrap.appendChild(div);return div}
 function bamBaChamIcon(e,btn){
   if(e)e.stopPropagation();
   if(!laChu())return;
@@ -2349,6 +2349,10 @@ function docAnhTuMotLink(rawUrl){
         });
       });
     });
+  }
+
+  if(/youtube\.com\/(?:@|channel\/|c\/|user\/)/i.test(full) && !/(?:watch\?v=|shorts\/|embed\/|youtu\.be\/)/i.test(full)){
+    return Promise.resolve([{loai:'link', anh: SVG_ICON_FALLBACK, src: SVG_ICON_FALLBACK, link: full, platform: platform}]);
   }
 
   var ytMatch=full.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
