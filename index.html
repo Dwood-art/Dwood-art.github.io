@@ -6278,6 +6278,15 @@ document.addEventListener('DOMContentLoaded',function(){ try{ hienNenToanShop();
 })();
 </script>
 
+<script>
+/* Dang ky Service Worker - chi phan loi, khong dung giao dien */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+
 </body>
 
 </html>
