@@ -5297,41 +5297,63 @@ function khoiTaoVuotTay(){
       var toc=Math.abs(dx)/dt;
       // Đang phóng lớn: thả tay là giữ để xem, không vuốt qua ảnh. Vuốt nhẹ để kéo, chạm 2 lần để thu lại
       if(zoomPhongTo>1){
-        // Chạm nhẹ 2 lần liên tiếp để thu lại
-        if(Math.abs(dx)<12 && Math.abs(dy)<12 && dt<300){
-          var bayGio=Date.now();
-          if(bayGio-lastTapPhongTo<350){ zoomPhongTo=1; panXPhongTo=0; panYPhongTo=0; lastTapPhongTo=0; try{ var elThu=layElPhongTo(); if(elThu){ elThu.style.transition='transform .25s ease'; elThu.style.transform='translate3d(0,0,0) scale(1)'; } }catch(err){} return; }
-          lastTapPhongTo=bayGio;
-        }
+        try{
+          if(Math.abs(dx)<8 && Math.abs(dy)<8 && dt<280){
+            var nowTap=Date.now();
+            if(nowTap-lastTapPhongTo<320){
+              zoomPhongTo=1; panXPhongTo=0; panYPhongTo=0; laTapDoi=true; apDungZoomPhongTo();
+              lastTapPhongTo=0;
+            }else{
+              lastTapPhongTo=nowTap;
+            }
+          }
+        }catch(err){}
         return;
       }
-      // Chưa phóng: chạm 2 lần liên tiếp để phóng lớn 2x
-      if(Math.abs(dx)<12 && Math.abs(dy)<12 && dt<300){
-        var bayGio2=Date.now();
-        if(bayGio2-lastTapPhongTo<350){ zoomPhongTo=3; panXPhongTo=0; panYPhongTo=0; lastTapPhongTo=0; laTapDoi=true; try{ var elPhong=layElPhongTo(); if(elPhong){ elPhong.style.transition='transform .25s ease'; elPhong.style.transform='translate3d(0,0,0) scale(3)'; elPhong.style.filter='blur(0px)'; elPhong.style.opacity='1'; } }catch(err){} return; }
-        lastTapPhongTo=bayGio2;
-      }
-      // Vuốt đủ để đổi ảnh thì KHÔNG nhảy về 0 nữa, để ảnh trôi qua luôn từ vị trí tay đang kéo
-      var seDoiAnh = !laCuonDoc && Math.abs(dx)>=40 && Math.abs(dx)>Math.abs(dy) && phongToList.length>1;
-      if(!seDoiAnh){
+
+      if(laCuonDoc || Math.abs(dy)>Math.abs(dx)*1.2){
         try{
           var activeEl3=(phongToList[phongToIdx]&&phongToList[phongToIdx].loai==='video')?document.getElementById('video-phong-to'):document.getElementById('anh-phong-to');
           if(activeEl3){ activeEl3.style.transition='transform .25s ease'; activeEl3.style.transform='translate3d(0,0,0)'; }
         }catch(err){}
-        if(laCuonDoc || Math.abs(dy)>Math.abs(dx)) return;
-        if(Math.abs(dx)<12) return;
-        if(dt>500 && Math.abs(dx)<40) return;
-        if(phongToList.length<=1) return;
         return;
       }
-      if(Math.abs(dx)>40 && toc<=0.25){ doiAnhPhongTo(dx<0?1:-1, true); return; }
-      if(Math.abs(dx)>40 && toc>0.25){
-        // Vuốt mạnh cũng chỉ qua 1 tấm rồi dừng, không quay liên tục
-        try{ window._chanClickPhongToUntil=Date.now()+400; }catch(err){}
-        doiAnhPhongTo(dx<0?1:-1, true); return;
+
+      if(Math.abs(dx)<12 && Math.abs(dy)<12 && dt<280){
+        var nowT=Date.now();
+        if(nowT-lastTapPhongTo<320){
+          zoomPhongTo=2; panXPhongTo=0; panYPhongTo=0; laTapDoi=true; apDungZoomPhongTo();
+          lastTapPhongTo=0;
+          try{ window._chanClickPhongToUntil=Date.now()+350; }catch(err){}
+          return;
+        }
+        lastTapPhongTo=nowT;
+      }
+
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy) && phongToList.length>1){
+        var huong=dx<0?1:-1;
+        try{ window._chanClickPhongToUntil=Date.now()+350; }catch(err){}
+        if(toc>1.1){
+          var tocDau=toc>1.8?32:55;
+          batQuayPhongTo(huong,tocDau);
+        }else{
+          doiAnhPhongTo(huong,true);
+        }
+      }else{
+        try{
+          var activeEl4=(phongToList[phongToIdx]&&phongToList[phongToIdx].loai==='video')?document.getElementById('video-phong-to'):document.getElementById('anh-phong-to');
+          if(activeEl4){ activeEl4.style.transition='transform .25s ease'; activeEl4.style.transform='translate3d(0,0,0)'; }
+        }catch(err){}
       }
     },{passive:true});
-    hop.addEventListener('touchcancel',function(){ dangCham=false; dangPinch=false; dungQuayPhongTo(); },{passive:true});
+
+    hop.addEventListener('touchcancel',function(){
+      dangCham=false; dangPinch=false; dungQuayPhongTo();
+      try{
+        var activeEl5=(phongToList[phongToIdx]&&phongToList[phongToIdx].loai==='video')?document.getElementById('video-phong-to'):document.getElementById('anh-phong-to');
+        if(activeEl5 && zoomPhongTo<=1){ activeEl5.style.transition='transform .25s ease'; activeEl5.style.transform='translate3d(0,0,0)'; }
+      }catch(err){}
+    },{passive:true});
     // Máy tính: nhấn 2 lần để phóng lớn / thu lại
     hop.addEventListener('dblclick',function(){ try{ if(zoomPhongTo>1){ zoomPhongTo=1; panXPhongTo=0; panYPhongTo=0; } else { zoomPhongTo=3; panXPhongTo=0; panYPhongTo=0; } apDungZoomPhongTo(); var elDb=layElPhongTo(); if(elDb) elDb.style.transition='transform .25s ease'; }catch(err){} });
     hop.addEventListener('mousedown',function(e){ if(e.button!==0)return; dangCham=true; dangQuayLucCham=dangQuay; laCuonDoc=false; dungQuayPhongTo(); x0=e.clientX; y0=e.clientY; t0=Date.now(); panStartX=panXPhongTo; panStartY=panYPhongTo; });
