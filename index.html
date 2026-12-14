@@ -2064,30 +2064,15 @@ function taoSanPham(anh,ten,chiTiet,gia,link,anhPhu,nhanTin,nhanTinTen){
     if(u.indexOf('http')!==0)u='https://'+u;window.open(u,'_blank');
   });
 
-  // Nút Nhắn tin nhỏ trong thẻ sản phẩm - mở Messenger/Zalo kèm tên + giá + chi tiết sản phẩm
+  // Nút Nhắn tin nhỏ trong thẻ sản phẩm - chỉ mở Messenger/Zalo, không ghi sẵn câu nào
   var btnNtSp=div.querySelector('.nut-nhan-tin-sp');
   if(btnNtSp)btnNtSp.textContent=div.dataset.nhanTinTen||'Nhắn tin';
   if(btnNtSp){
     btnNtSp.addEventListener('click',function(e){
       e.stopPropagation();
       var linkNt=(div.dataset.nhanTin||'').trim() || (typeof linkNhanTin!=='undefined'?linkNhanTin:'') || 'https://m.me/DaculaWood.ART';
-      var tenSp=(tEl.textContent||'').trim();
-      var giaSp=(gEl.textContent||'').trim();
-      var ctSp=(sEl.textContent||'').trim();
-      var anhSp=(div.dataset.anhGoc||'').trim();
-      var msg='Em muốn hỏi về sản phẩm';
-      if(tenSp)msg+=': '+tenSp;
-      if(giaSp)msg+=' - '+giaSp;
-      if(ctSp)msg+=' - '+ctSp;
-      if(anhSp && anhSp.indexOf('http')===0)msg+=' - Ảnh: '+anhSp;
-      else msg+=' - Ảnh: xem trong shop';
       var u=linkNt;
       if(u.indexOf('http')!==0)u='https://'+u;
-      // Messenger (m.me) hỗ trợ sẵn chữ mẫu, Zalo và link khác chỉ mở khung chat
-      if(u.indexOf('m.me')!==-1 || u.indexOf('messenger.com')!==-1){
-        var sep=u.indexOf('?')===-1?'?':'&';
-        u=u+sep+'text='+encodeURIComponent(msg);
-      }
       window.open(u,'_blank');
     });
   }
