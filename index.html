@@ -707,10 +707,11 @@ body.dang-xem-anh-phong-to #sticker-nhan-wrap{display:none!important;visibility:
 <!-- Firebase Compat SDKs (App & Firestore) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 var K='v4';
-var APP_VERSION='2026.12.15.shop-video-1';
+var APP_VERSION='2026.12.15.shop-video-2';
 var SVG_AVATAR='';
 var SVG_SLIDE_1='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
 var SVG_SLIDE_2='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
@@ -3868,11 +3869,24 @@ function upVideoShopGalleryRieng(){
     if(files.length>conLai){ try{ hienHopHoi('Gallery Shop chỉ chứa tối đa 20 video. Đã bỏ '+(files.length-conLai)+' file thừa.','',function(){}); }catch(e){} files=files.slice(0,conLai); }
     if(!files.length){ inp.value=''; return; }
     var idx=0;
-    function upTiepShopVideo(){
-      if(idx>=files.length){ luuDanhSachMediaShop(cur); _lastShopGallerySig=''; taiSlideCaNhan(); try{inp.remove();}catch(e){} inp.value=''; return; }
-      var file=files[idx++];
+    function baoLoiVaMoDuongKhac(err, file){
+      var ma=(err&&(err.code||err.message))||'không rõ lỗi';
+      try{ alert('Up video Shop lên mây chưa được: '+ma+'\n\nĐường khác không cần Firebase: up file video đó lên GitHub như up index.html, rồi dán link https://dwood-art.github.io/'+(file&&file.name||'ten-video.mp4')+' vào Danh sách link của Gallery Shop.'); }catch(e){}
+      try{ moQuanLyLinkShop(); }catch(e){}
+    }
+    function thuUpMotVideo(file, daThuAuth){
       try{
-        if(typeof khoiTaoFirebaseFirestore!=='function' || !khoiTaoFirebaseFirestore() || typeof firebase==='undefined' || !firebase.storage){ try{ alert('Chưa kết nối được Storage, thử lại sau. Video Shop không lưu vào bộ nhớ ảo để ẩn danh vẫn xem được.'); }catch(e){} upTiepShopVideo(); return; }
+        if(typeof khoiTaoFirebaseFirestore!=='function' || !khoiTaoFirebaseFirestore() || typeof firebase==='undefined' || !firebase.storage){ baoLoiVaMoDuongKhac({code:'Chưa kết nối được Storage'}, file); upTiepShopVideo(); return; }
+        // Firebase Storage cần đăng nhập ẩn danh, trước giờ file chưa có thư viện auth nên hay bị chặn ở đây
+        if(!daThuAuth && typeof firebase.auth==='function'){
+          try{
+            var au=firebase.auth();
+            if(au && !au.currentUser){
+              au.signInAnonymously().then(function(){ thuUpMotVideo(file, true); }).catch(function(err){ baoLoiVaMoDuongKhac(err, file); upTiepShopVideo(); });
+              return;
+            }
+          }catch(e){}
+        }
         var nm=(file.name||'').toLowerCase();
         var m=nm.match(/\.(mp4|webm|mov|m4v|avi|mkv|ogg|ogv|3gp)$/);
         var ext=m?'.'+m[1]:((file.type||'').indexOf('video/webm')===0?'.webm':'.mp4');
@@ -3881,8 +3895,13 @@ function upVideoShopGalleryRieng(){
         stRef.put(file, {contentType: file.type||'video/mp4'}).then(function(){ return stRef.getDownloadURL(); }).then(function(url){
           if(url){ cur.push({loai:'video', src:url, anh:url, link:'', tenFile:file.name||key}); try{ if(typeof dwMediaColRef!=='undefined'&&dwMediaColRef) dwMediaColRef.doc(key).set({key:key, downloadUrl:url, type:file.type||'video/mp4', updatedAt:Date.now()}, {merge:true}).catch(function(){}); }catch(e){} }
           upTiepShopVideo();
-        }).catch(function(err){ try{ alert('Up video Shop lên mây chưa được, thử lại. Video chưa được lưu để tránh ẩn danh thấy màn hình đen.'); }catch(e){} upTiepShopVideo(); });
-      }catch(e){ try{ alert('Up video Shop lên mây chưa được, thử lại.'); }catch(ee){} upTiepShopVideo(); }
+        }).catch(function(err){ baoLoiVaMoDuongKhac(err, file); upTiepShopVideo(); });
+      }catch(e){ baoLoiVaMoDuongKhac(e, file); upTiepShopVideo(); }
+    }
+    function upTiepShopVideo(){
+      if(idx>=files.length){ luuDanhSachMediaShop(cur); _lastShopGallerySig=''; taiSlideCaNhan(); try{inp.remove();}catch(e){} inp.value=''; return; }
+      var file=files[idx++];
+      thuUpMotVideo(file, false);
     }
     upTiepShopVideo();
   };
