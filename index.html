@@ -1,27 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="manifest" href="manifest.json">
@@ -513,7 +492,7 @@ html body #dem-phong-to{background:rgba(0,0,0,.65) !important}
 .khung-slideshow-wrap{position:relative}
 .slideshow{position:relative}
 .anh-sp-wrap{position:relative;margin-top:0 !important}
-#danh-sach-sp .card-sp .badge-anh{top:auto !important;bottom:-44px !important;left:auto !important;right:0px !important}
+
 
 /* FIX CUOI: nut 3 cham Gallery nam trong goc phai cua anh */
 .khung-slideshow-wrap .slideshow .nut-ba-cham-slide{top:8px !important;right:8px !important;z-index:60 !important;}
@@ -1045,11 +1024,11 @@ function bamNutAdminAn(e){
 var linkNhanTin=getLS('nhan_tin');
 function moLinkNhanTin(){if(!linkNhanTin){if(laChu()){hienHopHoi('Chi tiết liên hệ:','',function(v){if(v!==null){linkNhanTin=(v||'').trim();setLS('nhan_tin',linkNhanTin);luuLenChoChung()}})}return}var u=linkNhanTin;if(u.indexOf('http')!==0)u='https://'+u;window.open(u,'_blank')}
 function bamBaChamNhanTin(e){if(e)e.stopPropagation();if(!laChu())return;var m=document.getElementById('menu-nhan-tin');if(!m)return;var d=m.style.display==='block';dongTatCaMenu();if(!d)m.style.display='block'}
-function doiChiTietNhanTin(){if(!laChu())return;hienHopHoi('Chi tiết liên hệ:',linkNhanTin,function(v){if(v!==null){linkNhanTin=(v||'').trim();setLS('nhan_tin',linkNhanTin);luuLenChoChung();var m=document.getElementById('menu-nhan-tin');if(m)m.style.display='none'}})}
-function xoaLinkNhanTin(){linkNhanTin='';setLS('nhan_tin','');luuLenChoChung();}
+function doiChiTietNhanTin(){if(!laChu())return;hienHopHoi('Chi tiết liên hệ:',linkNhanTin,function(v){if(v!==null){linkNhanTin=(v||'').trim();setLS('nhan_tin',linkNhanTin);luuLenChoChung();dayNhanhNhuTheSp();var m=document.getElementById('menu-nhan-tin');if(m)m.style.display='none'}})}
+function xoaLinkNhanTin(){linkNhanTin='';setLS('nhan_tin','');luuLenChoChung();dayNhanhNhuTheSp();}
 
-function doiAnhDaiDien(){var inp=document.getElementById('file-avatar');inp.onchange=function(){var f=inp.files[0];if(!f)return;var cu=getLS('avatar');luuAnhSanPhamVaoBoNhoAo(f,function(srcLuu){inp.value='';if(!srcLuu||srcLuu==='__DAY__'){if(srcLuu==='__DAY__'){try{alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ rồi up lại.');}catch(e){}}return;}if(cu&&laKeyBoNhoAo(cu)){try{xoaKhoiBoNhoAo(cu.slice(7));}catch(e){}}var avEl=document.getElementById('avatar');if(avEl){var k=srcLuu.slice(7);var u=_cacheBlobUrlBoNhoAo[k]||srcLuu;avEl.src=u;avEl.style.visibility='visible';avEl.style.display='block';avEl.style.opacity='1';avEl.style.objectPosition='center center';if(laKeyBoNhoAo(srcLuu)){try{layUrlTuBoNhoAo(srcLuu,function(u2){if(u2)avEl.src=u2;});}catch(e){}}}setLS('avatar',srcLuu);luuLenChoChung();});};inp.click()}
-function xoaAnhDaiDien(){var cu=getLS('avatar');if(cu&&laKeyBoNhoAo(cu)){try{xoaKhoiBoNhoAo(cu.slice(7));}catch(e){}}var avEl=document.getElementById('avatar');if(avEl){avEl.removeAttribute('src');avEl.style.visibility='visible';avEl.style.opacity='0';}setLS('avatar','');luuLenChoChung()}
+function doiAnhDaiDien(){var inp=document.getElementById('file-avatar');inp.onchange=function(){var f=inp.files[0];if(!f)return;var cu=getLS('avatar');luuAnhSanPhamVaoBoNhoAo(f,function(srcLuu){inp.value='';if(!srcLuu||srcLuu==='__DAY__'){if(srcLuu==='__DAY__'){try{alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ rồi up lại.');}catch(e){}}return;}if(cu&&laKeyBoNhoAo(cu)){try{xoaKhoiBoNhoAo(cu.slice(7));}catch(e){}}var avEl=document.getElementById('avatar');if(avEl){var k=srcLuu.slice(7);var u=_cacheBlobUrlBoNhoAo[k]||srcLuu;avEl.src=u;avEl.style.visibility='visible';avEl.style.display='block';avEl.style.opacity='1';avEl.style.objectPosition='center center';if(laKeyBoNhoAo(srcLuu)){try{layUrlTuBoNhoAo(srcLuu,function(u2){if(u2)avEl.src=u2;});}catch(e){}}}setLS('avatar',srcLuu);luuLenChoChung();dayNhanhNhuTheSp();});};inp.click()}
+function xoaAnhDaiDien(){var cu=getLS('avatar');if(cu&&laKeyBoNhoAo(cu)){try{xoaKhoiBoNhoAo(cu.slice(7));}catch(e){}}var avEl=document.getElementById('avatar');if(avEl){avEl.removeAttribute('src');avEl.style.visibility='visible';avEl.style.opacity='0';}setLS('avatar','');luuLenChoChung();dayNhanhNhuTheSp()}
 
 function bamBaChamTen(e){if(e)e.stopPropagation();if(!laChu())return;dongTatCaMenu();moMenuChinhSuaNhan('ten');}
 var mucSuaNhanHienTai = 'ten';
@@ -1117,9 +1096,9 @@ function rgbSangHSL(r,g,b){
   if(mx!==mn){ var d=mx-mn; s=l>0.5?d/(2-mx-mn):d/(mx+mn); if(mx===rr)h=(gg-bb)/d+(gg<bb?6:0); else if(mx===gg)h=(bb-rr)/d+2; else h=(rr-gg)/d+4; h*=60; }
   return {h:h,s:s,l:l};
 }
-/* [DON RAC] Ham cu da xoa, giu ban moi o duoi - giao dien khong doi */
-/* [DON RAC] Ham cu da xoa, giu ban moi o duoi - giao dien khong doi */
-/* [DON RAC] Ham cu da xoa, giu ban moi o duoi - giao dien khong doi */
+
+
+
 function capNhatChamMau7(){
   var dots=document.querySelectorAll('.cham-mau-7');
   dots.forEach(function(d){
@@ -1133,8 +1112,8 @@ function capNhatChamMau7(){
     else { d.style.border=chon?'2px solid #FFFFFF':'2px solid #888'; d.style.boxShadow=chon?'0 0 0 1px #FFFFFF':'none'; }
   });
 }
-/* [DON RAC] Ham cu da xoa, giu ban moi o duoi - giao dien khong doi */
-/* [DON RAC] Ham cu da xoa, giu ban moi o duoi - giao dien khong doi */
+
+
 function xemTruocMaMauTuDo(v){
   var val=(v||'').trim();
   if(!val.startsWith('#'))val='#'+val;
@@ -1321,7 +1300,7 @@ function luuTenTuDo(){ /* Luu lon luu HET - nhan/slogan + PNG tam qua DUONG LINK
     setLS('mau_ten', mauTamTen);
     document.title = val.replace(/\n+/g,' ') + ' - Store';
   }
-  try{ _dangLuuMenuLon=false; }catch(e){} try{ luuLenChoChung(); }catch(e){} /* Dong bo nhanh that: xoa debounce cu roi day Firestore ngay, tranh day 2 lan */ try{ if(typeof _dwTimerLuuFirestore!=='undefined' && _dwTimerLuuFirestore) clearTimeout(_dwTimerLuuFirestore); }catch(e){} try{ if(typeof thucThiLuuLenFirestoreNgay==='function') thucThiLuuLenFirestoreNgay(); }catch(e){} try{ var _pngDaLuu=''; try{ _pngDaLuu=localStorage.getItem('dw_sticker_nhan_v4')||localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} if(_pngDaLuu) hienStickerNhan(_pngDaLuu); hienPngThuNho(_pngDaLuu); }catch(e){}
+  try{ _dangLuuMenuLon=false; }catch(e){} try{ luuLenChoChung(); }catch(e){} /* Dong bo nhanh that: xoa debounce cu roi day Firestore ngay, tranh day 2 lan */ try{ if(typeof _dwTimerLuuFirestore!=='undefined' && _dwTimerLuuFirestore) clearTimeout(_dwTimerLuuFirestore); }catch(e){} try{ if(typeof thucThiLuuLenFirestoreNgay==='function') thucThiLuuLenFirestoreNgay(); }catch(e){} try{ var _pngDaLuu=''; try{ _pngDaLuu=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){} if(_pngDaLuu) hienStickerNhan(_pngDaLuu); hienPngThuNho(_pngDaLuu); }catch(e){}
   }
   try{
     if(typeof _stickerNhanFile!=='undefined' && _stickerNhanFile){
@@ -1329,13 +1308,15 @@ function luuTenTuDo(){ /* Luu lon luu HET - nhan/slogan + PNG tam qua DUONG LINK
       try{ _stickerNhanFile=null; _stickerNhanTam=null; }catch(e){}
       try{
         if(typeof luuAnhSanPhamVaoBoNhoAo==='function'){
+          var _cuSticker=''; try{ _cuSticker=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){}
           luuAnhSanPhamVaoBoNhoAo(_f, function(srcLuu){
             try{
               if(srcLuu==='__DAY__'){ try{ alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ rồi up lại.'); }catch(e){} }
               else if(srcLuu && typeof setLS==='function') setLS('sticker_nhan', srcLuu);
             }catch(e){}
+            try{ if(_cuSticker && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(_cuSticker) && _cuSticker!==srcLuu) xoaKhoiBoNhoAo(_cuSticker.slice(7)); }catch(e){}
             luuPhanConLaiTenTuDo();
-          }, 'sticker_nhan');
+          });
           return;
         }
       }catch(e){}
@@ -1347,8 +1328,11 @@ function luuTenTuDo(){ /* Luu lon luu HET - nhan/slogan + PNG tam qua DUONG LINK
         var _blobCu=null;
         if(typeof dataUrlSangBlob==='function') _blobCu=dataUrlSangBlob(_tamPngCu);
         if(_blobCu && typeof luuVaoBoNhoAo==='function'){
-          luuVaoBoNhoAo('sticker_nhan', _blobCu).then(function(){
-            try{ if(typeof setLS==='function') setLS('sticker_nhan','vstore:sticker_nhan'); }catch(e){}
+          var _keyMoiSticker='sp_'+Date.now()+'_'+Math.floor(Math.random()*10000);
+          var _cu2Sticker=''; try{ _cu2Sticker=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){}
+          luuVaoBoNhoAo(_keyMoiSticker, _blobCu).then(function(){
+            try{ if(typeof setLS==='function') setLS('sticker_nhan','vstore:'+_keyMoiSticker); }catch(e){}
+            try{ if(_cu2Sticker && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(_cu2Sticker) && _cu2Sticker!=='vstore:'+_keyMoiSticker) xoaKhoiBoNhoAo(_cu2Sticker.slice(7)); }catch(e){}
             luuPhanConLaiTenTuDo();
           }).catch(function(){ luuPhanConLaiTenTuDo(); });
           return;
@@ -1656,7 +1640,7 @@ function doiTenTab(loai){
   var cur=getLS(isHome?'tab_home':'tab_shop')||(el?el.textContent:'')||(isHome?'Home':'Shop');
   hienHopHoi('Thay đổi tên '+(isHome?'Home':'Shop')+':', cur, function(v){
     if(v===null)return; var clean=(v||'').trim()||(isHome?'Home':'Shop');
-    setLS(isHome?'tab_home':'tab_shop', clean); if(el)el.textContent=clean; luuLenChoChung();
+    setLS(isHome?'tab_home':'tab_shop', clean); if(el)el.textContent=clean; luuLenChoChung(); dayNhanhNhuTheSp();
   });
 }
 function capNhatNutHomeShopNgay(tab){
@@ -2546,13 +2530,13 @@ function capNhatCoChuMuot(coMucTieu){ try{ window._coMucTieu=coMucTieu; if(windo
 function capNhatHienThiChuChung(){ try{ var hien=document.getElementById('chu-chung-phong-to'); if(!hien) return; if(!phongToList.length){ hien.style.display='none'; hien.textContent=''; return; } var txt=layChuChung(); if(!txt){ hien.style.display='none'; hien.textContent=''; return; } hien.textContent=txt; hien.style.fontSize=layCoChuChung()+'px'; hien.style.color=layMauChuChung(); var pos=layViTriChuChung(); hien.style.left=pos.x+'%'; hien.style.top=pos.y+'%'; if(typeof laChu==='function' && laChu()){ hien.style.pointerEvents='auto'; hien.style.cursor='grab'; }else{ hien.style.pointerEvents='none'; hien.style.cursor='default'; } hien.style.display='block'; }catch(e){} }
 function batDauKeoChuChung(e){ try{ if(typeof laChu!=='function' || !laChu()) return; window._chuBatDau=true; if(e && e.stopPropagation) e.stopPropagation(); if(e && e.preventDefault) e.preventDefault(); var el=document.getElementById('chu-chung-phong-to'); if(!el) return; if(e.touches && e.touches.length===2){ var kc0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); var co0=layCoChuChung(); try{ var cur=parseInt(el.style.fontSize||'',10); if(!isNaN(cur)) co0=cur; }catch(_){} window._chuKeo={dangKeo:false,dangPinch:true,kc0:kc0,co0:co0,coMoi:co0}; try{ el.classList.add('dang-muot'); var _cm=parseFloat(el.style.fontSize||''); window._coMuot=isNaN(_cm)?layCoChuChung():_cm; window._coMucTieu=window._coMuot; }catch(_){} el.style.cursor='grabbing'; try{ document.removeEventListener('touchmove',diChuyenChuChung); document.removeEventListener('touchend',ketThucKeoChuChung); }catch(_){} document.addEventListener('touchmove',diChuyenChuChung,{passive:false}); document.addEventListener('touchend',ketThucKeoChuChung); document.addEventListener('touchcancel',ketThucKeoChuChung); return; } var isTouch=(e.type||'').indexOf('touch')===0; var cx=isTouch?(e.touches[0].clientX):e.clientX; var cy=isTouch?(e.touches[0].clientY):e.clientY; var pos=layViTriChuChung(); if(window._chuKeo && window._chuKeo.dangPinch) return; window._chuKeo={x0:cx,y0:cy,lx:pos.x,ly:pos.y,dangKeo:true,dangPinch:false,nx:pos.x,ny:pos.y}; try{ el.classList.add('dang-muot'); var _cm=parseFloat(el.style.fontSize||''); window._coMuot=isNaN(_cm)?layCoChuChung():_cm; window._coMucTieu=window._coMuot; }catch(_){} el.style.cursor='grabbing'; document.addEventListener('touchmove',diChuyenChuChung,{passive:false}); document.addEventListener('touchend',ketThucKeoChuChung); document.addEventListener('touchcancel',ketThucKeoChuChung); document.addEventListener('mousemove',diChuyenChuChung); document.addEventListener('mouseup',ketThucKeoChuChung); }catch(err){} }
 function diChuyenChuChung(e){ try{ if(!window._chuKeo) return; if(window._chuKeo.dangPinch){ if(e && e.stopPropagation) e.stopPropagation(); if(e && e.preventDefault) e.preventDefault(); if(!e.touches || e.touches.length!==2) return; var kc=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); if(!window._chuKeo.kc0 || window._chuKeo.kc0<10) return; var co=window._chuKeo.co0*(kc/window._chuKeo.kc0); co=Math.max(8,Math.min(64,co)); if(typeof capNhatCoChuMuot==='function') capNhatCoChuMuot(co); else { var el=document.getElementById('chu-chung-phong-to'); if(el) el.style.fontSize=co.toFixed(2)+'px'; } window._chuKeo.coMoi=co; var nh=document.getElementById('nhan-co-chu-chung'); if(nh) nh.textContent=co; var th=document.getElementById('thanh-co-chu-chung'); if(th) th.value=co; return; } if(!window._chuKeo.dangKeo) return; if(e && e.stopPropagation) e.stopPropagation(); if(e && e.preventDefault) e.preventDefault(); var isTouch=(e.type||'').indexOf('touch')===0; var tt=isTouch?(e.touches[0]||e.changedTouches[0]):null; var cx=isTouch?(tt?tt.clientX:0):e.clientX; var cy=isTouch?(tt?tt.clientY:0):e.clientY; var dx=cx-window._chuKeo.x0; var dy=cy-window._chuKeo.y0; var nx=window._chuKeo.lx+(dx/window.innerWidth*100); var ny=window._chuKeo.ly+(dy/window.innerHeight*100); nx=Math.max(8,Math.min(92,nx)); ny=Math.max(8,Math.min(92,ny)); var el=document.getElementById('chu-chung-phong-to'); if(el){ el.style.left=nx+'%'; el.style.top=ny+'%'; } window._chuKeo.nx=nx; window._chuKeo.ny=ny; }catch(err){} }
-function ketThucKeoChuChung(e){ try{ if(window._chuKeo && window._chuKeo.dangPinch){ if(e && e.touches && e.touches.length===2) return; if(e && e.stopPropagation) e.stopPropagation(); if(window._chuKeo.coMoi!=null){ setLS('co_chu_chung',String(Math.round(window._chuKeo.coMoi*10)/10)); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){} } } else if(window._chuKeo && window._chuKeo.dangKeo){ if(e && e.stopPropagation) e.stopPropagation(); var nx=(window._chuKeo.nx!=null?window._chuKeo.nx:window._chuKeo.lx); var ny=(window._chuKeo.ny!=null?window._chuKeo.ny:window._chuKeo.ly); setLS('chu_chung_x',String(Math.round(nx*10)/10)); setLS('chu_chung_y',String(Math.round(ny*10)/10)); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){} } }catch(err){} try{ document.removeEventListener('touchmove',diChuyenChuChung); document.removeEventListener('touchend',ketThucKeoChuChung); document.removeEventListener('touchcancel',ketThucKeoChuChung); document.removeEventListener('mousemove',diChuyenChuChung); document.removeEventListener('mouseup',ketThucKeoChuChung); }catch(err){} try{ if(window._rafCo){ cancelAnimationFrame(window._rafCo); window._rafCo=null; } var _coChot=(window._coMucTieu!=null?window._coMucTieu:window._coMuot); if(_coChot!=null){ var _elF=document.getElementById('chu-chung-phong-to'); if(_elF){ var _coF=Math.round(_coChot*10)/10; _elF.style.fontSize=_coF+'px'; if(window._chuKeo) window._chuKeo.coMoi=_coF; } window._coMuot=null; window._coMucTieu=null; } }catch(_){} window._chuKeo=null; try{ if(!e || !e.touches || e.touches.length===0) window._chuBatDau=false; }catch(_){ window._chuBatDau=false; } var el=document.getElementById('chu-chung-phong-to'); if(el){ try{ el.classList.remove('dang-muot'); }catch(_){} el.style.cursor='grab'; } }
+function ketThucKeoChuChung(e){ try{ if(window._chuKeo && window._chuKeo.dangPinch){ if(e && e.touches && e.touches.length===2) return; if(e && e.stopPropagation) e.stopPropagation(); if(window._chuKeo.coMoi!=null){ setLS('co_chu_chung',String(Math.round(window._chuKeo.coMoi*10)/10)); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(err){} } } else if(window._chuKeo && window._chuKeo.dangKeo){ if(e && e.stopPropagation) e.stopPropagation(); var nx=(window._chuKeo.nx!=null?window._chuKeo.nx:window._chuKeo.lx); var ny=(window._chuKeo.ny!=null?window._chuKeo.ny:window._chuKeo.ly); setLS('chu_chung_x',String(Math.round(nx*10)/10)); setLS('chu_chung_y',String(Math.round(ny*10)/10)); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(err){} } }catch(err){} try{ document.removeEventListener('touchmove',diChuyenChuChung); document.removeEventListener('touchend',ketThucKeoChuChung); document.removeEventListener('touchcancel',ketThucKeoChuChung); document.removeEventListener('mousemove',diChuyenChuChung); document.removeEventListener('mouseup',ketThucKeoChuChung); }catch(err){} try{ if(window._rafCo){ cancelAnimationFrame(window._rafCo); window._rafCo=null; } var _coChot=(window._coMucTieu!=null?window._coMucTieu:window._coMuot); if(_coChot!=null){ var _elF=document.getElementById('chu-chung-phong-to'); if(_elF){ var _coF=Math.round(_coChot*10)/10; _elF.style.fontSize=_coF+'px'; if(window._chuKeo) window._chuKeo.coMoi=_coF; } window._coMuot=null; window._coMucTieu=null; } }catch(_){} window._chuKeo=null; try{ if(!e || !e.touches || e.touches.length===0) window._chuBatDau=false; }catch(_){ window._chuBatDau=false; } var el=document.getElementById('chu-chung-phong-to'); if(el){ try{ el.classList.remove('dang-muot'); }catch(_){} el.style.cursor='grab'; } }
 function capNhatNutNhapChuChung(){ try{ var btn=document.getElementById('nut-nhap-chu-chung'); if(!btn) return; if(phongToList.length && typeof laChu==='function' && laChu()){ btn.style.display='flex'; }else{ btn.style.display='none'; } }catch(e){} }
 function moNhapChuChung(){ try{ if(typeof laChu!=='function' || !laChu()) return; var hop=document.getElementById('hop-nhap-chu-chung'); if(!hop) return; var o=document.getElementById('o-chu-chung'); if(o) o.value=layChuChung(); var th=document.getElementById('thanh-co-chu-chung'); if(th) th.value=layCoChuChung(); var nh=document.getElementById('nhan-co-chu-chung'); if(nh) nh.textContent=layCoChuChung(); hop.style.display='block'; }catch(e){} }
 function dongNhapChuChung(){ try{ var hop=document.getElementById('hop-nhap-chu-chung'); if(hop) hop.style.display='none'; }catch(e){} try{ if(typeof capNhatHienThiChuChung==='function') capNhatHienThiChuChung(); }catch(e){} }
-function chonMauChuChung(mau){ try{ if(typeof laChu!=='function' || !laChu()) return; setLS('mau_chu_chung',mau); capNhatHienThiChuChung(); }catch(e){} }
-function luuNhapChuChung(){ try{ if(typeof laChu!=='function' || !laChu()) return; var o=document.getElementById('o-chu-chung'); var txt=o?o.value:''; var th=document.getElementById('thanh-co-chu-chung'); var co=th?parseInt(th.value,10):13; setLS('chu_chung_phong_to',txt); setLS('co_chu_chung',String(co)); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} dongNhapChuChung(); capNhatHienThiChuChung(); }catch(e){} }
-function xoaChuChung(){ try{ if(typeof laChu!=='function' || !laChu()) return; setLS('chu_chung_phong_to',''); var o=document.getElementById('o-chu-chung'); if(o) o.value=''; try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} dongNhapChuChung(); capNhatHienThiChuChung(); }catch(e){} }
+function chonMauChuChung(mau){ try{ if(typeof laChu!=='function' || !laChu()) return; setLS('mau_chu_chung',mau); capNhatHienThiChuChung(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} }catch(e){} }
+function luuNhapChuChung(){ try{ if(typeof laChu!=='function' || !laChu()) return; var o=document.getElementById('o-chu-chung'); var txt=o?o.value:''; var th=document.getElementById('thanh-co-chu-chung'); var co=th?parseInt(th.value,10):13; setLS('chu_chung_phong_to',txt); setLS('co_chu_chung',String(co)); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} dongNhapChuChung(); capNhatHienThiChuChung(); }catch(e){} }
+function xoaChuChung(){ try{ if(typeof laChu!=='function' || !laChu()) return; setLS('chu_chung_phong_to',''); var o=document.getElementById('o-chu-chung'); if(o) o.value=''; try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} dongNhapChuChung(); capNhatHienThiChuChung(); }catch(e){} }
 function doiAnhPhongTo(n, laVuot){
   if(!phongToList.length||phongToDangChuyen)return;
   try{ if(window.__resetZoomPhongTo) window.__resetZoomPhongTo(); }catch(e){}
@@ -2925,15 +2909,15 @@ function luuDuLieuKhungVuong(obj){
   };
   setLS('khung_vuong_phai', JSON.stringify(clean));
   taiKhungVuongPhai();
-  luuLenChoChung();
+  luuLenChoChung(); dayNhanhNhuTheSp();
   try{ if(typeof dongBoMediaVstoreLenFirestore==='function' && typeof layHetDuLieuShop==='function'){ dongBoMediaVstoreLenFirestore(layHetDuLieuShop()); } }catch(e){}
 }
 /* ===== KHUNG QUA 10 ANH - tren 3 khung nho, chi admin, PNG di vao khung moi ===== */
 function layDuLieuQua10Anh(){ try{ var raw=getLS('qua_tang_10_anh'); if(raw){ var pp=JSON.parse(raw); if(pp&&typeof pp==='object'){ var a=Array.isArray(pp.anh)?pp.anh.slice(0,10):[]; var g=Array.isArray(pp.anhGoc)?pp.anhGoc.slice(0,10):[]; while(a.length<10)a.push(''); while(g.length<10)g.push(''); for(var i=0;i<10;i++){ if(!g[i])g[i]=a[i]||''; } return {anh:a,anhGoc:g}; } } }catch(e){} var e10=[],g10=[]; for(var j=0;j<10;j++){ e10.push(''); g10.push(''); } return {anh:e10,anhGoc:g10}; }
-function luuDuLieuQua10Anh(obj){ var a=Array.isArray(obj.anh)?obj.anh.slice(0,10):[]; var g=Array.isArray(obj.anhGoc)?obj.anhGoc.slice(0,10):[]; while(a.length<10)a.push(''); while(g.length<10)g.push(''); var clean={anh:a,anhGoc:g}; setLS('qua_tang_10_anh', JSON.stringify(clean)); taiKhungQua10Anh(); luuLenChoChung(); try{ if(typeof dongBoMediaVstoreLenFirestore==='function'&&typeof layHetDuLieuShop==='function'){ dongBoMediaVstoreLenFirestore(layHetDuLieuShop()); } }catch(e){} }
+function luuDuLieuQua10Anh(obj){ var a=Array.isArray(obj.anh)?obj.anh.slice(0,10):[]; var g=Array.isArray(obj.anhGoc)?obj.anhGoc.slice(0,10):[]; while(a.length<10)a.push(''); while(g.length<10)g.push(''); var clean={anh:a,anhGoc:g}; setLS('qua_tang_10_anh', JSON.stringify(clean)); taiKhungQua10Anh(); luuLenChoChung(); dayNhanhNhuTheSp(); try{ if(typeof dongBoMediaVstoreLenFirestore==='function'&&typeof layHetDuLieuShop==='function'){ dongBoMediaVstoreLenFirestore(layHetDuLieuShop()); } }catch(e){} }
 function taiKhungQua10Anh(){ try{ var box=document.getElementById('khung-qua-10-anh'); if(!box) return; if(!laChu()){ box.style.display='none'; return; } box.style.display='flex'; var d=layDuLieuQua10Anh(); var ds=d.anh.filter(function(x){ return !!x; }); var dem=document.getElementById('dem-qua-10-anh'); if(dem) dem.textContent=ds.length+'/10'; var im=document.getElementById('img-qua-10-anh'); var nutCong=document.getElementById('nut-cong-qua-10-anh'); if(!im) return; var src0=''; for(var i=0;i<10;i++){ if(d.anh[i]){ src0=d.anh[i]; break; } } if(!src0){ /* CO CHE THONG MINH: 0 anh qua -> de trong chi hien nut +, khong lay PNG sticker lam anh gia */ } if(!src0){ try{ im.removeAttribute('src'); }catch(e){} try{ im.style.display='none'; }catch(e){} if(nutCong) nutCong.style.display='flex'; return; } if(nutCong) nutCong.style.display=(ds.length>=10?'none':'flex'); if(typeof laKeyBoNhoAo==='function'&&laKeyBoNhoAo(src0)){ try{ im.removeAttribute('src'); }catch(e){} try{ im.setAttribute('data-src',src0); }catch(e){} try{ im.style.display='block'; }catch(e){} try{ if(typeof ganSrcBoNhoAoChoEl==='function') ganSrcBoNhoAoChoEl(im, src0); }catch(e){} return; } try{ im.removeAttribute('data-src'); }catch(e){} im.src=src0; try{ im.style.display='block'; }catch(e){} }catch(e){} }
 function hienHopChonAnhThongMinh(tieuDe, nhanNut1, nhanNut2, cb1, cb2, moTa1, moTa2){ try{ var cu=document.getElementById('chon-nguon-anh-qua'); if(cu) cu.remove(); var overlay=document.createElement('div'); overlay.id='chon-nguon-anh-qua'; overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);'; var _dongOverlayChonAnh=function(){ try{ overlay.remove(); }catch(_){} try{ var _w=document.getElementById('sticker-nhan-wrap'); if(_w) _w.style.pointerEvents=''; }catch(_){} }; overlay.onclick=function(e){ try{ var _box=overlay.firstElementChild; if(_box && _box.contains(e.target)) return; _dongOverlayChonAnh(); }catch(_){} }; overlay.addEventListener('touchend', function(e){ try{ var _box2=overlay.firstElementChild; if(_box2 && _box2.contains(e.target)) return; _dongOverlayChonAnh(); }catch(_){} }, {passive:true}); try{ var _w0=document.getElementById('sticker-nhan-wrap'); if(_w0) _w0.style.pointerEvents='none'; }catch(_){} var box=document.createElement('div'); box.style.cssText='width:100%;max-width:420px;background:linear-gradient(180deg,#222222,#141414);border:1px solid #3a3a3a;border-bottom:none;border-radius:24px 24px 0 0;padding:10px 16px 22px;box-sizing:border-box;box-shadow:0 -12px 36px rgba(0,0,0,.65);animation:truotLenChonAnh .28s ease;'; box.onclick=function(e){ e.stopPropagation(); }; var style=document.getElementById('style-menu-chon-anh-dep'); if(!style){ style=document.createElement('style'); style.id='style-menu-chon-anh-dep'; style.textContent='@keyframes truotLenChonAnh{from{transform:translateY(100%);opacity:.4}to{transform:translateY(0);opacity:1}} .nut-chon-anh-dep:active{transform:scale(.98);background:#333!important}'; document.head.appendChild(style); } var tay=document.createElement('div'); tay.style.cssText='width:44px;height:5px;background:#4a4a4a;border-radius:999px;margin:2px auto 12px;'; box.appendChild(tay); var t=document.createElement('p'); t.textContent=tieuDe||'Chọn ảnh'; t.style.cssText='color:#fff;font-weight:800;text-align:center;margin:0;font-size:16px;letter-spacing:.2px;'; box.appendChild(t); box.style.paddingBottom='22px'; function taoTheChon(icon, tieuDeNut, moTa, mauNen, mauVien, cb){ var b=document.createElement('button'); b.type='button'; b.className='nut-chon-anh-dep'; b.style.cssText='display:flex;align-items:center;gap:12px;width:100%;background:#262626;border:1px solid #3a3a3a;border-radius:16px;padding:13px 14px;margin:8px 0;cursor:pointer;text-align:left;transition:transform .12s ease,background .12s ease;'; var ic=document.createElement('span'); ic.textContent=icon; ic.style.cssText='flex-shrink:0;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:'+mauNen+';border:1px solid '+mauVien+';'; var wrap=document.createElement('span'); wrap.style.cssText='flex:1;min-width:0;'; var tt=document.createElement('span'); tt.textContent=tieuDeNut; tt.style.cssText='display:block;color:#fff;font-weight:700;font-size:16px;line-height:1.4;'; wrap.appendChild(tt); var mui=document.createElement('span'); mui.textContent='›'; mui.style.cssText='color:#888;font-size:24px;font-weight:300;line-height:1;'; b.appendChild(ic); b.appendChild(wrap); b.appendChild(mui); b.onclick=function(){ try{ overlay.remove(); }catch(_){} try{ var _w2=document.getElementById('sticker-nhan-wrap'); if(_w2) _w2.style.pointerEvents=''; }catch(_){} if(typeof cb==='function') cb(); }; return b; } var laVideo=( (tieuDe||'').indexOf('video')>=0 || (tieuDe||'').indexOf('Video')>=0 ); box.appendChild(taoTheChon(laVideo?'🎥':'📷', nhanNut1||'Chụp ảnh', '', 'rgba(255,215,0,.16)', 'rgba(255,215,0,.45)', cb1)); box.appendChild(taoTheChon(laVideo?'🎬':'🖼️', nhanNut2||'Chọn từ thư viện', '', 'rgba(120,180,255,.14)', 'rgba(120,180,255,.4)', cb2)); overlay.appendChild(box); document.body.appendChild(overlay); }catch(e){} }
-function themAnhQua10Anh(){ try{ if(!laChu()) return; var d=layDuLieuQua10Anh(); var oTrong=[]; for(var i=0;i<10;i++){ if(!d.anh[i]) oTrong.push(i); } if(!oTrong.length){ alert('Đã đủ 10 ảnh quà tặng.'); return; } function moInputAnhQua(coChup){ var inp=taoInputFileMoi('image/*'); if(coChup){ try{ inp.setAttribute('capture','environment'); }catch(e){} try{ inp.removeAttribute('multiple'); }catch(e){} } else { try{ inp.multiple=true; }catch(e){} } inp.onchange=function(){ var files=Array.prototype.slice.call(inp.files||[]); if(!files.length){ try{ inp.remove(); }catch(e){} return; } if(files.length>oTrong.length){ try{ alert('Chỉ còn '+oTrong.length+' ô trống, lấy '+oTrong.length+' ảnh đầu tiên.'); }catch(e){} files=files.slice(0, oTrong.length); } files.forEach(function(f, k){ var slot=oTrong[k]; if(typeof slot!=='number') return; var tenF=(f.name||'').toLowerCase(); var laVid=(f.type||'').indexOf('video/')===0||/\.(mp4|webm|mov|m4v)$/.test(tenF); if(laVid){ if(files.length===1) alert('Khung này chỉ nhận ảnh.'); return; } luuAnhSanPhamVaoBoNhoAo(f, function(srcLuu){ try{ inp.remove(); }catch(e){} if(!srcLuu) return; if(srcLuu==='__DAY__'){ try{alert('Bộ nhớ ảo đã đầy 6.00 GB!');}catch(e){} return; } var cur=layDuLieuQua10Anh(); cur.anh[slot]=srcLuu; cur.anhGoc[slot]=srcLuu; luuDuLieuQua10Anh(cur); }, 'qua_'+slot); }); }; inp.click(); } hienHopChonAnhThongMinh('Thêm ảnh quà tặng','Chụp ảnh','Chọn từ thư viện',function(){ moInputAnhQua(true); },function(){ moInputAnhQua(false); }); }catch(e){} } function bamKhungQua10Anh(e){ try{ if(!laChu()) return; if(e) e.stopPropagation(); themAnhQua10Anh(); }catch(e){} }
+function themAnhQua10Anh(){ try{ if(!laChu()) return; var d=layDuLieuQua10Anh(); var oTrong=[]; for(var i=0;i<10;i++){ if(!d.anh[i]) oTrong.push(i); } if(!oTrong.length){ alert('Đã đủ 10 ảnh quà tặng.'); return; } function moInputAnhQua(coChup){ var inp=taoInputFileMoi('image/*'); if(coChup){ try{ inp.setAttribute('capture','environment'); }catch(e){} try{ inp.removeAttribute('multiple'); }catch(e){} } else { try{ inp.multiple=true; }catch(e){} } inp.onchange=function(){ var files=Array.prototype.slice.call(inp.files||[]); if(!files.length){ try{ inp.remove(); }catch(e){} return; } if(files.length>oTrong.length){ try{ alert('Chỉ còn '+oTrong.length+' ô trống, lấy '+oTrong.length+' ảnh đầu tiên.'); }catch(e){} files=files.slice(0, oTrong.length); } files.forEach(function(f, k){ var slot=oTrong[k]; if(typeof slot!=='number') return; var tenF=(f.name||'').toLowerCase(); var laVid=(f.type||'').indexOf('video/')===0||/\.(mp4|webm|mov|m4v)$/.test(tenF); if(laVid){ if(files.length===1) alert('Khung này chỉ nhận ảnh.'); return; } luuAnhSanPhamVaoBoNhoAo(f, function(srcLuu){ try{ inp.remove(); }catch(e){} if(!srcLuu) return; if(srcLuu==='__DAY__'){ try{alert('Bộ nhớ ảo đã đầy 6.00 GB!');}catch(e){} return; } var cur=layDuLieuQua10Anh(); cur.anh[slot]=srcLuu; cur.anhGoc[slot]=srcLuu; luuDuLieuQua10Anh(cur); }); /* KHONG truyen key co dinh -> tu tao key moi sp_... nhu the san pham, di chung 1 dot dong bo voi the san pham */ }); }; inp.click(); } hienHopChonAnhThongMinh('Thêm ảnh quà tặng','Chụp ảnh','Chọn từ thư viện',function(){ moInputAnhQua(true); },function(){ moInputAnhQua(false); }); }catch(e){} } function bamKhungQua10Anh(e){ try{ if(!laChu()) return; if(e) e.stopPropagation(); themAnhQua10Anh(); }catch(e){} }
 
 function moPhongToQua10Anh(){ try{ var d=layDuLieuQua10Anh(); var ds=[]; for(var i=0;i<10;i++){ if(d.anh[i]) ds.push((d.anhGoc[i]||d.anh[i])); } if(!ds.length){ /* CO CHE THONG MINH: 0 anh qua that -> khong mo phong to bang PNG gia, mo menu them anh */ if(typeof themAnhQua10Anh==='function') themAnhQua10Anh(); return; } moPhongToVuongPhai(ds, 0); phongToNguon='qua-10'; }catch(e){} }
 function renderNuaKhung(el, src, idx){
@@ -3006,10 +2990,10 @@ function luuTieuDeVuongTuInput(inp){
   var cur = layDuLieuKhungVuong(); var _raw=(inp.value||''); cur.ten = _raw.trim()? _raw:''; luuDuLieuKhungVuong(cur);
 }
 function luuTenHomeTuInput(inp){
-  var _raw=(inp.value||''); var clean=_raw.trim()? _raw:'Home'; setLS('tab_home', clean); var el=document.getElementById('nut-home'); if(el)el.textContent=clean; luuLenChoChung();
+  var _raw=(inp.value||''); var clean=_raw.trim()? _raw:'Home'; setLS('tab_home', clean); var el=document.getElementById('nut-home'); if(el)el.textContent=clean; luuLenChoChung(); dayNhanhNhuTheSp();
 }
 function luuTenShopTuInput(inp){
-  var _raw=(inp.value||''); var clean=_raw.trim()? _raw:'Shop'; setLS('tab_shop', clean); var el=document.getElementById('nut-shop'); if(el)el.textContent=clean; luuLenChoChung();
+  var _raw=(inp.value||''); var clean=_raw.trim()? _raw:'Shop'; setLS('tab_shop', clean); var el=document.getElementById('nut-shop'); if(el)el.textContent=clean; luuLenChoChung(); dayNhanhNhuTheSp();
 }
 /* Chấm Bộ nhớ kiểu nút AssistiveTouch iPhone: bấm là mở, giữ + kéo là di chuyển, thả ở đâu ở yên ở đó, nhớ vị trí */
 var vuaKeoChamBoNho=false, dangKeoChamBoNho=false, keoChamStartX=0, keoChamStartY=0, keoChamStartTop=64, keoChamStartLeft=12, keoChamDaDiChuyen=false;
@@ -3354,7 +3338,11 @@ function upAnhNuaKhung(idx){
     var tenFile = (f.name||'').toLowerCase();
     var laVideo = (f.type||'').indexOf('video/')===0 || /\.(mp4|webm|mov|m4v|avi|mkv|ogg|ogv|3gp|flv|wmv)$/.test(tenFile);
     if(laVideo){ alert('Hộp này chỉ nhận ảnh, không nhận video.'); try{inp.remove();}catch(e){} return; }
-    luuAnhSanPhamVaoBoNhoAo(f, function(srcLuu){       try{inp.remove();}catch(e){}       if(!srcLuu) return;       if(srcLuu==='__DAY__'){ try{alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ trong SP Mới hoặc Gallery rồi up lại.');}catch(e){} return; }       var cur = layDuLieuKhungVuong();       cur.anhHaiNua[idx] = srcLuu;       cur.anhGocHaiNua[idx] = srcLuu;       cur.maBoThu = MA_KHUNG_NHO_TU_THU;       luuDuLieuKhungVuong(cur);     }, 'vuong_' + idx);
+    // Lay key cu truoc khi luu de xoa sau, tranh day 6GB
+    var _curCu = null; try{ _curCu = layDuLieuKhungVuong(); }catch(e){}
+    var _keyCu = _curCu ? (_curCu.anhHaiNua[idx]||'') : '';
+    var _keyCuGoc = _curCu ? ((_curCu.anhGocHaiNua && _curCu.anhGocHaiNua[idx])||'') : '';
+    luuAnhSanPhamVaoBoNhoAo(f, function(srcLuu){       try{inp.remove();}catch(e){}       if(!srcLuu) return;       if(srcLuu==='__DAY__'){ try{alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ trong SP Mới hoặc Gallery rồi up lại.');}catch(e){} return; }       var cur = layDuLieuKhungVuong();       cur.anhHaiNua[idx] = srcLuu;       cur.anhGocHaiNua[idx] = srcLuu;       cur.maBoThu = MA_KHUNG_NHO_TU_THU;       luuDuLieuKhungVuong(cur);       try{ if(_keyCu && laKeyBoNhoAo(_keyCu) && _keyCu!==srcLuu) xoaKhoiBoNhoAo(_keyCu.slice(7)); }catch(e){}       try{ if(_keyCuGoc && laKeyBoNhoAo(_keyCuGoc) && _keyCuGoc!==srcLuu && _keyCuGoc!==_keyCu) xoaKhoiBoNhoAo(_keyCuGoc.slice(7)); }catch(e){}     }); /* KHONG truyen key co dinh -> tu tao key moi sp_... nhu the san pham, dong bo nhanh */
   };
   inp.click(); }
   hienHopChonAnhThongMinh('Thêm ảnh SP Mới','Chụp ảnh','Chọn từ thư viện',function(){ moInputVuong(true); },function(){ moInputVuong(false); });
@@ -3610,7 +3598,7 @@ function luuTieuDeTuInput(inp, loai){
   var sel=(loai==='home'?'#khung-gallery-online .slide-title':'#the-ca-nhan-shop .slide-title');
   var key=(loai==='home'?'tieu_de_codinh':'tieu_de_slide_shop');
   var el=document.querySelector(sel);
-  if(el){ var _raw=(inp.value||''); el.textContent=_raw.trim()? _raw:'GALLERY'; setLS(key, el.textContent); luuLenChoChung(); }
+  if(el){ var _raw=(inp.value||''); el.textContent=_raw.trim()? _raw:'GALLERY'; setLS(key, el.textContent); luuLenChoChung(); dayNhanhNhuTheSp(); }
 }
 function luuTieuDeSlideTuInput(inp){ luuTieuDeTuInput(inp, 'shop'); }
 function luuTieuDeCodinhTuInput(inp){ luuTieuDeTuInput(inp, 'home'); }
@@ -4937,6 +4925,7 @@ function apDungDuLieuShop(data){
   return thayDoi;
 }
 
+function dayNhanhNhuTheSp(){ try{ if(typeof _dwTimerLuuFirestore!=='undefined' && _dwTimerLuuFirestore) clearTimeout(_dwTimerLuuFirestore); }catch(e){} try{ if(typeof thucThiLuuLenFirestoreNgay==='function') thucThiLuuLenFirestoreNgay(); }catch(e){} }
 function luuLenChoChung(){
   capNhatMocThoiGian();
   dongBoBoNhoVaoGoogleGmail();
@@ -5918,7 +5907,6 @@ function dongBoThanhTruotTuHex(hex){
     }
   }catch(e){}
 }
-;
 function capNhatNutThanhSangToi(){
   try{
     var sst=document.getElementById('slider-mau-sang-toi');
@@ -5955,7 +5943,6 @@ function capNhatTuThanhMoi(clientX){
   document.addEventListener('click', function(){ setTimeout(capNhatNutThanhSangToi, 120); });
   setTimeout(capNhatNutThanhSangToi, 300);
 })();
-;
 /* Mo cai nay thi cai kia tu tat - chi 1 menu 3 cham mo tai 1 thoi diem */
 (function(){
   var DANG_XU_LY = false;
@@ -5980,7 +5967,6 @@ function capNhatTuThanhMoi(clientX){
     ob.observe(document.body, {attributes:true, attributeFilter:['style'], subtree:true});
   }catch(e){}
 })();
-;
 /* Sticker nhãn - chỉ cho gắn PNG, không can thiệp gì khác */
 var _phienStickerNhan=0;
 function chonStickerNhan(){ try{ var f=document.getElementById('file-sticker-nhan'); if(f) f.click(); }catch(e){} }
@@ -5995,7 +5981,7 @@ function hienStickerNhan(src){ try{ if(document.body.classList.contains('dang-xe
        } else {
          try{ im.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; im.style.display='block'; }catch(e){}
          try{ apDungViTriStickerNhan(); khoiTaoKeoStickerNhan(); }catch(e){}
-         var _thuLaiStk=0; var _dsThuLaiStk=[1000,2500,5000];
+         var _thuLaiStk=0; var _dsThuLaiStk=[400];
          (function giaiMaSticker(){
            try{
              if(typeof layUrlTuBoNhoAo==='function'){
@@ -6014,7 +6000,7 @@ function hienStickerNhan(src){ try{ if(document.body.classList.contains('dang-xe
  } else { w.style.display='none'; w.style.visibility='hidden'; try{ im.src=''; }catch(e){} im.removeAttribute('src'); try{ im.style.display='none'; }catch(e){} } }catch(e){} }
   /* HOP QUA - DI TU DO + BAM NHANH CHOP TRON 1 CAI */
   function apDungViTriStickerNhan(){ try{ var w=document.getElementById('sticker-nhan-wrap'); if(!w) return; try{ if(w.parentNode!==document.body){ var _r0=w.getBoundingClientRect(); document.body.appendChild(w); w.style.position='fixed'; w.style.left=_r0.left+'px'; w.style.top=_r0.top+'px'; w.style.right='auto'; } }catch(e){} var l=null,t=null; try{ l=getLS('sticker_nhan_left')||''; t=getLS('sticker_nhan_top')||''; if(!l||!t){ try{ if(!l) l=localStorage.getItem('dw_sticker_nhan_left')||''; if(!t) t=localStorage.getItem('dw_sticker_nhan_top')||''; }catch(e){} } }catch(e){} if(l!==null&&t!==null&&l!==''&&t!==''){ w.style.position='fixed'; w.style.left=l+'px'; w.style.top=t+'px'; w.style.right='auto'; } else { try{ if(w.style.position!=='fixed'){ var _r1=w.getBoundingClientRect(); w.style.position='fixed'; w.style.left=_r1.left+'px'; w.style.top=_r1.top+'px'; w.style.right='auto'; } }catch(e){} } w.style.zIndex='100000'; if(document.body.classList.contains('dang-xem-anh-phong-to')){ w.style.display='none'; w.style.pointerEvents='none'; } else { w.style.pointerEvents='auto'; } w.style.touchAction='none'; w.style.cursor='grab'; var im=document.getElementById('sticker-nhan-img'); if(im){ im.style.pointerEvents='none'; try{ im.setAttribute('draggable','false'); }catch(e){} } }catch(e){} }
-  function luuViTriStickerNhan(){ try{ var w=document.getElementById('sticker-nhan-wrap'); if(!w) return; var r=w.getBoundingClientRect(); var L=Math.round(r.left), T=Math.round(r.top); try{ if(typeof setLS==='function'){ setLS('sticker_nhan_left', String(L)); setLS('sticker_nhan_top', String(T)); } }catch(e){} try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} /* Chi ghi qua setLS (_v4) + dong bo, bo ghi truc tiep 2 key */ }catch(e){} }
+  function luuViTriStickerNhan(){ try{ var w=document.getElementById('sticker-nhan-wrap'); if(!w) return; var r=w.getBoundingClientRect(); var L=Math.round(r.left), T=Math.round(r.top); try{ if(typeof setLS==='function'){ setLS('sticker_nhan_left', String(L)); setLS('sticker_nhan_top', String(T)); } }catch(e){} try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} /* Chi ghi qua setLS (_v4) + dong bo, bo ghi truc tiep 2 key */ }catch(e){} }
   function moQuaTuStickerNhan(){ try{ if(typeof moPhongToQua10Anh==='function'){ var dq=layDuLieuQua10Anh(); var coQua=false; for(var qi=0;qi<10;qi++){ if(dq.anh[qi]){ coQua=true; break; } } if(coQua){ moPhongToQua10Anh(); return; } if(typeof themAnhQua10Anh==='function'){ themAnhQua10Anh(); return; } } if(typeof layDuLieuKhungVuong!=='function'||typeof bamNuaKhung!=='function') return; var d=layDuLieuKhungVuong(); if(!d||!d.anhHaiNua) return; var idx=-1; for(var i=0;i<3;i++){ if(d.anhHaiNua[i]){ idx=i; break; } } if(idx===-1) return; bamNuaKhung(idx); }catch(e){} }
   var _stickerKeo=null;
   function khoiTaoKeoStickerNhan(){ try{ var w=document.getElementById('sticker-nhan-wrap'); if(!w||w._daGanKeoSticker) return; w._daGanKeoSticker=true; apDungViTriStickerNhan();
@@ -6028,7 +6014,7 @@ function hienStickerNhan(src){ try{ if(document.body.classList.contains('dang-xe
   }catch(e){} }
 var _stickerNhanTam=null; var _stickerNhanFile=null; /* File PNG goc tren may chu, chi luu khi bam Luu lon - de dua ve duong link vstore nhu Gallery/SP Moi */ /* Khung thu nho PNG - nam ben trai nut Gan PNG, chi xem trong bang cai dat */
 function hienPngThuNho(val){ try{ var box=document.getElementById('khung-png-thu-nho'); var el=document.getElementById('png-thu-nho-noi-dung'); if(!box||!el) return; var v=(val!==undefined?val:(typeof _stickerNhanTam!=='undefined'&&_stickerNhanTam?_stickerNhanTam:'')); if(!v){ try{ v=getLS('sticker_nhan')||localStorage.getItem('dw_sticker_nhan_v4')||localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } if(v){ el.innerHTML=''; var im=document.createElement('img'); im.style.cssText='width:100%;height:100%;object-fit:contain;display:block'; el.appendChild(im); box.style.borderColor='#FFD700'; if(typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(v)){ try{ var _kThu=v.slice(7); if(typeof _cacheBlobUrlBoNhoAo!=='undefined' && _cacheBlobUrlBoNhoAo[_kThu]){ im.src=_cacheBlobUrlBoNhoAo[_kThu]; } else { im.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; if(typeof layUrlTuBoNhoAo==='function') layUrlTuBoNhoAo(v, function(u){ if(u) im.src=u; }); } }catch(e){ im.src=v; } } else { im.src=v; } } else { el.innerHTML='PNG'; box.style.borderColor='rgba(255,255,255,0.35)'; } }catch(e){} }
-function xemTruocStickerNhan(e){ try{ var _input=e.target; var file=_input&&_input.files&&_input.files[0]; if(!file) return; function tuChoiPng(msg){ try{ _stickerNhanTam=null; _stickerNhanFile=null; }catch(err){} try{ var _el=document.getElementById('png-thu-nho-noi-dung'); if(_el) _el.textContent=msg||'Chỉ nhận PNG thật'; }catch(err){} try{ if(_input) _input.value=''; }catch(err){} } var phien=++_phienStickerNhan; function sauKhiKiemChuKyLaPng(){ try{ if(phien!==_phienStickerNhan) return; _stickerNhanFile=file; var rd=new FileReader(); rd.onload=function(){ try{ if(phien!==_phienStickerNhan) return; _stickerNhanTam=rd.result; try{ hienPngThuNho(rd.result); }catch(err2){} }catch(err){} }; rd.readAsDataURL(file); }catch(err){} } try{ var _dau=file.slice(0,8); if(_dau && typeof _dau.arrayBuffer==='function'){ _dau.arrayBuffer().then(function(buf){ try{ var u=new Uint8Array(buf); var laPngThat=(u.length>=8 && u[0]===0x89 && u[1]===0x50 && u[2]===0x4E && u[3]===0x47 && u[4]===0x0D && u[5]===0x0A && u[6]===0x1A && u[7]===0x0A); if(!laPngThat){ tuChoiPng('Chỉ nhận PNG thật'); return; } sauKhiKiemChuKyLaPng(); }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }).catch(function(){ tuChoiPng('Chỉ nhận PNG thật'); }); } else { var _rd2=new FileReader(); _rd2.onload=function(){ try{ var buf2=_rd2.result; var u2=new Uint8Array(buf2); var laPng2=(u2.length>=8 && u2[0]===0x89 && u2[1]===0x50 && u2[2]===0x4E && u2[3]===0x47 && u2[4]===0x0D && u2[5]===0x0A && u2[6]===0x1A && u2[7]===0x0A); if(!laPng2){ tuChoiPng('Chỉ nhận PNG thật'); return; } sauKhiKiemChuKyLaPng(); }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }; _rd2.onerror=function(){ tuChoiPng('Chỉ nhận PNG thật'); }; _rd2.readAsArrayBuffer(_dau); } }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }catch(err){} } function huyXemTruocStickerNhan(){ try{ if(!_stickerNhanTam && !_stickerNhanFile) return; _stickerNhanTam=null; try{ _stickerNhanFile=null; }catch(e){} try{ hienPngThuNho(); }catch(e){} try{ var f0=document.getElementById('file-sticker-nhan'); if(f0) f0.value=''; }catch(e){} var daLuu=''; try{ daLuu=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} if(!daLuu){ try{ var daXoa=false; try{ if(typeof layDanhSachDaXoa==='function') daXoa=layDanhSachDaXoa().indexOf('sticker_nhan')!==-1; }catch(e){} if(!daXoa) daLuu=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } hienStickerNhan(daLuu||''); }catch(e){} }
+function xemTruocStickerNhan(e){ try{ var _input=e.target; var file=_input&&_input.files&&_input.files[0]; if(!file) return; function tuChoiPng(msg){ try{ _stickerNhanTam=null; _stickerNhanFile=null; }catch(err){} try{ var _el=document.getElementById('png-thu-nho-noi-dung'); if(_el) _el.textContent=msg||'Chỉ nhận PNG thật'; }catch(err){} try{ if(_input) _input.value=''; }catch(err){} } var phien=++_phienStickerNhan; function sauKhiKiemChuKyLaPng(){ try{ if(phien!==_phienStickerNhan) return; _stickerNhanFile=file; try{ var _uNhanh=''; try{ _uNhanh=URL.createObjectURL(file); }catch(e){} _stickerNhanTam=_uNhanh||''; try{ hienPngThuNho(_uNhanh); }catch(err2){} }catch(err){} }catch(err){} } try{ var _dau=file.slice(0,8); if(_dau && typeof _dau.arrayBuffer==='function'){ _dau.arrayBuffer().then(function(buf){ try{ var u=new Uint8Array(buf); var laPngThat=(u.length>=8 && u[0]===0x89 && u[1]===0x50 && u[2]===0x4E && u[3]===0x47 && u[4]===0x0D && u[5]===0x0A && u[6]===0x1A && u[7]===0x0A); if(!laPngThat){ tuChoiPng('Chỉ nhận PNG thật'); return; } sauKhiKiemChuKyLaPng(); }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }).catch(function(){ tuChoiPng('Chỉ nhận PNG thật'); }); } else { var _rd2=new FileReader(); _rd2.onload=function(){ try{ var buf2=_rd2.result; var u2=new Uint8Array(buf2); var laPng2=(u2.length>=8 && u2[0]===0x89 && u2[1]===0x50 && u2[2]===0x4E && u2[3]===0x47 && u2[4]===0x0D && u2[5]===0x0A && u2[6]===0x1A && u2[7]===0x0A); if(!laPng2){ tuChoiPng('Chỉ nhận PNG thật'); return; } sauKhiKiemChuKyLaPng(); }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }; _rd2.onerror=function(){ tuChoiPng('Chỉ nhận PNG thật'); }; _rd2.readAsArrayBuffer(_dau); } }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }catch(err){} } function huyXemTruocStickerNhan(){ try{ if(!_stickerNhanTam && !_stickerNhanFile) return; _stickerNhanTam=null; try{ _stickerNhanFile=null; }catch(e){} try{ hienPngThuNho(); }catch(e){} try{ var f0=document.getElementById('file-sticker-nhan'); if(f0) f0.value=''; }catch(e){} var daLuu=''; try{ daLuu=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} if(!daLuu){ try{ var daXoa=false; try{ if(typeof layDanhSachDaXoa==='function') daXoa=layDanhSachDaXoa().indexOf('sticker_nhan')!==-1; }catch(e){} if(!daXoa) daLuu=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } hienStickerNhan(daLuu||''); }catch(e){} }
 var ANH_NHAN_DIEN_EP_VERSION="2026-12-12-nhan-dien-1";
 var _phienAnhNhanDien=0;
 function layAnhNhanDienChiaSe(){ try{ return getLS('anh_nhan_dien_chia_se')||''; }catch(e){ return ''; } }
@@ -6039,12 +6025,12 @@ function layKichThuocSlogan(){ try{ var v=parseInt(getLS('kich_thuoc_slogan')||'
 function apDungKichThuocNhan(){ try{ var pct=layKichThuocNhan(); var sc=pct/100; var r=document.getElementById('thanh-kich-thuoc-nhan'); if(r) r.value=pct; var lbl=document.getElementById('nhan-kich-thuoc-nhan'); if(lbl) lbl.textContent=pct+'%'; var nm=document.getElementById('ten-thuong-hieu'); if(nm){ nm.style.setProperty('font-size',(22*sc).toFixed(1)+'px','important'); } try{ if(typeof capNhatXemTruocTenTuDo==='function') capNhatXemTruocTenTuDo(); }catch(e){} }catch(e){} }
 function apDungKichThuocSlogan(){ try{ var pct=layKichThuocSlogan(); var sc=pct/100; var r=document.getElementById('thanh-kich-thuoc-slogan')||document.getElementById('thanh-kich-thuoc-nhan'); if(r) r.value=pct; var r2=document.getElementById('thanh-kich-thuoc-nhan'); if(r2) r2.value=pct; var lbl=document.getElementById('nhan-kich-thuoc-slogan')||document.getElementById('nhan-kich-thuoc-nhan'); if(lbl) lbl.textContent=pct+'%'; var lbl2=document.getElementById('nhan-kich-thuoc-nhan'); if(lbl2) lbl2.textContent=pct+'%'; var sl=document.getElementById('slogan'); if(sl){ sl.style.setProperty('font-size',(15*sc).toFixed(1)+'px','important'); } try{ if(typeof capNhatXemTruocTenTuDo==='function') capNhatXemTruocTenTuDo(); }catch(e){} }catch(e){} }
 function apDungKichThuocNhanSlogan(){ try{ apDungKichThuocNhan(); apDungKichThuocSlogan(); }catch(e){} }
-function datKichThuocNhan(v){ try{ var pct=parseInt(v); if(isNaN(pct)) return; pct=Math.max(60,Math.min(150,pct)); try{ if(typeof setLS==='function') setLS('kich_thuoc_nhan',String(pct)); }catch(e){} apDungKichThuocNhan(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }catch(e){} }
+function datKichThuocNhan(v){ try{ var pct=parseInt(v); if(isNaN(pct)) return; pct=Math.max(60,Math.min(150,pct)); try{ if(typeof setLS==='function') setLS('kich_thuoc_nhan',String(pct)); }catch(e){} apDungKichThuocNhan(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} }catch(e){} }
 function datKichThuocChung(v){ try{ if(typeof mucSuaNhanHienTai!=='undefined' && mucSuaNhanHienTai==='slogan'){ datKichThuocSlogan(v); } else { datKichThuocNhan(v); } }catch(e){} }
-function datKichThuocSlogan(v){ try{ var pct=parseInt(v); if(isNaN(pct)) return; pct=Math.max(60,Math.min(150,pct)); try{ if(typeof setLS==='function') setLS('kich_thuoc_slogan',String(pct)); }catch(e){} apDungKichThuocSlogan(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }catch(e){} }
+function datKichThuocSlogan(v){ try{ var pct=parseInt(v); if(isNaN(pct)) return; pct=Math.max(60,Math.min(150,pct)); try{ if(typeof setLS==='function') setLS('kich_thuoc_slogan',String(pct)); }catch(e){} apDungKichThuocSlogan(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} }catch(e){} }
 function layKichThuocStickerNhan(){ try{ var raw=''; try{ raw=getLS('sticker_nhan_size')||''; }catch(e){} if(!raw){ try{ raw=localStorage.getItem('dw_sticker_nhan_size')||''; }catch(e){} } var v=parseInt(raw||'36'); if(isNaN(v)) v=36; return Math.max(20, Math.min(140, v)); }catch(e){ return 36; } }
 function apDungKichThuocStickerNhan(){ try{ var s=layKichThuocStickerNhan(); var w=document.getElementById('sticker-nhan-wrap'); if(w){ w.style.width=s+'px'; w.style.height=s+'px'; } var r=document.getElementById('thanh-kich-thuoc-sticker'); if(r) r.value=s; }catch(e){} }
-function datKichThuocStickerNhan(v){ try{ var s=parseInt(v); if(isNaN(s)) return; s=Math.max(20, Math.min(140, s)); try{ if(typeof setLS==='function') setLS('sticker_nhan_size', String(s)); }catch(e){} apDungKichThuocStickerNhan(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }catch(e){} }
+function datKichThuocStickerNhan(v){ try{ var s=parseInt(v); if(isNaN(s)) return; s=Math.max(20, Math.min(140, s)); try{ if(typeof setLS==='function') setLS('sticker_nhan_size', String(s)); }catch(e){} apDungKichThuocStickerNhan(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} }catch(e){} }
 
 
 function lamSangNut(btn, txtFlash){ try{ if(!btn) return; btn.classList.add('nut-da-bam'); setTimeout(function(){ try{ btn.classList.remove('nut-da-bam'); }catch(e){} }, 1200); }catch(e){} }
@@ -6066,7 +6052,6 @@ document.addEventListener('click', function(e){
 
 function xoaStickerNhan(){ /* XOA RIENG - chi xoa PNG sticker (2 key + blob vstore sticker_nhan) + danh dau xoa sticker_nhan. KHONG dung nhan/slogan, KHONG xoa gi khac. */ try{ _phienStickerNhan++; }catch(e){} try{ _stickerNhanTam=null; }catch(e){} try{ _stickerNhanFile=null; }catch(e){} try{ if(typeof xoaKhoiBoNhoAo==='function') xoaKhoiBoNhoAo('sticker_nhan'); }catch(e){} try{ if(typeof _cacheBlobUrlBoNhoAo!=='undefined') delete _cacheBlobUrlBoNhoAo['sticker_nhan']; }catch(e){} try{ if(typeof _dwCacheMediaCloud!=='undefined') delete _dwCacheMediaCloud['sticker_nhan']; }catch(e){} try{ var f0=document.getElementById('file-sticker-nhan'); if(f0) f0.value=''; }catch(e){} /* AN TRUC TIEP - khong goi hienStickerNhan('') vi ham do giu anh cu lai khi im.src con co */ try{ var _w=document.getElementById('sticker-nhan-wrap'); var _im=document.getElementById('sticker-nhan-img'); if(_im){ try{ _im.src=''; }catch(e){} try{ _im.removeAttribute('src'); }catch(e){} try{ _im.style.display='none'; }catch(e){} } if(_w){ _w.style.display='none'; _w.style.visibility='hidden'; _w.style.pointerEvents='none'; _w.dataset.anKhiMoAnh=''; } }catch(e){} try{ localStorage.removeItem('dw_sticker_nhan'); }catch(e){} try{ localStorage.removeItem('dw_sticker_nhan_v4'); }catch(e){} /* GIONG FILE CU: KHONG setLS('',..), KHONG capNhat, KHONG luuLenChoChung - xoa PNG rieng, chi removeItem + danhDauDaXoa (danhDauDaXoa tu cap nhat moc thoi gian) */ try{ if(typeof danhDauDaXoa==='function') danhDauDaXoa('sticker_nhan'); }catch(e){} try{ hienPngThuNho(''); }catch(e){} try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} /* Xoa xong day len mang ngay de may khac khong hoi sinh lai PNG */ }
 try{ hienPngThuNho(); }catch(e){} (function(){ try{ var s=''; try{ s=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} if(!s){ try{ var daXoa=false; try{ if(typeof layDanhSachDaXoa==='function') daXoa=layDanhSachDaXoa().indexOf('sticker_nhan')!==-1; }catch(e){} if(!daXoa) s=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } if(s) hienStickerNhan(s); apDungKichThuocStickerNhan(); try{ apDungViTriStickerNhan(); khoiTaoKeoStickerNhan(); }catch(e){} try{ if(!getLS('kich_thuoc_slogan')&&getLS('kich_thuoc_nhan')) setLS('kich_thuoc_slogan', getLS('kich_thuoc_nhan')); }catch(e){} apDungKichThuocNhanSlogan(); try{ epAnhNhanDienChiaSe(); hienAnhNhanDienChiaSe(); }catch(e){} }catch(e){} })();
-;
 /* Bấm ra ngoài màn hình là tự thoát - mọi menu/popup. Lưu không thoát, Xóa không thoát. Không còn nút Thoát riêng. */
 /* THAO TÁC THÔNG MINH: phân biệt VUỐT vs CHẠM - chỉ CHẠM mới thoát, VUỐT để cuộn thì không thoát */
 var _tapStartX=0,_tapStartY=0,_tapStartT=0,_tapLaVuot=false; window._tapLaVuot=false;
@@ -6116,16 +6101,49 @@ var _tapStartX=0,_tapStartY=0,_tapStartT=0,_tapLaVuot=false; window._tapLaVuot=f
   }
   document.addEventListener('click', dongTatCaKhiBamNgoai, true);
 })();
-;
 function layNenToanShop(){ try{ return getLS('nen_toan_shop')||''; }catch(e){ return ''; } }
 function apDungNenToanShop(){ try{ var nen=layNenToanShop(); var lop=document.getElementById('nen-co-dinh'); if(!lop){ lop=document.createElement('div'); lop.id='nen-co-dinh'; document.body.prepend(lop); } if(nen){ lop.style.setProperty('background-image','url('+JSON.stringify(nen)+')','important'); lop.style.setProperty('background-size','cover','important'); lop.style.setProperty('background-position','center','important'); lop.style.setProperty('background-repeat','no-repeat','important'); lop.style.display='block'; } else { lop.style.removeProperty('background-image'); lop.style.display='none'; } document.body.style.removeProperty('background-image'); document.body.style.removeProperty('background-size'); document.body.style.removeProperty('background-position'); document.body.style.removeProperty('background-repeat'); document.body.style.removeProperty('background-attachment'); }catch(e){} }
 function hienNenToanShop(){ try{ var nen=layNenToanShop(); var th=document.getElementById('nen-toan-shop-xem-truoc'); if(th){ if(nen){ th.src=nen; th.style.opacity='1'; } else { th.removeAttribute('src'); th.style.opacity='0.35'; } } apDungNenToanShop(); }catch(e){} }
 var _phienNenToanShop=0;
 function chonNenToanShop(){ try{ var f=document.getElementById('file-nen-toan-shop'); if(f) f.click(); }catch(e){} }
-function luuNenToanShop(e){ try{ var file=e.target.files&&e.target.files[0]; if(!file) return; var phien=++_phienNenToanShop; var rd=new FileReader(); rd.onload=function(){ try{ if(phien!==_phienNenToanShop) return; try{ if(typeof setLS==='function') setLS('nen_toan_shop', rd.result); }catch(err){} hienNenToanShop(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){} }catch(err){} }; rd.readAsDataURL(file); }catch(err){} }
-function xoaNenToanShop(){ try{ _phienNenToanShop++; }catch(e){} try{ var f0=document.getElementById('file-nen-toan-shop'); if(f0) f0.value=''; }catch(e){} try{ if(typeof setLS==='function') setLS('nen_toan_shop',''); }catch(e){} hienNenToanShop(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }
+function luuNenToanShop(e){
+  try{
+    var file=e.target.files&&e.target.files[0];
+    if(!file) return;
+    var phien=++_phienNenToanShop;
+    var _cuNen='';
+    try{ _cuNen=(typeof getLS==='function'?getLS('nen_toan_shop'):'')||''; }catch(err){}
+    try{
+      if(typeof luuAnhSanPhamVaoBoNhoAo==='function'){
+        luuAnhSanPhamVaoBoNhoAo(file, function(srcLuu){
+          try{
+            if(phien!==_phienNenToanShop) return;
+            if(!srcLuu||srcLuu==='__DAY__') return;
+            try{ if(typeof setLS==='function') setLS('nen_toan_shop', srcLuu); }catch(err){}
+            try{ if(_cuNen && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(_cuNen) && _cuNen!==srcLuu) xoaKhoiBoNhoAo(_cuNen.slice(7)); }catch(err){}
+            hienNenToanShop();
+            try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){}
+            try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(err){}
+          }catch(err){}
+        });
+        return;
+      }
+    }catch(err){}
+    var rd=new FileReader();
+    rd.onload=function(){
+      try{
+        if(phien!==_phienNenToanShop) return;
+        try{ if(typeof setLS==='function') setLS('nen_toan_shop', rd.result); }catch(err){}
+        hienNenToanShop();
+        try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){}
+        try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(err){}
+      }catch(err){}
+    };
+    rd.readAsDataURL(file);
+  }catch(err){}
+}
+function xoaNenToanShop(){ try{ var _cuXoaNen=''; try{ _cuXoaNen=(typeof getLS==='function'?getLS('nen_toan_shop'):'')||''; }catch(e){} try{ if(_cuXoaNen && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(_cuXoaNen)) xoaKhoiBoNhoAo(_cuXoaNen.slice(7)); }catch(e){} }catch(e){} try{ _phienNenToanShop++; }catch(e){} try{ var f0=document.getElementById('file-nen-toan-shop'); if(f0) f0.value=''; }catch(e){} try{ if(typeof setLS==='function') setLS('nen_toan_shop',''); }catch(e){} hienNenToanShop(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} }
 document.addEventListener('DOMContentLoaded',function(){ try{ hienNenToanShop(); }catch(e){} try{ apDungNenToanShop(); }catch(e){} });
-;
 /* Nut Luu trong menu nhan cua hang: bam Luu la thoat luon */
 (function(){
   if(typeof luuTenTuDo!=='function')return;
@@ -6269,6 +6287,6 @@ if('serviceWorker' in navigator){
   }, true);
 })();
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</body>
 
 </html>
