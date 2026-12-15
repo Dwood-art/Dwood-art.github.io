@@ -589,7 +589,7 @@ body.dang-xem-anh-phong-to #sticker-nhan-wrap{display:none!important;visibility:
       <p class="slide-title" onclick="moLinkSlideShop()" style="cursor:pointer">GALLERY</p>
       <button class="nut-ba-cham-slide" onclick="event.stopPropagation();bamBaChamSlide(event)">⋮</button>
       <div class="menu-slide menu-lon-gallery" id="menu-slide">
-        <div class="hang-up-anh-video"><button onclick="upAnhSlide()">+ Ảnh</button><button onclick="upVideoSlide()">+ Video</button></div>
+        <div class="hang-up-anh-video"><button onclick="upVideoSlide()">Up file</button></div>
         <label>Tiêu đề</label><input id="tieu-de-slide-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="" oninput="luuTieuDeSlideTuInput(this)">
         <button onclick="moQuanLyLinkShop()">🔗 <span style="color:#FFD700">Danh sách link</span> (<span id="dem-link-shop-menu">0</span>/10)</button>
         <button onclick="xoaTatCaGallery('shop')" style="color:#FFD700">🗑 Xóa tất cả</button>
@@ -3664,7 +3664,7 @@ function ganOnclickCaNhan(){
 function moPhongToGalleryShop(list,idx){
   if(!list||!list.length)return;
   phongToNguon='ca-nhan';
-  phongToList=list.map(chuanHoaItemPhongTo).filter(Boolean);
+  phongToList=list.map(chuanHoaShopVideoRieng).filter(Boolean); if(!phongToList.length) return;
   phongToIdx=Math.max(0, Math.min(idx||0, phongToList.length-1));
   capNhatAnhPhongTo();
   var hop=document.getElementById('hop-phong-to-anh');
@@ -3713,8 +3713,8 @@ function hienAnhGalleryShop(danhSach){
   ss.innerHTML='';
   var validCount=0;
   danhSach.forEach(function(item,idx){
-    var norm=chuanHoaItemPhongTo(item);
-    var loaiThuc=norm.loai||phanTichLoaiDinhDang(norm.src||norm.anh);
+    var norm=chuanHoaShopVideoRieng(item); if(!norm){ return; }
+    var loaiThuc='video';
     var el;
     if(norm.driveId && norm.previewUrl){
       el=taoIframeDriveGallery(norm, idx, true);
@@ -3728,7 +3728,7 @@ function hienAnhGalleryShop(danhSach){
       el.setAttribute('data-trong','0');
       el.setAttribute('data-loai','video');
       el.setAttribute('data-src',norm.src);
-      ganSrcBoNhoAoChoEl(el, norm.src);
+      ganSrcShopVideoRieng(el, norm.src);
       el.controls=false;
       el.muted=true;
       el.loop=true;
@@ -3743,7 +3743,7 @@ function hienAnhGalleryShop(danhSach){
           var fi=parseInt(this.getAttribute('data-fallback-idx')||'0',10);
           if(fb && fi<fb.length){ this.setAttribute('data-fallback-idx', String(fi+1)); this.src=fb[fi]; try{this.load();}catch(e){} return; }
         }catch(e){}
-        if(norm.src && norm.src.indexOf('vstore:')===0){ var _self2=this; setTimeout(function(){ try{ ganSrcBoNhoAoChoEl(_self2, norm.src); }catch(e){} }, 500); return; } var fallbackCard=taoSlideTheLienKetShop(norm,validCount,danhSach);
+        if(norm.src && norm.src.indexOf('vstore:')===0){ var _self2=this; setTimeout(function(){ try{ ganSrcShopVideoRieng(_self2, norm.src); }catch(e){} }, 500); return; } var fallbackCard=taoSlideTheLienKetShop(norm,validCount,danhSach);
         if(this.parentNode)this.replaceWith(fallbackCard);
       };
       el.style.cursor='zoom-in';
@@ -3784,13 +3784,11 @@ function taiSlideCaNhan(){
   var tEl=document.querySelector('#the-ca-nhan-shop .slide-title');
   if(td&&tEl)tEl.textContent=td;
   capNhatDemLinkShop();
-  var mediaUp = layDanhSachMediaShop().map(chuanHoaItemPhongTo);
+  var mediaUp = layDanhSachMediaShop().map(chuanHoaShopVideoRieng).filter(Boolean);
   var dsLinkGan = layDanhSachLinkShop();
   Promise.all(dsLinkGan.map(function(u){return docAnhTuMotLink(u);})).then(function(nested){
     var fromLinks=[];
-    (nested||[]).forEach(function(sub){
-      if(Array.isArray(sub))fromLinks=fromLinks.concat(sub);
-    });
+    (nested||[]).forEach(function(sub){ if(Array.isArray(sub)) sub.forEach(function(it){ var _n=chuanHoaShopVideoRieng(it); if(_n) fromLinks.push(_n); }); });
     var tong = mediaUp.concat(fromLinks);
     var seen={};var loc=[];
     tong.forEach(function(it){
@@ -3814,74 +3812,87 @@ function dongMenuSlideShop(){
   if(m)m.style.display='none';
 }
 
-function upAnhSlide(){
-  if(!laChu())return;
-  dongMenuSlideShop();
-  upFileSlideTheoLoai('image');
-}
+function upAnhSlide(){ if(!laChu())return; dongMenuSlideShop(); try{ alert('Gallery Shop chỉ nhận video.'); }catch(e){} return; }
 function upVideoSlide(){
   if(!laChu())return;
   dongMenuSlideShop();
   upFileSlideTheoLoai('video');
 }
 
-function upFileSlideTheoLoai(loaiChonShop){
+/* ============ GALLERY SHOP RIÊNG - CHỈ VIDEO, KHÔNG DÙNG CHUNG VỚI THẺ SẢN PHẨM / GALLERY NGOÀI ============ */
+function chuanHoaShopVideoRieng(it){
+  if(!it) return null;
+  if(typeof it==='string'){
+    var s=it;
+    if(/\.mp4(\?|#|$)/i.test(s)||/\.webm(\?|#|$)/i.test(s)||/\.mov(\?|#|$)/i.test(s)||s.indexOf('shop_video_')!==-1||s.indexOf('video_')!==-1) return {loai:'video', src:s, anh:s, link:'', trong:false, fallbackSrcs:[]};
+    return null;
+  }
+  var rawSrc=it.src||it.anh||'';
+  if(!rawSrc && !(it.driveId&&it.previewUrl)) return null;
+  if(it.driveId&&it.previewUrl) return {loai:'video', src:rawSrc||it.previewUrl, anh:it.anh||rawSrc||it.previewUrl, link:it.link||'', trong:!!it.trong, fallbackSrcs:it.fallbackSrcs||it.fallbacks||[], driveId:it.driveId, previewUrl:it.previewUrl, isFacebookVideo:!!it.isFacebookVideo};
+  if(it.isFacebookVideo) return {loai:'video', src:rawSrc, anh:it.anh||rawSrc, link:it.link||'', trong:!!it.trong, fallbackSrcs:it.fallbackSrcs||it.fallbacks||[], isFacebookVideo:true};
+  if(it.loai==='video') return {loai:'video', src:rawSrc, anh:it.anh||rawSrc, link:it.link||'', trong:!!it.trong, fallbackSrcs:it.fallbackSrcs||it.fallbacks||[], isFacebookVideo:!!it.isFacebookVideo, driveId:it.driveId||'', previewUrl:it.previewUrl||''};
+  if(/\.mp4(\?|#|$)/i.test(rawSrc)||/\.webm(\?|#|$)/i.test(rawSrc)||/\.mov(\?|#|$)/i.test(rawSrc)||rawSrc.indexOf('shop_video_')!==-1||rawSrc.indexOf('video_')!==-1) return {loai:'video', src:rawSrc, anh:it.anh||rawSrc, link:it.link||'', trong:!!it.trong, fallbackSrcs:it.fallbackSrcs||it.fallbacks||[], isFacebookVideo:!!it.isFacebookVideo};
+  return null;
+}
+function ganSrcShopVideoRieng(el, srcGoc){
+  if(!srcGoc) return;
+  try{
+    if(srcGoc.indexOf('http')===0||srcGoc.indexOf('blob:')===0||srcGoc.indexOf('data:')===0){
+      el.src=srcGoc; el.style.opacity='1'; if(el.tagName==='VIDEO'){ try{el.load();}catch(e){} } return;
+    }
+    if(typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(srcGoc)){
+      try{ el.removeAttribute('src'); el.style.opacity='0.3'; }catch(e){}
+      if(typeof layUrlTuBoNhoAo==='function') layUrlTuBoNhoAo(srcGoc, function(u){ if(u){ try{ el.src=u; el.style.opacity='1'; if(el.tagName==='VIDEO'){ try{el.load();}catch(e){} } }catch(e){} } });
+      return;
+    }
+    el.src=srcGoc; el.style.opacity='1';
+  }catch(e){}
+}
+function upVideoShopGalleryRieng(){
   if(!laChu())return;
-  var loaiChon = (loaiChonShop==='video' ? 'video' : 'image');
-  var acceptChon = (loaiChon==='video' ? 'video/*' : 'image/*');
-  var inp=taoInputFileMoi(acceptChon); inp.multiple=true;
-  if(!inp)return;
-  inp.setAttribute('accept',acceptChon);
-  try{inp.removeAttribute('capture');inp.removeAttribute('webkitdirectory');inp.removeAttribute('directory');}catch(e){}
+  var inp=taoInputFileMoi('video/*'); inp.multiple=true;
+  if(!inp) return;
+  inp.setAttribute('accept','video/*');
+  try{ inp.removeAttribute('capture'); inp.removeAttribute('webkitdirectory'); inp.removeAttribute('directory'); }catch(e){}
   inp.onchange=function(){
     var files=Array.prototype.slice.call(inp.files||[]);
-    if(!files.length){try{inp.remove();}catch(e){} inp.value='';return;}
-    var filesDungLoai = files.filter(function(f){ return nhanDienNhanhFileUpload(f)===loaiChon; });
-    if(filesDungLoai.length < files.length){
-      try{ alert(loaiChon==='image' ? '↑ Ảnh: chỉ chọn ảnh thôi.' : '↑ Video: chỉ chọn video thôi.'); }catch(e){}
-    }
-    files = filesDungLoai;
+    if(!files.length){ try{inp.remove();}catch(e){} inp.value=''; return; }
+    var filesVideo=files.filter(function(f){ return ((f&&f.type||'').indexOf('video/')===0) || /\.(mp4|webm|mov|m4v|avi|mkv|ogg|ogv|3gp)$/i.test((f&&f.name||'')); });
+    if(filesVideo.length<files.length){ try{ alert('Gallery Shop chỉ nhận video. Đã bỏ '+(files.length-filesVideo.length)+' file không phải video.'); }catch(e){} }
+    files=filesVideo;
     if(!files.length){ inp.value=''; return; }
     var cur=layDanhSachMediaShop();
-    var demCurShop=demGalleryTheoLoai(cur);
-    var filesLocShop=[]; var demThemShop={anh:0,video:0};
-    files.forEach(function(f){
-      var isVidShop=((f&&f.type||'').indexOf('video/')===0)||/\.(mp4|webm|mov|m4v|avi|mkv|ogg|ogv|3gp)$/i.test((f&&f.name||''));
-      if(isVidShop){ if(demCurShop.video+demThemShop.video>=MAX_GALLERY_VIDEO)return; demThemShop.video++; }
-      else{ if(demCurShop.anh+demThemShop.anh>=MAX_GALLERY_ANH)return; demThemShop.anh++; }
-      filesLocShop.push(f);
-    });
-    if(filesLocShop.length<files.length){ try{hienHopHoi('Gallery Shop chỉ chứa tối đa 20 ảnh + 20 video. Đã bỏ '+(files.length-filesLocShop.length)+' file thừa.','',function(){});}catch(e){} }
-    files=filesLocShop;
+    var demVideo=0; cur.forEach(function(x){ if(x&&x.loai==='video') demVideo++; });
+    var conLai=Math.max(0, (typeof MAX_GALLERY_VIDEO!=='undefined'?MAX_GALLERY_VIDEO:20)-demVideo);
+    if(files.length>conLai){ try{ hienHopHoi('Gallery Shop chỉ chứa tối đa 20 video. Đã bỏ '+(files.length-conLai)+' file thừa.','',function(){}); }catch(e){} files=files.slice(0,conLai); }
     if(!files.length){ inp.value=''; return; }
     var idx=0;
-    function upTiepShop(){
-      if(idx>=files.length){
-        luuDanhSachMediaShop(cur);
-        _lastShopGallerySig='';
-        taiSlideCaNhan();
-        inp.value='';
-        return;
-      }
+    function upTiepShopVideo(){
+      if(idx>=files.length){ luuDanhSachMediaShop(cur); _lastShopGallerySig=''; taiSlideCaNhan(); try{inp.remove();}catch(e){} inp.value=''; return; }
       var file=files[idx++];
-      luuFileGalleryVaoBoNhoAo(file, 'gal_shop', function(mediaUrl, loaiFile){ if(mediaUrl==='__DAY__'){ try{alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh Gallery rồi up lại.');}catch(e){} upTiepShop(); return; } if(!mediaUrl){ upTiepShop(); return; } var dataUrl = mediaUrl;
-        var mediaUrl=dataUrl||'';
-        if(!mediaUrl){try{mediaUrl=URL.createObjectURL(file);}catch(e){mediaUrl='';}}
-        if(mediaUrl){
-          var loai=(loaiFile==='video' ? 'video' : 'image');
-          cur.push({loai:loai,src:mediaUrl,anh:mediaUrl,link:'',tenFile:file.name||''});
-        }
-        upTiepShop();
-      });
+      try{
+        if(typeof khoiTaoFirebaseFirestore!=='function' || !khoiTaoFirebaseFirestore() || typeof firebase==='undefined' || !firebase.storage){ try{ alert('Chưa kết nối được Storage, thử lại sau. Video Shop không lưu vào bộ nhớ ảo để ẩn danh vẫn xem được.'); }catch(e){} upTiepShopVideo(); return; }
+        var nm=(file.name||'').toLowerCase();
+        var m=nm.match(/\.(mp4|webm|mov|m4v|avi|mkv|ogg|ogv|3gp)$/);
+        var ext=m?'.'+m[1]:((file.type||'').indexOf('video/webm')===0?'.webm':'.mp4');
+        var key='shop_video_'+Date.now()+'_'+Math.floor(Math.random()*10000)+ext;
+        var stRef=firebase.storage().ref('dw_media/'+key);
+        stRef.put(file, {contentType: file.type||'video/mp4'}).then(function(){ return stRef.getDownloadURL(); }).then(function(url){
+          if(url){ cur.push({loai:'video', src:url, anh:url, link:'', tenFile:file.name||key}); try{ if(typeof dwMediaColRef!=='undefined'&&dwMediaColRef) dwMediaColRef.doc(key).set({key:key, downloadUrl:url, type:file.type||'video/mp4', updatedAt:Date.now()}, {merge:true}).catch(function(){}); }catch(e){} }
+          upTiepShopVideo();
+        }).catch(function(err){ try{ alert('Up video Shop lên mây chưa được, thử lại. Video chưa được lưu để tránh ẩn danh thấy màn hình đen.'); }catch(e){} upTiepShopVideo(); });
+      }catch(e){ try{ alert('Up video Shop lên mây chưa được, thử lại.'); }catch(ee){} upTiepShopVideo(); }
     }
-    upTiepShop();
+    upTiepShopVideo();
   };
   inp.click();
 }
- 
-
-
-function moQuanLyLinkShop(){
+function upFileSlideTheoLoai(loaiChonShop){
+  // Gallery Shop chỉ video, tách riêng: không dùng đường vstore chung nữa
+  upVideoShopGalleryRieng();
+}
+    function moQuanLyLinkShop(){
   if(!laChu())return;
   dongMenuSlideShop();
   nguonQuanLyLink='shop';
