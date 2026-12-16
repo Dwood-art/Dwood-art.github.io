@@ -522,7 +522,7 @@ html body #dem-phong-to{background:rgba(0,0,0,.65) !important}
 #sticker-nhan-wrap, #sticker-nhan-wrap img{-webkit-touch-callout:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-tap-highlight-color:transparent;touch-action:none;}
 #sticker-nhan-wrap{transition:box-shadow .05s ease;}
 #sticker-nhan-wrap.sticker-nhay-sang{border-radius:0!important;box-shadow:none!important;border:none!important;outline:none!important;}
-#sticker-nhan-wrap.sticker-nhay-sang{border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;} #sticker-nhan-wrap.sticker-nhay-sang #sticker-nhan-img{filter:brightness(2.2) drop-shadow(0 0 10px rgba(255,255,255,1)) drop-shadow(0 0 24px rgba(255,255,255,0.9))!important;}
+ #sticker-nhan-wrap.sticker-nhay-sang #sticker-nhan-img{filter:brightness(2.2) drop-shadow(0 0 10px rgba(255,255,255,1)) drop-shadow(0 0 24px rgba(255,255,255,0.9))!important;}
 /* PNG: khi mo anh phong to thi an han, khong cho hien lai */
 body.dang-xem-anh-phong-to #sticker-nhan-wrap{display:none!important;visibility:hidden!important;pointer-events:none!important;} /* Khung vo: img khong co src thi an han, khong hien bieu tuong vo hinh */ #sticker-nhan-wrap img:not([src]), #sticker-nhan-wrap img[src=""]{display:none!important;}
 </style>
@@ -628,9 +628,9 @@ body.dang-xem-anh-phong-to #sticker-nhan-wrap{display:none!important;visibility:
   </div>
 </div>
 
-<div id="hop-phong-to-anh" onclick="if(window._tapLaVuot) return; dongPhongToVeShop()">
-  <img id="anh-phong-to" src="" alt="" onclick="event.stopPropagation();bamAnhPhongToRaNgoai(event)">
-  <video id="video-phong-to" controls playsinline onclick="event.stopPropagation();bamAnhPhongToRaNgoai(event)"></video>
+<div id="hop-phong-to-anh">
+  <img id="anh-phong-to" src="" alt="" onclick="event.stopPropagation()">
+  <video id="video-phong-to" controls playsinline onclick="event.stopPropagation()"></video>
   <div id="khung-link-phong-to" onclick="event.stopPropagation()" style="display:none;position:relative;z-index:6001;width:min(92vw,440px);background:#141414;border:1px solid #333;border-radius:16px;padding:18px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.85)">
     <div id="nen-tang-link-phong-to" style="display:inline-block;font-size:11px;font-weight:700;color:#FFD700;background:#222;border:1px solid #3a3a3a;padding:4px 10px;border-radius:999px;margin-bottom:10px"></div>
     <div id="url-link-phong-to" style="font-size:13px;color:#eee;word-break:break-all;margin-bottom:10px;line-height:1.45"></div>
@@ -682,7 +682,9 @@ body.dang-xem-anh-phong-to #sticker-nhan-wrap{display:none!important;visibility:
   <div id="khung-o-nhap-ten" style="position:relative"><textarea id="o-ten-tu-do" placeholder="" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="enter" oninput="capNhatXemTruocTenTuDo()" style="text-transform:none;white-space:pre-wrap;word-break:break-word;padding-right:34px"></textarea><button type="button" id="nut-mau-trong-o-nhap" onclick="moMenuMauTuDo(event)" title="Màu" style="position:absolute;top:12px;right:10px;width:18px;height:18px;padding:0;border:2px solid #888;border-radius:50%;background:#FFFFFF;cursor:pointer;z-index:2"></button></div>
   <div id="khu-kich-thuoc-nhan-slogan" style="display:flex;flex-direction:column;gap:8px;margin:10px 0"><div style="display:flex;align-items:center;gap:8px"><span style="color:#bbb;font-size:12px;white-space:nowrap;width:48px">Cỡ chữ</span><input id="thanh-kich-thuoc-nhan" type="range" min="60" max="150" value="100" oninput="datKichThuocChung(this.value)" style="flex:1"><span id="nhan-kich-thuoc-nhan" style="color:#FFD700;font-size:12px;width:36px;text-align:right">100%</span></div></div><div id="khu-nen-toan-shop" style="margin-top:2px;border-top:1px solid rgba(255,255,255,0.10);padding-top:10px"><p style="color:#fff;font-size:13px;font-weight:700;margin:0 0 8px">Ảnh nền toàn bộ shop</p><div style="display:flex;gap:10px;align-items:center"><img id="nen-toan-shop-xem-truoc" src="" alt="Ảnh nền toàn bộ shop" style="width:96px;height:50px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.25);background:transparent;flex-shrink:0"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" onclick="chonNenToanShop()" style="background:transparent;color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:11px">+ Đổi nền shop</button><button type="button" onclick="xoaNenToanShop();lamSangNut(this,'')" style="background:transparent;color:#FFD700;border:none;border-radius:8px;padding:7px 10px;font-size:11px">Xóa nền</button></div></div><input type="file" id="file-nen-toan-shop" accept="image/*" class="file-an" onchange="luuNenToanShop(event)"></div>
   <div id="khu-tieu-de-hop-nhat" onclick="event.stopPropagation()" style="display:flex;flex-direction:column;gap:8px;margin:2px 0 10px"><div style="display:flex;gap:6px"><input id="o-ten-home" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Home" oninput="luuTenHomeTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"><input id="o-ten-shop" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Shop" oninput="luuTenShopTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"><div id="khung-o-nhap-sp-moi" style="flex:1;min-width:0;display:flex"><input id="o-tieu-de-vuong" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Tiêu đề" oninput="luuTieuDeVuongTuInput(this)" style="flex:1;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid #333;background:#1A1A1A;color:#fff;box-sizing:border-box;font-size:12px;text-align:center"></div></div></div>
-  <div id="khu-link-tong-hop">
+  <div id="khu-nhac-nen" style="margin-bottom:10px">
+    <button type="button" id="btn-nhac-nen-nhan" onclick="phongNhacMoPanel()" style="width:100%;background:#2b2b2b;color:#fff;border:1px solid #444;border-radius:8px;padding:9px;font-size:12px;font-weight:700;text-align:left">♪ <span style="color:#FFD700">Nhạc nền</span> (<span id="so-nhac-nen">0</span>/5) <span style="float:right;color:#aaa;font-weight:400">›</span></button>
+  </div><div id="khu-link-tong-hop">
     <button type="button" id="btn-danh-sach-link-nhan" onclick="moDanhSachLinkNhan()" style="width:100%;background:#2b2b2b;color:#fff;border:1px solid #444;border-radius:8px;padding:9px;font-size:12px;font-weight:700;text-align:left">🔗 <span style="color:#FFD700">Danh sách link</span> (<span id="so-link-nhan">0</span>/10)</button>
     <div id="danh-sach-link-tong-hop" style="display:none"></div>
     <div id="hang-nut-link-nhan" style="display:none;flex-direction:column;gap:8px;margin-top:8px">
@@ -793,19 +795,6 @@ function capNhatHienThiGmailAdmin(){
   if(btn){
     btn.textContent=email?'Đổi Gmail':'Đăng nhập Gmail';
   }
-}
-
-function hoanTatDangNhapGmailAdmin(email){
-  var clean=(email||'').trim().toLowerCase();
-  if(!clean)return;
-  _origSetLS('admin_gmail', clean);
-  _origSetLS('google_linked', '1');
-  _origSetLS('admin_da_xac_thuc', '1');
-  boNhoTam.luuVaoBoNhoTam('gmailAdmin', clean);
-  boNhoTam.luuVaoBoNhoTam('googleConnected', true);
-  kichHoatAdminTrucTiep();
-  capNhatHienThiGmailAdmin();
-  dongBoBoNhoVaoGoogleGmail();
 }
 
 function dongBoBoNhoVaoGoogleGmail(){
@@ -1584,10 +1573,6 @@ function laySoLikeHienTai(){
   if(isNaN(n3)||n3<0)n3=0;
   return Math.max(n1,n2,n3);
 }
-function capNhatHienThiLike(cur){
-  /* cur chỉ dùng để tương thích mã cũ, số thật lấy từ danh sách ảnh Like giả */
-  return capNhatHienThiLikeGiaLap(MA_ANH_LIKE_CHUNG);
-}
 function bamFollow(){
   return bamLikeGiaLap(MA_ANH_LIKE_CHUNG);
 }
@@ -1630,18 +1615,6 @@ function capNhatNutHomeShop(tab, huong){
     });
     setTimeout(function(){ _tabDangChuyen=false; }, 380);
   }, 150);
-}
-function doiTenTab(loai){
-  if(!laChu())return;
-  var m=document.getElementById('menu-tab'); if(m)m.style.display='none';
-  var mv=document.getElementById('menu-vuong-phai'); if(mv)mv.style.display='none';
-  var isHome=(loai==='home');
-  var el=document.getElementById(isHome?'nut-home':'nut-shop');
-  var cur=getLS(isHome?'tab_home':'tab_shop')||(el?el.textContent:'')||(isHome?'Home':'Shop');
-  hienHopHoi('Thay đổi tên '+(isHome?'Home':'Shop')+':', cur, function(v){
-    if(v===null)return; var clean=(v||'').trim()||(isHome?'Home':'Shop');
-    setLS(isHome?'tab_home':'tab_shop', clean); if(el)el.textContent=clean; luuLenChoChung(); dayNhanhNhuTheSp();
-  });
 }
 function capNhatNutHomeShopNgay(tab){
   var phanHome=document.getElementById('phan-home'); var phanShop=document.getElementById('phan-shop');
@@ -2353,22 +2326,6 @@ function coQuyenXoaPhongTo(){
   return laChu();
 }
 
-function moPhongToAnh(src, loai, link){
-  if(!src)return;
-  var detectedLoai = loai || phanTichLoaiDinhDang(src);
-  if(detectedLoai === 'file') detectedLoai = 'image';
-  var item=chuanHoaItemPhongTo({loai:detectedLoai,anh:src,src:src,link:link||'',trong:false});
-  phongToList=[item];
-  phongToIdx=0;
-  phongToNguon='don';
-  capNhatAnhPhongTo();
-  var hop=document.getElementById('hop-phong-to-anh');
-  if(hop){
-    try{ anPngKhiMoAnh(); }catch(e){} hop.style.display='flex';
-    hop.classList.add('mo');
-  }
-  dungAutoPhongTo();
-}
 function dungAutoPhongTo(){if(phongToAuto){clearInterval(phongToAuto);phongToAuto=null}}
 
 var phongToSpDiv=null;
@@ -2853,7 +2810,7 @@ function xoaMediaPhongTo(){
 /* PNG: KHONG CO QUYEN TAT ANH - chi duoc mo, khong duoc tat. Mo anh thi an PNG, tat anh thi hien lai */
 function anPngKhiMoAnh(){ try{ document.body.classList.add('dang-xem-anh-phong-to'); }catch(e){} try{ var s=document.getElementById('sticker-nhan-wrap'); if(!s) return; s.style.display='none'; s.dataset.anKhiMoAnh='1'; s.style.pointerEvents='none'; }catch(e){} }
 function dongPhongToVeShop(){ try{ dongPhongToAnh(); }catch(e){} try{ if(typeof hienShop==='function') hienShop(); }catch(e){} }
-function bamAnhPhongToRaNgoai(e){ try{ if(!e) return; var img=document.getElementById('anh-phong-to'); var vid=document.getElementById('video-phong-to'); var el=null; if(img && img.style.display!=='none' && img.src) el=img; else if(vid && vid.style.display!=='none') el=vid; if(!el){ dongPhongToVeShop(); return; } var r=el.getBoundingClientRect(); var nw=el.naturalWidth||el.videoWidth||0; var nh=el.naturalHeight||el.videoHeight||0; if(!nw||!nh){ dongPhongToVeShop(); return; } var scale=Math.min(r.width/nw, r.height/nh); var dw=nw*scale, dh=nh*scale; var left=r.left+(r.width-dw)/2, top=r.top+(r.height-dh)/2; var x=e.clientX, y=e.clientY; if(x<left||x>left+dw||y<top||y>top+dh){ dongPhongToVeShop(); } }catch(err){} }
+function bamAnhPhongToRaNgoai(e){ return; /* ĐÃ XÓA thoát bấm nền - bấm khoảng trống không thoát, chỉ nút X thoát */ }
 function dongPhongToAnh(){   try{ document.body.classList.remove('dang-xem-anh-phong-to'); }catch(err){}   try{ var _st=document.getElementById('sticker-nhan-wrap'); if(_st&&_st.dataset.anKhiMoAnh==='1'){ var _im2=document.getElementById('sticker-nhan-img'); var _daXoa2=false; try{ if(typeof layDanhSachDaXoa==='function') _daXoa2=layDanhSachDaXoa().indexOf('sticker_nhan')!==-1; }catch(e){} var _coAnh2=_im2 && _im2.src && _im2.src!=='' && _im2.hasAttribute('src') && !_daXoa2; if(_coAnh2){ _st.style.display='block'; _st.style.visibility='visible'; _st.style.pointerEvents='auto'; try{ _im2.style.display='block'; }catch(e){} } else { _st.style.display='none'; _st.style.visibility='hidden'; _st.style.pointerEvents='none'; if(_im2){ try{ _im2.style.display='none'; }catch(e){} } } _st.dataset.anKhiMoAnh=''; } }catch(err){}
   dungAutoPhongTo();
   phongToDangChuyen=false;
@@ -5870,9 +5827,6 @@ function capNhatHienThiMauTuHex(hex){
 function tinhMauCuoiTuGoc(){
   try{ return hexSangRGB(mauChonHienTai||'#FFFFFF'); }catch(e){ return {r:255,g:255,b:255}; }
 }
-function capNhatHienThiMauCuoi(){
-  capNhatHienThiMauTuHex(mauChonHienTai);
-}
 function capNhatMauSangToi(){
   var sst=document.getElementById('slider-mau-sang-toi');
   var v=sst?parseInt(sst.value):50; if(isNaN(v)) v=50; v=Math.max(0,Math.min(100,v));
@@ -6295,6 +6249,290 @@ if('serviceWorker' in navigator){
   }, true);
 })();
 </script>
+
+<!-- PHONG NHAC - CHI LAM PHONG NHAC, KHONG DUNG GI KHAC -->
+<style id="style-phong-nhac">
+#phong-nhac-bar{position:fixed;left:auto;right:12px;bottom:20px;transform:none;display:flex;align-items:center;gap:8px;z-index:999999;pointer-events:none;max-width:52vw;height:28px}
+#phong-nhac-bar .phong-nhac-vong{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;pointer-events:auto;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);flex-shrink:0;font-size:13px}
+#phong-nhac-bar .phong-nhac-vong:active{transform:scale(.94)}
+#phong-nhac-khung{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.28);border-radius:20px;height:28px;display:flex;align-items:center;padding:0 12px;gap:6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:auto;overflow:hidden;white-space:nowrap;max-width:32vw;flex:1;min-width:0}
+#phong-nhac-chay-wrap{overflow:hidden;flex:1;min-width:0;display:flex;align-items:center;height:100%}
+#phong-nhac-ten{color:#fff;font-size:12px;font-weight:600;line-height:1;display:inline-flex;align-items:center;white-space:nowrap}
+#phong-nhac-chay{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;line-height:1;animation:phong-nhac-chay 9s linear infinite;will-change:transform}
+@keyframes phong-nhac-chay{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}}
+#phong-nhac-dw{color:#FFD214 !important;font-size:11px;font-weight:600;line-height:1;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+#phong-nhac-bar #phong-nhac-dw{color:#FFD214 !important;font-size:11px !important;font-weight:600 !important}
+#phong-nhac-chay #phong-nhac-dw{color:#FFD214 !important;font-size:11px !important;font-weight:600 !important}
+#phong-nhac-dw .phong-nhac-not{color:#fff;font-weight:600;font-size:11px}
+body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{display:none!important}
+#phong-nhac-bar.an{display:none!important}
+#phong-nhac-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999990;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#phong-nhac-overlay.mo{display:flex}
+#phong-nhac-panel{background:#121212;border:1px solid rgba(255,255,255,.15);border-radius:18px;width:min(86vw,440px);max-height:78vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.7)}
+.phong-nhac-panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+.phong-nhac-panel-head h3{margin:0;color:#fff;font-size:15px;font-weight:800;text-align:center;flex:1}
+.phong-nhac-panel-head button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer}
+#phong-nhac-list{padding:6px 12px 8px;overflow-y:auto;flex:1}
+.phong-nhac-row{display:flex;align-items:center;gap:8px;padding:10px 8px;border-radius:12px;cursor:pointer}
+.phong-nhac-row.dang-phat{background:rgba(255,210,20,.12);border:1px solid rgba(255,210,20,.5)}
+.phong-nhac-row + .phong-nhac-row{border-top:1px solid rgba(255,255,255,.08)}
+.phong-nhac-row.dang-phat + .phong-nhac-row{border-top:none}
+.phong-nhac-so{color:#888;font-size:13px;font-weight:700;width:18px;text-align:center;flex-shrink:0}
+.phong-nhac-row.dang-phat .phong-nhac-so{color:#FFD214}
+.phong-nhac-ten-row{color:#fff;font-size:13px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phong-nhac-thoi-luong{color:#aaa;font-size:11px;flex-shrink:0}
+.phong-nhac-dang-phat{color:#000;background:#FFD214;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;flex-shrink:0}
+.phong-nhac-play-row{width:28px;height:28px;border-radius:50%;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;cursor:pointer}
+.phong-nhac-xoa{color:#aaa;font-size:16px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.phong-nhac-xoa:active{color:#fff}
+.phong-nhac-chan{display:flex;gap:10px;padding:10px 12px 14px}
+.phong-nhac-chan button{flex:1;padding:11px;border-radius:18px;font-size:13px;font-weight:700;cursor:pointer}
+#phong-nhac-btn-them{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+#phong-nhac-btn-luu{background:#FFD214;color:#000;border:none}
+#phong-nhac-trong{text-align:center;color:#aaa;font-size:12px;padding:18px 8px}
+</style>
+<div id="phong-nhac-bar" aria-label="Nhạc nền đang phát" onclick="event.stopPropagation()">
+  <button type="button" id="phong-nhac-loa" class="phong-nhac-vong" onclick="phongNhacBamLoa(event)" title="Bật / tắt tiếng"><span id="phong-nhac-icon-loa">🔊</span></button>
+  <div id="phong-nhac-khung"><div id="phong-nhac-chay-wrap"><div id="phong-nhac-chay"><span id="phong-nhac-ten">Chưa có nhạc</span><span id="phong-nhac-dw" style="color:#FFD214 !important">DW ART <span class="phong-nhac-not" style="color:#fff">♪</span></span></div></div></div>
+  <button type="button" id="phong-nhac-nut-play" class="phong-nhac-vong" onclick="phongNhacBamPlayAdmin(event)" title="Phát / dừng - chỉ admin">▶</button>
+</div>
+<div id="phong-nhac-overlay" onclick="event.stopPropagation();if(event.target===this) phongNhacDongPanel()">
+  <div id="phong-nhac-panel" onclick="event.stopPropagation()">
+    <div class="phong-nhac-panel-head"><h3>Nhạc nền</h3><button type="button" onclick="phongNhacDongPanel()">✕</button></div>
+    <div id="phong-nhac-list"></div>
+    <div class="phong-nhac-chan"><button type="button" id="phong-nhac-btn-them" onclick="phongNhacChonFile()">+ Thêm nhạc</button><button type="button" id="phong-nhac-btn-luu" onclick="phongNhacLuu()">Lưu</button></div>
+  </div>
+</div>
+<audio id="phong-nhac-audio" preload="auto" playsinline></audio>
+<input type="file" id="phong-nhac-file" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="display:none">
+<script id="script-phong-nhac">
+(function(){
+  // PHONG NHAC - CHI DONG BO LIEN KET (LINK), KHONG DONG BO FILE, KHONG DUNG GIAO DIEN
+  // Giao dien giu nguyen 100% file cu: bar, DW ART vang 11px, overlay, nut Play/Loa, nut X.
+  // Don rac: xoa han DB rieng dw-nhac-nen-db-v1 (rac tich tru tu cac ban truoc), xoa bai cu khong co link, xoa key nhac thua trong vstore.
+  var META_KEY='dw_nhac_nen_meta_v1';
+  var meta={songs:[],current:-1,muted:false,playing:false};
+  var audio=null, daKhoiTao=false, daXinCham=false, _lastMetaJson='';
+  function laAdmin(){try{return document.body.classList.contains('la-chu') && !document.body.classList.contains('che-do-khach')}catch(e){return false}}
+  function docMeta(){try{var s=localStorage.getItem(META_KEY); if(s){var o=JSON.parse(s); if(o && Array.isArray(o.songs)) meta=o;}}catch(e){} if(typeof meta.current!=='number') meta.current=-1; if(!Array.isArray(meta.songs)) meta.songs=[]; }
+  function luuMetaChiLink(dongBoLen){
+    // CHI LUU LINK: songs chi co {id, name, duration, url} - url la downloadUrl https://... tu Firebase Storage
+    // Khong luu Blob, khong luu file, khong luu dataUrl -> main_store_v4 nhe, dong bo nhanh nhu duong san pham/gallery
+    try{
+      var sach={songs:meta.songs.map(function(s){return {id:s.id||'',name:s.name||'',duration:s.duration||'',url:s.url||''};}),current:meta.current,muted:!!meta.muted,playing:!!meta.playing};
+      localStorage.setItem(META_KEY, JSON.stringify(sach));
+      _lastMetaJson=JSON.stringify(sach);
+    }catch(e){}
+    if(dongBoLen!==false){ try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }
+  }
+  function donRacNhacCu(){
+    // 1. Xoa DB rieng cu - rac tich tru tu cac ban truoc, gio khong con dung
+    try{ if(window.indexedDB && indexedDB.deleteDatabase) indexedDB.deleteDatabase('dw-nhac-nen-db-v1'); }catch(e){}
+    try{ localStorage.removeItem('dw_nhac_nen_meta_v1_old'); localStorage.removeItem('dw_nhac_nen_db'); }catch(e){}
+    // 2. Xoa bai rac: bai cu khong co link thi khach khong nghe duoc -> xoa khoi danh sach
+    try{
+      var truoc=(meta.songs||[]).length;
+      meta.songs=(meta.songs||[]).filter(function(s){ return s && s.name && ((s.url||'').indexOf('http')===0 || (s.url||'').indexOf('data:audio')===0); });
+      if(meta.songs.length!==truoc){ if(meta.current>=meta.songs.length) meta.current=meta.songs.length?0:-1; }
+    }catch(e){}
+    // 3. Xoa key nhac thua trong vstore chung (chi admin don, khach khong don)
+    try{
+      if(laAdmin() && typeof layDungLuongBoNhoAo==='function' && typeof xoaKhoiBoNhoAo==='function'){
+        layDungLuongBoNhoAo().then(function(info){
+          var giu={}; (meta.songs||[]).forEach(function(s){ if(s.id) giu[s.id]=1; });
+          (info.items||[]).forEach(function(it){
+            if(it && it.key && it.key.indexOf('nhac_')===0 && !giu[it.key]){ try{ xoaKhoiBoNhoAo(it.key); }catch(e){} }
+          });
+        }).catch(function(){});
+      }
+    }catch(e){}
+  }
+  function capNhatBar(){
+    var bar=document.getElementById('phong-nhac-bar'); if(!bar) return;
+    var tenEl=document.getElementById('phong-nhac-ten');
+    var loaEl=document.getElementById('phong-nhac-icon-loa');
+    var playEl=document.getElementById('phong-nhac-nut-play');
+    if(meta.songs.length===0){ bar.classList.remove('an'); if(tenEl){tenEl.textContent='Chưa có nhạc';} if(playEl) playEl.textContent='▶'; if(loaEl) loaEl.textContent= meta.muted?'🔇':'🔊'; return; }
+    var cur=meta.songs[meta.current>=0?meta.current:0];
+    if(tenEl){ tenEl.textContent=cur?cur.name:'Chưa có nhạc'; }
+    try{ var _dw=document.getElementById('phong-nhac-dw'); if(_dw){ _dw.style.setProperty('color','#FFD214','important'); } }catch(e){}
+    if(loaEl) loaEl.textContent= meta.muted?'🔇':'🔊';
+    if(playEl) playEl.textContent= meta.playing?'⏸':'▶';
+    try{ phongNhacCapNhatMediaSession(); }catch(e){}
+    var dem=document.getElementById('so-nhac-nen'); if(dem) dem.textContent=String(meta.songs.length);
+  }
+  function phongNhacCapNhatMediaSession(){
+    try{
+      if(!('mediaSession' in navigator)) return;
+      var cur = (meta.songs && meta.current>=0) ? meta.songs[meta.current] : null;
+      var tenBai = cur ? cur.name : 'DW ART';
+      navigator.mediaSession.metadata = new MediaMetadata({title: tenBai, artist: 'DW ART', album: 'DW ART'});
+      navigator.mediaSession.playbackState = meta.playing ? 'playing' : 'paused';
+    }catch(e){}
+  }
+  function renderList(){
+    var list=document.getElementById('phong-nhac-list'); if(!list) return;
+    if(meta.songs.length===0){ list.innerHTML='<div id="phong-nhac-trong">Chưa có bài nào.<br>Bấm + Thêm nhạc để thêm MP3 (tối đa 5 bài).</div>'; return; }
+    var html='';
+    meta.songs.forEach(function(s,i){
+      var dang= (i===meta.current);
+      html+='<div class="phong-nhac-row'+(dang?' dang-phat':'')+'" onclick="phongNhacChonBai('+i+')"><span class="phong-nhac-so">'+(i+1)+'</span><span class="phong-nhac-ten-row">'+escapeHtml(s.name)+'</span><span class="phong-nhac-thoi-luong">'+(s.duration||'')+'</span>'+(dang?'<span class="phong-nhac-dang-phat">ĐANG PHÁT</span><span class="phong-nhac-play-row" onclick="event.stopPropagation();phongNhacBamPlayAdmin(event)">'+(meta.playing?'⏸':'▶')+'</span>':'<span class="phong-nhac-play-row">▶</span>')+'<span class="phong-nhac-xoa" onclick="event.stopPropagation();phongNhacXoaBai('+i+')">×</span></div>';
+    });
+    list.innerHTML=html;
+  }
+  function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function dinhDangThoiGian(sec){ if(!sec||!isFinite(sec)) return ''; var m=Math.floor(sec/60), s=Math.floor(sec%60); return m+':'+(s<10?'0':'')+s; }
+  function phatBai(index, tuDong){
+    if(meta.songs.length===0) return;
+    if(index<0||index>=meta.songs.length) index=0;
+    meta.current=index; meta.playing=true; luuMetaChiLink(true); capNhatBar(); renderList();
+    var song=meta.songs[index]; if(!song || !song.url) return;
+    // PHAT BANG LINK - khach o may khac lay cung link nay de nghe, khong can Blob local
+    try{
+      if(!audio) audio=document.getElementById('phong-nhac-audio');
+      if(!audio) return;
+      audio.src=song.url; audio.loop=true; audio.muted=!!meta.muted;
+      var p=audio.play(); if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
+  window.phongNhacChonBai=function(i){ if(!laAdmin()) return; phatBai(i,false); };
+  window.phongNhacBamPlayAdmin=function(e){ if(e) e.stopPropagation(); if(!laAdmin()) return; if(meta.songs.length===0) { phongNhacMoPanel(); return; } if(!audio) audio=document.getElementById('phong-nhac-audio'); if(meta.playing){ try{audio.pause();}catch(e){} meta.playing=false; } else { if(!audio.src && meta.current>=0) { phatBai(meta.current,false); return; } try{audio.muted=!!meta.muted; var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} meta.playing=true; } luuMetaChiLink(true); capNhatBar(); renderList(); };
+  window.phongNhacBamLoa=function(e){ if(e) e.stopPropagation(); meta.muted=!meta.muted; if(!audio) audio=document.getElementById('phong-nhac-audio'); if(audio) audio.muted=!!meta.muted; luuMetaChiLink(true); capNhatBar(); };
+  window.phongNhacMoPanel=function(){ if(!laAdmin()) return; var o=document.getElementById('phong-nhac-overlay'); if(o) o.classList.add('mo'); renderList(); };
+  window.phongNhacDongPanel=function(){ var o=document.getElementById('phong-nhac-overlay'); if(o) o.classList.remove('mo'); };
+  window.phongNhacLuu=function(){ luuMetaChiLink(true); capNhatBar(); phongNhacDongPanel(); };
+  window.phongNhacChonFile=function(){ if(!laAdmin()) return; var f=document.getElementById('phong-nhac-file'); if(f) f.click(); };
+  window.phongNhacXoaBai=function(i){ if(!laAdmin()) return; var s=meta.songs[i]; if(!s) return; if(!confirm('Xóa bài "'+s.name+'" khỏi Nhạc nền?')) return; var idXoa=s.id||''; meta.songs.splice(i,1); if(meta.current===i){ meta.current= meta.songs.length?0:-1; meta.playing=false; if(audio){try{audio.pause(); audio.removeAttribute('src');}catch(e){}} } else if(meta.current>i){ meta.current--; } luuMetaChiLink(true); capNhatBar(); renderList(); try{ if(idXoa && typeof xoaKhoiBoNhoAo==='function') xoaKhoiBoNhoAo(idXoa); }catch(e){} };
+  function layLinkTuFirestore(key, cb){
+    // Lay downloadUrl (link) cua key nhac tu Firestore media - cung duong voi anh/video
+    try{
+      if(typeof taiMediaTuFirestoreTheoKey==='function'){ taiMediaTuFirestoreTheoKey(key, function(u){ if(cb) cb(u||''); }); return; }
+    }catch(e){}
+    if(cb) cb('');
+  }
+  function xuLyFile(file){
+    if(!file) return; if(meta.songs.length>=5){ alert('Đã đủ 5 bài. Xóa bớt 1 bài rồi thêm bài mới.'); return; }
+    var id='nhac_'+Date.now()+'_'+Math.floor(Math.random()*10000);
+    var tmpUrl=URL.createObjectURL(file);
+    var tmpAudio=new Audio(); tmpAudio.preload='metadata'; tmpAudio.src=tmpUrl;
+    function xongThem(dur){
+      // 1. Luu Blob vao vstore chung (duong nhanh nhat, chung voi san pham/gallery) - chi de up len Storage
+      // 2. Dong bo len Firestore -> lay LINK, chi luu LINK vao meta
+      try{URL.revokeObjectURL(tmpUrl);}catch(e){}
+      function sauKhiCoLink(url){
+        if(!url || (url.indexOf('http')!==0 && url.indexOf('data:audio')!==0)){ try{alert('Chưa đồng bộ được link nhạc. Kiểm tra mạng / Firebase Storage rồi thử lại.');}catch(e){} return; }
+        meta.songs.push({id:id, name:file.name.replace(/\.[^.]+$/,''), duration:dur, url:url});
+        luuMetaChiLink(true); capNhatBar(); renderList();
+        if(meta.songs.length===1){ phatBai(0,false); }
+      }
+      // FIX LUU NHAC: up TRUC TIEP 1 file nay len Storage (khong dong bo ca kho vstore), lay link https:// ngay
+      // Neu mo file local file:// thi Storage hay bi chan vi origin null -> se bao loi ro, khong tu xoa bai
+      function upTrucTiep1File(cb){
+        try{
+          if(typeof firebase!=='undefined' && firebase.storage){
+            if(!firebase.apps || !firebase.apps.length){ try{ if(typeof firebaseConfig!=='undefined') firebase.initializeApp(firebaseConfig); }catch(e){} }
+            var stRef=firebase.storage().ref('dw_media/'+id);
+            return stRef.put(file).then(function(){ return stRef.getDownloadURL(); }).then(function(url){ cb(url||''); }).catch(function(err){ console.warn('Storage put loi:', err && err.code); cb(''); });
+          }
+        }catch(e){ console.warn(e); }
+        cb('');
+      }
+      try{
+        if(typeof luuVaoBoNhoAo==='function'){
+          luuVaoBoNhoAo(id, file).then(function(){
+            upTrucTiep1File(function(url){
+              if(url && url.indexOf('http')===0){
+                // Ghi link vao Firestore media de may khac lay duoc
+                try{ if(typeof khoiTaoFirebaseFirestore==='function' && khoiTaoFirebaseFirestore() && dwMediaColRef) dwMediaColRef.doc(id).set({key:id, downloadUrl:url, type:file.type||'audio/mpeg', updatedAt:Date.now()}, {merge:true}).catch(function(){}); }catch(e){}
+                sauKhiCoLink(url); return;
+              }
+              // Storage bi chan (hay gap khi mo file local file://) -> thu duong dong bo chung 1 lan
+              try{
+                if(typeof dongBoMediaVstoreLenFirestore==='function'){
+                  dongBoMediaVstoreLenFirestore({tmp:'vstore:'+id}).then(function(){
+                    setTimeout(function(){ layLinkTuFirestore(id, function(u){ if(u) sauKhiCoLink(u); else { try{alert('Chưa lưu được nhạc. Bạn đang mở file ở máy (file://) hay chưa up lên GitHub? Mở bằng link https://dwood-art.github.io/ rồi up lại nhé.');}catch(e){} } }); }, 1000);
+                  }).catch(function(){ try{alert('Chưa lưu được nhạc. Mở bằng link GitHub https://dwood-art.github.io/ rồi up lại.');}catch(e){} });
+                }else{ try{alert('Chưa lưu được nhạc. Mở bằng link GitHub https://dwood-art.github.io/ rồi up lại.');}catch(e){} }
+              }catch(e){ try{alert('Chưa lưu được nhạc. Mở bằng link GitHub rồi up lại.');}catch(e){} }
+            });
+          }).catch(function(){ try{alert('Bộ nhớ ảo đã đầy! Xóa bớt ảnh cũ rồi up nhạc lại.');}catch(e){} });
+        }else{ try{alert('Chưa có bộ nhớ chung vstore.');}catch(e){} }
+      }catch(e){ try{alert('Không lưu được nhạc.');}catch(e){} }
+    }
+    tmpAudio.onloadedmetadata=function(){ var dur=dinhDangThoiGian(tmpAudio.duration); xongThem(dur); };
+    tmpAudio.onerror=function(){ xongThem(''); };
+  }
+  function batDauKhiCham(){
+    if(daXinCham) return; daXinCham=true;
+    if(meta.songs.length===0 || meta.muted) return;
+    if(!audio) audio=document.getElementById('phong-nhac-audio');
+    if(audio && !audio.src && meta.current>=0){ var _s=meta.songs[meta.current]; if(_s && _s.url){ audio.src=_s.url; audio.loop=true; audio.muted=!!meta.muted; try{var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} } }
+    else if(audio && audio.paused && meta.playing){ try{var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} }
+  }
+  function khoiTao(){
+    if(daKhoiTao) return; daKhoiTao=true;
+    docMeta(); donRacNhacCu(); docMeta(); luuMetaChiLink(false);
+    try{ _lastMetaJson=localStorage.getItem(META_KEY)||''; }catch(e){}
+    audio=document.getElementById('phong-nhac-audio');
+    if(audio){ audio.loop=true; audio.muted=!!meta.muted; audio.addEventListener('ended', function(){ if(meta.songs.length && meta.current>=0){ phatBai(meta.current,false); } }); }
+    var fileInput=document.getElementById('phong-nhac-file');
+    if(fileInput){ fileInput.addEventListener('change', function(){ var f=fileInput.files && fileInput.files[0]; if(f) xuLyFile(f); fileInput.value=''; }); }
+    document.addEventListener('touchstart', batDauKhiCham, {passive:true});
+    document.addEventListener('touchmove', batDauKhiCham, {passive:true});
+    document.addEventListener('click', batDauKhiCham);
+    window.addEventListener('storage', function(e){ if(e.key===META_KEY){ docMeta(); capNhatBar(); renderList(); } });
+    // Khach nhan link moi tu admin qua Firestore main_store_v4 -> localStorage thay doi -> doi theo bai moi bang LINK
+    try{
+      setInterval(function(){
+        try{
+          var cur=localStorage.getItem(META_KEY)||'';
+          if(cur && cur!==_lastMetaJson){
+            var truocCurrent=meta.current, truocPlaying=meta.playing;
+            docMeta(); capNhatBar(); renderList();
+            _lastMetaJson=cur;
+            var s=meta.songs[meta.current];
+            if(s && s.url && meta.playing && (meta.current!==truocCurrent || !audio || !audio.src || audio.src!==s.url)){
+              try{ if(!audio) audio=document.getElementById('phong-nhac-audio'); if(audio){ audio.src=s.url; audio.loop=true; audio.muted=!!meta.muted; var p=audio.play(); if(p&&p.catch) p.catch(function(){}); } }catch(e){}
+            }
+          }
+        }catch(e){}
+      }, 1000);
+    }catch(e){}
+    capNhatBar(); renderList();
+    try{ var obs=new MutationObserver(function(){ capNhatBar(); }); obs.observe(document.body, {attributes:true, attributeFilter:['class']}); }catch(e){}
+  }
+  function phongNhacDongBoViTri(){
+    try{
+      var hop=document.getElementById('hop-phong-to-anh');
+      var bar=document.getElementById('phong-nhac-bar');
+      var ov=document.getElementById('phong-nhac-overlay');
+      if(!hop||!bar||!ov) return;
+      var dangMo = (hop.style.display!=='none' && hop.style.display!=='') || document.body.classList.contains('dang-xem-anh-phong-to');
+      if(dangMo){
+        if(bar.parentNode!==hop) hop.appendChild(bar);
+        if(ov.parentNode!==hop) hop.appendChild(ov);
+      }else{
+        if(bar.parentNode!==document.body) document.body.appendChild(bar);
+        if(ov.parentNode!==document.body) document.body.appendChild(ov);
+      }
+    }catch(e){}
+  }
+  try{
+    var _hop=document.getElementById('hop-phong-to-anh');
+    if(_hop && window.MutationObserver){
+      var _obs=new MutationObserver(function(){ phongNhacDongBoViTri(); });
+      _obs.observe(_hop, {attributes:true, attributeFilter:['style','class']});
+      _obs.observe(document.body, {attributes:true, attributeFilter:['class']});
+    }
+  }catch(e){}
+  try{ setInterval(phongNhacDongBoViTri, 500); }catch(e){}
+  var _khoiTaoGoc=khoiTao;
+  khoiTao=function(){ _khoiTaoGoc(); try{ phongNhacDongBoViTri(); }catch(e){} };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', khoiTao); else khoiTao();
+})();
+</script>
+
+<!-- HET PHONG NHAC -->
 </body>
 
 </html>
