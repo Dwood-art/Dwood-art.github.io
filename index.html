@@ -5014,6 +5014,7 @@ function renderTatCaDuLieu(){
   try{caiVuotChuyenTab();}catch(e){}
   try{ var _stk=''; try{ _stk=getLS('sticker_nhan')||''; }catch(e){} if(!_stk){ try{ _stk=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} } if(!_stk){ try{ var _daXoaStk2=(typeof layDanhSachDaXoa==='function' && layDanhSachDaXoa().indexOf('sticker_nhan')!==-1); if(!_daXoaStk2) _stk=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } if(_stk) hienStickerNhan(_stk); try{ apDungKichThuocStickerNhan(); }catch(e){} try{ apDungViTriStickerNhan(); }catch(e){} }catch(e){}
   capNhatKyHieuCheDo();
+  try{ hienNenToanShop(); }catch(e){}
 }
 
 function ganVuotQuayVongChoSlideNho(el, loai){
@@ -6102,29 +6103,34 @@ var _tapStartX=0,_tapStartY=0,_tapStartT=0,_tapLaVuot=false; window._tapLaVuot=f
   document.addEventListener('click', dongTatCaKhiBamNgoai, true);
 })();
 function layNenToanShop(){ try{ return getLS('nen_toan_shop')||''; }catch(e){ return ''; } }
-function apDungNenToanShop(){ try{ var nen=layNenToanShop(); var lop=document.getElementById('nen-co-dinh'); if(!lop){ lop=document.createElement('div'); lop.id='nen-co-dinh'; document.body.prepend(lop); } if(nen){ lop.style.setProperty('background-image','url('+JSON.stringify(nen)+')','important'); lop.style.setProperty('background-size','cover','important'); lop.style.setProperty('background-position','center','important'); lop.style.setProperty('background-repeat','no-repeat','important'); lop.style.display='block'; } else { lop.style.removeProperty('background-image'); lop.style.display='none'; } document.body.style.removeProperty('background-image'); document.body.style.removeProperty('background-size'); document.body.style.removeProperty('background-position'); document.body.style.removeProperty('background-repeat'); document.body.style.removeProperty('background-attachment'); }catch(e){} }
-function hienNenToanShop(){ try{ var nen=layNenToanShop(); var th=document.getElementById('nen-toan-shop-xem-truoc'); if(th){ if(nen){ th.src=nen; th.style.opacity='1'; } else { th.removeAttribute('src'); th.style.opacity='0.35'; } } apDungNenToanShop(); }catch(e){} }
+var _phienHienNenToanShop=0;
+function apDungNenToanShop(urlDaGiaiMa){ try{ var nenTho=layNenToanShop(); var nen=(typeof urlDaGiaiMa==='string'?urlDaGiaiMa:nenTho); var lop=document.getElementById('nen-co-dinh'); if(!lop){ lop=document.createElement('div'); lop.id='nen-co-dinh'; document.body.prepend(lop); } if(nenTho && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(nenTho) && typeof urlDaGiaiMa!=='string'){ return; } if(nen){ lop.style.setProperty('background-image','url('+JSON.stringify(nen)+')','important'); lop.style.setProperty('background-size','cover','important'); lop.style.setProperty('background-position','center','important'); lop.style.setProperty('background-repeat','no-repeat','important'); lop.style.display='block'; } else { lop.style.removeProperty('background-image'); lop.style.display='none'; } document.body.style.removeProperty('background-image'); document.body.style.removeProperty('background-size'); document.body.style.removeProperty('background-position'); document.body.style.removeProperty('background-repeat'); document.body.style.removeProperty('background-attachment'); }catch(e){} }
+function hienNenToanShop(){ try{ var nen=layNenToanShop(); var th=document.getElementById('nen-toan-shop-xem-truoc'); var phienHien=++_phienHienNenToanShop; if(!nen){ if(th){ th.removeAttribute('src'); th.style.opacity='0.35'; } apDungNenToanShop(''); return; } if(typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(nen)){ try{ var _kNen=nen.slice(7); var _uNen=(typeof _cacheBlobUrlBoNhoAo!=='undefined' && _cacheBlobUrlBoNhoAo[_kNen])||''; if(_uNen){ if(th){ th.src=_uNen; th.style.opacity='1'; } apDungNenToanShop(_uNen); } }catch(e){} try{ if(typeof layUrlTuBoNhoAo==='function'){ layUrlTuBoNhoAo(nen, function(u){ try{ if(phienHien!==_phienHienNenToanShop) return; if(u){ if(th){ th.src=u; th.style.opacity='1'; } apDungNenToanShop(u); } else { if(th && !th.getAttribute('src')){ th.style.opacity='0.35'; } } }catch(e){} }); return; } }catch(e){} if(th){ th.style.opacity='0.35'; } return; } if(th){ th.src=nen; th.style.opacity='1'; } apDungNenToanShop(nen); }catch(e){} }
 var _phienNenToanShop=0;
 function chonNenToanShop(){ try{ var f=document.getElementById('file-nen-toan-shop'); if(f) f.click(); }catch(e){} }
 function luuNenToanShop(e){
   try{
-    var file=e.target.files&&e.target.files[0];
+    var inp=e&&e.target?e.target:null;
+    var file=inp&&inp.files&&inp.files[0];
     if(!file) return;
     var phien=++_phienNenToanShop;
     var _cuNen='';
     try{ _cuNen=(typeof getLS==='function'?getLS('nen_toan_shop'):'')||''; }catch(err){}
+    var _resetInputNen=function(){ try{ if(inp) inp.value=''; }catch(err){} };
     try{
       if(typeof luuAnhSanPhamVaoBoNhoAo==='function'){
         luuAnhSanPhamVaoBoNhoAo(file, function(srcLuu){
           try{
             if(phien!==_phienNenToanShop) return;
-            if(!srcLuu||srcLuu==='__DAY__') return;
+            if(!srcLuu){ _resetInputNen(); return; }
+            if(srcLuu==='__DAY__'){ _resetInputNen(); try{ alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ trong SP Mới hoặc Gallery rồi up lại.'); }catch(err){} return; }
             try{ if(typeof setLS==='function') setLS('nen_toan_shop', srcLuu); }catch(err){}
             try{ if(_cuNen && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(_cuNen) && _cuNen!==srcLuu) xoaKhoiBoNhoAo(_cuNen.slice(7)); }catch(err){}
+            _resetInputNen();
             hienNenToanShop();
             try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){}
             try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(err){}
-          }catch(err){}
+          }catch(err){ _resetInputNen(); }
         });
         return;
       }
@@ -6134,11 +6140,13 @@ function luuNenToanShop(e){
       try{
         if(phien!==_phienNenToanShop) return;
         try{ if(typeof setLS==='function') setLS('nen_toan_shop', rd.result); }catch(err){}
+        _resetInputNen();
         hienNenToanShop();
         try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(err){}
         try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(err){}
-      }catch(err){}
+      }catch(err){ _resetInputNen(); }
     };
+    rd.onerror=function(){ _resetInputNen(); };
     rd.readAsDataURL(file);
   }catch(err){}
 }
