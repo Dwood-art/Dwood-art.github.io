@@ -6332,7 +6332,7 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
     // 2. Xoa bai rac: bai cu khong co link thi khach khong nghe duoc -> xoa khoi danh sach
     try{
       var truoc=(meta.songs||[]).length;
-      meta.songs=(meta.songs||[]).filter(function(s){ return s && s.name && ((s.url||'').indexOf('http')===0 || (s.url||'').indexOf('data:audio')===0); });
+      meta.songs=(meta.songs||[]).filter(function(s){ return s && s.name && ((s.url||'')==='' || (s.url||'').indexOf('http')===0 || (s.url||'').indexOf('data:audio')===0); });
       if(meta.songs.length!==truoc){ if(meta.current>=meta.songs.length) meta.current=meta.songs.length?0:-1; }
     }catch(e){}
     // 3. Xoa key nhac thua trong vstore chung (chi admin don, khach khong don)
@@ -6371,16 +6371,49 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
     }catch(e){}
   }
   function renderList(){
-    var list=document.getElementById('phong-nhac-list'); if(!list) return;
-    if(meta.songs.length===0){ list.innerHTML='<div id="phong-nhac-trong">Chưa có bài nào.<br>Bấm + Thêm nhạc để thêm MP3 (tối đa 5 bài).</div>'; return; }
-    var html='';
-    meta.songs.forEach(function(s,i){
-      var dang= (i===meta.current);
-      html+='<div class="phong-nhac-row'+(dang?' dang-phat':'')+'" onclick="phongNhacChonBai('+i+')"><span class="phong-nhac-so">'+(i+1)+'</span><span class="phong-nhac-ten-row">'+escapeHtml(s.name)+'</span><span class="phong-nhac-thoi-luong">'+(s.duration||'')+'</span>'+(dang?'<span class="phong-nhac-dang-phat">ĐANG PHÁT</span><span class="phong-nhac-play-row" onclick="event.stopPropagation();phongNhacBamPlayAdmin(event)">'+(meta.playing?'⏸':'▶')+'</span>':'<span class="phong-nhac-play-row">▶</span>')+'<span class="phong-nhac-xoa" onclick="event.stopPropagation();phongNhacXoaBai('+i+')">×</span></div>';
-    });
-    list.innerHTML=html;
-  }
-  function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+     var list=document.getElementById('phong-nhac-list'); if(!list) return;
+     if(meta.songs.length===0){ list.innerHTML='<div style="margin:10px 8px 4px;padding:10px;border:1px dashed rgba(255,255,255,.25);border-radius:12px"><input id="nhac-link-moi" type="text" placeholder="Dán link MP3" style="width:100%;box-sizing:border-box;padding:9px 8px;border-radius:8px;border:1px solid #444;background:#1A1A1A;color:#fff;font-size:12px"><button type="button" onclick="phongNhacThemBangLinkMoi()" style="margin-top:8px;width:100%;padding:10px;border-radius:12px;border:none;background:#FFD214;color:#000;font-weight:800;font-size:12px">+ Thêm bằng link</button></div>'; return; }
+     var html='';
+     meta.songs.forEach(function(s,i){
+       var dang= (i===meta.current);
+       if(!s.url){
+         html+='<div class="phong-nhac-row" style="flex-direction:column;align-items:stretch;gap:8px"><div style="display:flex;align-items:center;gap:8px"><span class="phong-nhac-so">'+(i+1)+'</span><span class="phong-nhac-ten-row">'+escapeHtml(s.name)+'</span><span class="phong-nhac-xoa" onclick="event.stopPropagation();phongNhacXoaBai('+i+')">×</span></div><input id="nhac-link-'+i+'" type="text" placeholder="Dán link MP3" style="width:100%;box-sizing:border-box;padding:9px 8px;border-radius:8px;border:1px solid #444;background:#1A1A1A;color:#fff;font-size:12px"><button type="button" onclick="phongNhacLuuLink('+i+')" style="padding:10px;border-radius:12px;border:none;background:#FFD214;color:#000;font-weight:800;font-size:12px">+ Thêm link</button></div>';
+       } else {
+         html+='<div class="phong-nhac-row'+(dang?' dang-phat':'')+'" onclick="phongNhacChonBai('+i+')"><span class="phong-nhac-so">'+(i+1)+'</span><span class="phong-nhac-ten-row">'+escapeHtml(s.name)+'</span><span class="phong-nhac-thoi-luong">'+(s.duration||'')+'</span>'+(dang?'<span class="phong-nhac-dang-phat">ĐANG PHÁT</span><span class="phong-nhac-play-row" onclick="event.stopPropagation();phongNhacBamPlayAdmin(event)">'+(meta.playing?'⏸':'▶')+'</span>':'<span class="phong-nhac-play-row">▶</span>')+'<span class="phong-nhac-xoa" onclick="event.stopPropagation();phongNhacXoaBai('+i+')">×</span></div>';
+       }
+     });
+     html+='<div style="margin:10px 8px 4px;padding:10px;border:1px dashed rgba(255,255,255,.25);border-radius:12px"><input id="nhac-link-moi" type="text" placeholder="Dán link MP3" style="width:100%;box-sizing:border-box;padding:9px 8px;border-radius:8px;border:1px solid #444;background:#1A1A1A;color:#fff;font-size:12px"><button type="button" onclick="phongNhacThemBangLinkMoi()" style="margin-top:8px;width:100%;padding:10px;border-radius:12px;border:none;background:#FFD214;color:#000;font-weight:800;font-size:12px">+ Thêm bằng link</button></div>';
+     list.innerHTML=html;
+   }
+   window.phongNhacLuuLink=function(i){
+     var inp=document.getElementById('nhac-link-'+i); if(!inp) return;
+     var link=inp.value.trim();
+     if(!link){ alert('Chưa dán link.'); return; }
+     if(link.indexOf('http')!==0){ alert('Link phải bắt đầu bằng https://'); return; }
+     var low=link.toLowerCase();
+     if(low.indexOf('.mp3')<0 && low.indexOf('.m4a')<0 && low.indexOf('.wav')<0 && low.indexOf('.ogg')<0){ alert('Link phải là file nhạc .mp3 (hoặc .m4a/.wav/.ogg).'); return; }
+     var s=meta.songs[i]; if(!s) return;
+     s.url=link; if(s.fileName) delete s.fileName;
+     luuMetaChiLink(true); capNhatBar(); renderList();
+     if(meta.songs.length>=1 && meta.current<0){ phatBai(i,false); }
+     else if(meta.current===i){ phatBai(i,false); }
+     
+   };
+   window.phongNhacThemBangLinkMoi=function(){
+     var inp=document.getElementById('nhac-link-moi'); if(!inp) return;
+     var link=inp.value.trim();
+     if(!link){ alert('Chưa dán link.'); return; }
+     if(link.indexOf('http')!==0){ alert('Link phải bắt đầu bằng https://'); return; }
+     if(meta.songs.length>=5){ alert('Đã đủ 5 bài. Xóa bớt 1 bài rồi thêm bài mới.'); return; }
+     var ten=link.split('/').pop()||'Bài mới';
+     try{ ten=decodeURIComponent(ten); }catch(e){}
+     ten=ten.replace(/\.[^.]+$/,'').replace(/%20/g,' ').replace(/_/g,' ');
+     var id='nhac_'+Date.now()+'_'+Math.floor(Math.random()*10000);
+     meta.songs.push({id:id, name:ten||'Bài mới', duration:'', url:link});
+     luuMetaChiLink(true); capNhatBar(); renderList();
+     if(meta.songs.length===1){ phatBai(0,false); }
+   };
+   function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function dinhDangThoiGian(sec){ if(!sec||!isFinite(sec)) return ''; var m=Math.floor(sec/60), s=Math.floor(sec%60); return m+':'+(s<10?'0':'')+s; }
   function phatBai(index, tuDong){
     if(meta.songs.length===0) return;
@@ -6411,66 +6444,19 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
     if(cb) cb('');
   }
   function xuLyFile(file){
-    if(!file) return; if(meta.songs.length>=5){ alert('Đã đủ 5 bài. Xóa bớt 1 bài rồi thêm bài mới.'); return; }
-    if(file.size && file.size>15*1024*1024){ try{alert('Bài này nặng '+(file.size/1024/1024).toFixed(1)+'MB, up sẽ lâu. Nên nén xuống dưới 5MB để khách nghe nhanh hơn. Vẫn thử up tiếp...');}catch(e){} }
-    var id='nhac_'+Date.now()+'_'+Math.floor(Math.random()*10000);
-    // HIEN NGAY cho khach thay dang up, khong de tuong la khong luu duoc
-    try{ var _list=document.getElementById('phong-nhac-list'); if(_list) _list.innerHTML='<div class="phong-nhac-row">Đang up “'+escapeHtml(file.name)+'”... đợi 1 chút, đừng thoát.</div>'; }catch(e){}
-    // FIX KET: khong cho doi metadata - file 45MB tren dien thoai hay bi treo, khong bao gio goi xongThem
-    var _daXongThem=false;
-    function xongThemLan1(dur){ if(_daXongThem) return; _daXongThem=true; xongThem(dur); }
-    var tmpUrl=URL.createObjectURL(file);
-    var tmpAudio=new Audio(); tmpAudio.preload='metadata'; tmpAudio.src=tmpUrl;
-    // Neu 2s chua co metadata thi van up luon, khong doi nua
-    try{ setTimeout(function(){ xongThemLan1(''); }, 2000); }catch(e){}
-    function xongThem(dur){
-      // 1. Luu Blob vao vstore chung (duong nhanh nhat, chung voi san pham/gallery) - chi de up len Storage
-      // 2. Dong bo len Firestore -> lay LINK, chi luu LINK vao meta
-      try{URL.revokeObjectURL(tmpUrl);}catch(e){}
-      function sauKhiCoLink(url){
-        if(!url || (url.indexOf('http')!==0 && url.indexOf('data:audio')!==0)){ try{alert('Chưa đồng bộ được link nhạc. Kiểm tra mạng / Firebase Storage rồi thử lại.');}catch(e){} return; }
-        meta.songs.push({id:id, name:file.name.replace(/\.[^.]+$/,''), duration:dur, url:url});
-        luuMetaChiLink(true); capNhatBar(); renderList();
-        if(meta.songs.length===1){ phatBai(0,false); }
-      }
-      // FIX LUU NHAC: up TRUC TIEP 1 file nay len Storage (khong dong bo ca kho vstore), lay link https:// ngay
-      // Neu mo file local file:// thi Storage hay bi chan vi origin null -> se bao loi ro, khong tu xoa bai
-      function upTrucTiep1File(cb){
-        try{
-          if(typeof firebase!=='undefined' && firebase.storage){
-            if(!firebase.apps || !firebase.apps.length){ try{ if(typeof firebaseConfig!=='undefined') firebase.initializeApp(firebaseConfig); }catch(e){} }
-            var stRef=firebase.storage().ref('dw_media/'+id);
-            return stRef.put(file).then(function(){ return stRef.getDownloadURL(); }).then(function(url){ cb(url||''); }).catch(function(err){ console.warn('Storage put loi:', err && err.code); cb(''); });
-          }
-        }catch(e){ console.warn(e); }
-        cb('');
-      }
-      try{
-        if(typeof luuVaoBoNhoAo==='function'){
-          luuVaoBoNhoAo(id, file).then(function(){
-            upTrucTiep1File(function(url){
-              if(url && url.indexOf('http')===0){
-                // Ghi link vao Firestore media de may khac lay duoc
-                try{ if(typeof khoiTaoFirebaseFirestore==='function' && khoiTaoFirebaseFirestore() && dwMediaColRef) dwMediaColRef.doc(id).set({key:id, downloadUrl:url, type:file.type||'audio/mpeg', updatedAt:Date.now()}, {merge:true}).catch(function(){}); }catch(e){}
-                sauKhiCoLink(url); return;
-              }
-              // Storage bi chan (hay gap khi mo file local file://) -> thu duong dong bo chung 1 lan
-              try{
-                if(typeof dongBoMediaVstoreLenFirestore==='function'){
-                  dongBoMediaVstoreLenFirestore({tmp:'vstore:'+id}).then(function(){
-                    setTimeout(function(){ layLinkTuFirestore(id, function(u){ if(u) sauKhiCoLink(u); else { try{alert('Chưa lưu được nhạc. Bạn đang mở file ở máy (file://) hay chưa up lên GitHub? Mở bằng link https://dwood-art.github.io/ rồi up lại nhé.');}catch(e){} } }); }, 1000);
-                  }).catch(function(){ try{alert('Chưa lưu được nhạc. Mở bằng link GitHub https://dwood-art.github.io/ rồi up lại.');}catch(e){} });
-                }else{ try{alert('Chưa lưu được nhạc. Mở bằng link GitHub https://dwood-art.github.io/ rồi up lại.');}catch(e){} }
-              }catch(e){ try{alert('Chưa lưu được nhạc. Mở bằng link GitHub rồi up lại.');}catch(e){} }
-            });
-          }).catch(function(){ try{alert('Bộ nhớ ảo đã đầy! Xóa bớt ảnh cũ rồi up nhạc lại.');}catch(e){} });
-        }else{ try{alert('Chưa có bộ nhớ chung vstore.');}catch(e){} }
-      }catch(e){ try{alert('Không lưu được nhạc.');}catch(e){} }
-    }
-    tmpAudio.onloadedmetadata=function(){ var dur=dinhDangThoiGian(tmpAudio.duration); xongThemLan1(dur); };
-    tmpAudio.onerror=function(){ xongThemLan1(''); };
-  }
-  function batDauKhiCham(){
+     if(!file) return; if(meta.songs.length>=5){ alert('Đã đủ 5 bài. Xóa bớt 1 bài rồi thêm bài mới.'); return; }
+     var tenGoc=file.name||'Bài mới';
+     var lowTen=tenGoc.toLowerCase();
+     if(lowTen.indexOf('.wav')>=0){ ; }
+     if(lowTen.indexOf('.m4a')>=0){ ; }
+     var id='nhac_'+Date.now()+'_'+Math.floor(Math.random()*10000);
+     var ten=tenGoc.replace(/\.[^.]+$/,'');
+     meta.songs.push({id:id, name:ten||'Bài mới', duration:'', url:'', fileName:tenGoc});
+     try{ localStorage.setItem(META_KEY, JSON.stringify({songs:meta.songs.map(function(s){return {id:s.id||'',name:s.name||'',duration:s.duration||'',url:s.url||''};}),current:meta.current,muted:!!meta.muted,playing:!!meta.playing})); }catch(e){}
+     capNhatBar(); renderList();
+     
+   }
+   function batDauKhiCham(){
     if(daXinCham) return; daXinCham=true;
     if(meta.songs.length===0 || meta.muted) return;
     if(!audio) audio=document.getElementById('phong-nhac-audio');
