@@ -6266,6 +6266,9 @@ if('serviceWorker' in navigator){
 #phong-nhac-dw .phong-nhac-not{color:#fff;font-weight:600;font-size:11px}
 body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{display:none!important}
 #phong-nhac-bar.an{display:none!important}
+#btn-nhac-nen-nhan{pointer-events:auto!important;position:relative;z-index:10}
+#phong-nhac-overlay:not(.mo){pointer-events:none!important;display:none!important}
+#phong-nhac-panel{pointer-events:auto!important}
 #phong-nhac-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999990;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
 #phong-nhac-overlay.mo{display:flex}
 #phong-nhac-panel{background:#121212;border:1px solid rgba(255,255,255,.15);border-radius:18px;width:min(86vw,440px);max-height:78vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.7)}
@@ -6424,13 +6427,14 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
     try{
       if(!audio) audio=document.getElementById('phong-nhac-audio');
       if(!audio) return;
+      var _mR = window._mutedCuaMayNay; if(_mR!==null && typeof _mR!=='undefined'){ meta.muted=!!_mR; }
       audio.src=song.url; audio.loop=true; audio.muted=!!meta.muted;
       var p=audio.play(); if(p && p.catch) p.catch(function(){});
     }catch(e){}
   }
   window.phongNhacChonBai=function(i){ if(!laAdmin()) return; phatBai(i,false); };
-  window.phongNhacBamPlayAdmin=function(e){ if(e) e.stopPropagation(); if(!laAdmin()) return; if(meta.songs.length===0) { phongNhacMoPanel(); return; } if(!audio) audio=document.getElementById('phong-nhac-audio'); if(meta.playing){ try{audio.pause();}catch(e){} meta.playing=false; } else { if(!audio.src && meta.current>=0) { phatBai(meta.current,false); return; } try{audio.muted=!!meta.muted; var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} meta.playing=true; } luuMetaChiLink(true); capNhatBar(); renderList(); };
-  window.phongNhacBamLoa=function(e){ if(e) e.stopPropagation(); meta.muted=!meta.muted; if(!audio) audio=document.getElementById('phong-nhac-audio'); if(audio) audio.muted=!!meta.muted; luuMetaChiLink(true); capNhatBar(); };
+  window.phongNhacBamPlayAdmin=function(e){ if(e) e.stopPropagation(); if(!laAdmin()) return; if(meta.songs.length===0) { phongNhacMoPanel(); return; } if(!audio) audio=document.getElementById('phong-nhac-audio'); if(meta.playing){ try{audio.pause();}catch(e){} meta.playing=false; } else { if(!audio.src && meta.current>=0) { phatBai(meta.current,false); return; } try{ var _mP=window._mutedCuaMayNay; if(_mP!==null && typeof _mP!=='undefined'){ meta.muted=!!_mP; } audio.muted=!!meta.muted; var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} meta.playing=true; } luuMetaChiLink(true); capNhatBar(); renderList(); };
+  window.phongNhacBamLoa=function(e){ if(e) e.stopPropagation(); meta.muted=!meta.muted; window._mutedCuaMayNay=!!meta.muted; try{ localStorage.setItem('dw_muted_rieng', window._mutedCuaMayNay?'1':'0'); }catch(err){} if(!audio) audio=document.getElementById('phong-nhac-audio'); if(audio){ audio.muted=!!meta.muted; if(!meta.muted && audio.paused && meta.songs.length>0 && meta.playing){ if(!audio.src && meta.current>=0){ var _sL=meta.songs[meta.current]; if(_sL && _sL.url){ audio.src=_sL.url; audio.loop=true; } } try{var _pL=audio.play(); if(_pL&&_pL.catch) _pL.catch(function(){});}catch(err){} } } try{ var _sachRieng={songs:meta.songs.map(function(s){return {id:s.id||'',name:s.name||'',duration:s.duration||'',url:s.url||''};}),current:meta.current,muted:!!meta.muted,playing:!!meta.playing}; localStorage.setItem(META_KEY, JSON.stringify(_sachRieng)); }catch(err){} capNhatBar(); };
   window.phongNhacMoPanel=function(){ if(!laAdmin()) return; var o=document.getElementById('phong-nhac-overlay'); if(o) o.classList.add('mo'); renderList(); };
   window.phongNhacDongPanel=function(){ var o=document.getElementById('phong-nhac-overlay'); if(o) o.classList.remove('mo'); };
   window.phongNhacLuu=function(){ luuMetaChiLink(true); capNhatBar(); phongNhacDongPanel(); };
@@ -6457,18 +6461,24 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
      
    }
    function batDauKhiCham(){
-    if(daXinCham) return; daXinCham=true;
-    if(meta.songs.length===0 || meta.muted) return;
+    if(meta.songs.length===0) return;
+    if(!meta.playing) return;
     if(!audio) audio=document.getElementById('phong-nhac-audio');
-    if(audio && !audio.src && meta.current>=0){ var _s=meta.songs[meta.current]; if(_s && _s.url){ audio.src=_s.url; audio.loop=true; audio.muted=!!meta.muted; try{var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} } }
-    else if(audio && audio.paused && meta.playing){ try{var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} }
+    if(!audio) return;
+    var _mutedRieng = window._mutedCuaMayNay;
+    if(_mutedRieng===null || typeof _mutedRieng==='undefined'){ try{ var _v=localStorage.getItem('dw_muted_rieng'); if(_v==='1') _mutedRieng=true; else if(_v==='0') _mutedRieng=false; }catch(e){} window._mutedCuaMayNay=_mutedRieng; }
+    if(_mutedRieng!==null && typeof _mutedRieng!=='undefined'){ meta.muted=!!_mutedRieng; }
+    if(!audio.src && meta.current>=0){ var _s=meta.songs[meta.current]; if(_s && _s.url){ audio.src=_s.url; audio.loop=true; audio.muted=!!meta.muted; try{var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} } }
+    else if(audio.paused){ try{ audio.muted=!!meta.muted; var p=audio.play(); if(p&&p.catch) p.catch(function(){});}catch(e){} }
+    capNhatBar();
   }
   function khoiTao(){
     if(daKhoiTao) return; daKhoiTao=true;
     docMeta(); donRacNhacCu(); docMeta(); luuMetaChiLink(false);
     try{ _lastMetaJson=localStorage.getItem(META_KEY)||''; }catch(e){}
+    try{ var _vm=localStorage.getItem('dw_muted_rieng'); if(_vm==='1'){ window._mutedCuaMayNay=true; meta.muted=true; } else if(_vm==='0'){ window._mutedCuaMayNay=false; meta.muted=false; } }catch(e){}
     audio=document.getElementById('phong-nhac-audio');
-    if(audio){ audio.loop=true; audio.muted=!!meta.muted; audio.addEventListener('ended', function(){ if(meta.songs.length && meta.current>=0){ phatBai(meta.current,false); } }); }
+    if(audio){ audio.loop=true; audio.muted=!!meta.muted; audio.addEventListener('ended', function(){ if(meta.songs.length && meta.current>=0){ phatBai(meta.current,false); } }); if(meta.playing && meta.songs.length>0 && meta.current>=0){ var _s0=meta.songs[meta.current]; if(_s0 && _s0.url){ audio.src=_s0.url; audio.loop=true; try{ audio.muted=true; var _p0=audio.play(); if(_p0&&_p0.catch) _p0.catch(function(){}); }catch(e){} } } }
     var fileInput=document.getElementById('phong-nhac-file');
     if(fileInput){ fileInput.addEventListener('change', function(){ var f=fileInput.files && fileInput.files[0]; if(f) xuLyFile(f); fileInput.value=''; }); }
     document.addEventListener('touchstart', batDauKhiCham, {passive:true});
@@ -6482,11 +6492,16 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
           var cur=localStorage.getItem(META_KEY)||'';
           if(cur && cur!==_lastMetaJson){
             var truocCurrent=meta.current, truocPlaying=meta.playing;
-            docMeta(); capNhatBar(); renderList();
+            var _mutedTruoc = window._mutedCuaMayNay;
+            if(_mutedTruoc===null || typeof _mutedTruoc==='undefined'){ try{ var _vv=localStorage.getItem('dw_muted_rieng'); if(_vv==='1') _mutedTruoc=true; else if(_vv==='0') _mutedTruoc=false; window._mutedCuaMayNay=_mutedTruoc; }catch(e){} }
+            docMeta();
+            if(_mutedTruoc!==null && typeof _mutedTruoc!=='undefined'){ meta.muted=!!_mutedTruoc; try{ if(audio) audio.muted=!!_mutedTruoc; }catch(e){} }
+            capNhatBar(); renderList();
             _lastMetaJson=cur;
             var s=meta.songs[meta.current];
-            if(s && s.url && meta.playing && (meta.current!==truocCurrent || !audio || !audio.src || audio.src!==s.url)){
-              try{ if(!audio) audio=document.getElementById('phong-nhac-audio'); if(audio){ audio.src=s.url; audio.loop=true; audio.muted=!!meta.muted; var p=audio.play(); if(p&&p.catch) p.catch(function(){}); } }catch(e){}
+            if(!meta.playing){ try{ if(audio && !audio.paused) audio.pause(); }catch(e){} }
+            else if(s && s.url){
+              try{ if(!audio) audio=document.getElementById('phong-nhac-audio'); if(audio){ if(!audio.src || audio.src!==s.url){ audio.src=s.url; audio.loop=true; } audio.muted = (_mutedTruoc!==null && typeof _mutedTruoc!=='undefined') ? !!_mutedTruoc : !!meta.muted; if(audio.paused){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); } } }catch(e){}
             }
           }
         }catch(e){}
