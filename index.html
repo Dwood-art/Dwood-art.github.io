@@ -4743,6 +4743,7 @@ function langNgheFirestoreThoiGianThuc(){
         _lastShopGallerySig = '';
         renderTatCaDuLieu();
         taiAnhGalleryTuFacebook();
+        try{ if(typeof window.__phongNhacDongBoTuFirestore==='function') window.__phongNhacDongBoTuFirestore(); }catch(e){}
       }
     }, function(err){
       console.warn('Firestore store listener error:', err);
@@ -6319,15 +6320,26 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
   function laAdmin(){try{return document.body.classList.contains('la-chu') && !document.body.classList.contains('che-do-khach')}catch(e){return false}}
   function docMeta(){try{var s=localStorage.getItem(META_KEY); if(s){var o=JSON.parse(s); if(o && Array.isArray(o.songs)) meta=o;}}catch(e){} if(typeof meta.current!=='number') meta.current=-1; if(!Array.isArray(meta.songs)) meta.songs=[]; }
   function luuMetaChiLink(dongBoLen){
-    // CHI LUU LINK: songs chi co {id, name, duration, url} - url la downloadUrl https://... tu Firebase Storage
-    // Khong luu Blob, khong luu file, khong luu dataUrl -> main_store_v4 nhe, dong bo nhanh nhu duong san pham/gallery
     try{
       var sach={songs:meta.songs.map(function(s){return {id:s.id||'',name:s.name||'',duration:s.duration||'',url:s.url||''};}),current:meta.current,muted:!!meta.muted,playing:!!meta.playing};
       localStorage.setItem(META_KEY, JSON.stringify(sach));
       _lastMetaJson=JSON.stringify(sach);
     }catch(e){}
-    if(dongBoLen!==false){ try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }
+    if(dongBoLen!==false){ try{ if(typeof capNhatMocThoiGian==='function') capNhatMocThoiGian(); }catch(e){} try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }
   }
+  window.__phongNhacDongBoTuFirestore=function(){
+    try{
+      var _mTruoc = window._mutedCuaMayNay;
+      if(_mTruoc===null || typeof _mTruoc==='undefined'){ try{ var _vv=localStorage.getItem('dw_muted_rieng'); if(_vv==='1') _mTruoc=true; else if(_vv==='0') _mTruoc=false; window._mutedCuaMayNay=_mTruoc; }catch(e){} }
+      docMeta();
+      if(_mTruoc!==null && typeof _mTruoc!=='undefined'){ meta.muted=!!_mTruoc; try{ if(audio) audio.muted=!!_mTruoc; }catch(e){} }
+      try{ _lastMetaJson=localStorage.getItem(META_KEY)||''; }catch(e){}
+      capNhatBar(); renderList();
+      var s=meta.songs[meta.current];
+      if(!meta.playing){ try{ if(audio && !audio.paused) audio.pause(); }catch(e){} }
+      else if(s && s.url){ try{ if(!audio) audio=document.getElementById('phong-nhac-audio'); if(audio){ if(!audio.src || audio.src!==s.url){ audio.src=s.url; audio.loop=true; } audio.muted = (_mTruoc!==null && typeof _mTruoc!=='undefined') ? !!_mTruoc : !!meta.muted; if(audio.paused){ var _pp=audio.play(); if(_pp&&_pp.catch) _pp.catch(function(){}); } } }catch(e){} }
+    }catch(e){}
+  };
   function donRacNhacCu(){
     // 1. Xoa DB rieng cu - rac tich tru tu cac ban truoc, gio khong con dung
     try{ if(window.indexedDB && indexedDB.deleteDatabase) indexedDB.deleteDatabase('dw-nhac-nen-db-v1'); }catch(e){}
@@ -6474,8 +6486,8 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
   }
   function khoiTao(){
     if(daKhoiTao) return; daKhoiTao=true;
-    docMeta(); donRacNhacCu(); docMeta(); luuMetaChiLink(false);
-    try{ _lastMetaJson=localStorage.getItem(META_KEY)||''; }catch(e){}
+    docMeta(); donRacNhacCu(); docMeta();
+    try{ _lastMetaJson=''; }catch(e){}
     try{ var _vm=localStorage.getItem('dw_muted_rieng'); if(_vm==='1'){ window._mutedCuaMayNay=true; meta.muted=true; } else if(_vm==='0'){ window._mutedCuaMayNay=false; meta.muted=false; } }catch(e){}
     audio=document.getElementById('phong-nhac-audio');
     if(audio){ audio.loop=true; audio.muted=!!meta.muted; audio.addEventListener('ended', function(){ if(meta.songs.length && meta.current>=0){ phatBai(meta.current,false); } }); if(meta.playing && meta.songs.length>0 && meta.current>=0){ var _s0=meta.songs[meta.current]; if(_s0 && _s0.url){ audio.src=_s0.url; audio.loop=true; try{ audio.muted=true; var _p0=audio.play(); if(_p0&&_p0.catch) _p0.catch(function(){}); }catch(e){} } } }
