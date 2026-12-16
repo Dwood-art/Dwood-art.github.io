@@ -6266,7 +6266,7 @@ if('serviceWorker' in navigator){
 #phong-nhac-bar #phong-nhac-dw{color:#FFD214 !important;font-size:11px !important;font-weight:600 !important}
 #phong-nhac-chay #phong-nhac-dw{color:#FFD214 !important;font-size:11px !important;font-weight:600 !important}
 #phong-nhac-dw .phong-nhac-not{color:#fff;font-weight:600;font-size:11px}
-body:not(.la-chu) #phong-nhac-nut-play{display:flex!important;}
+#phong-nhac-nut-play{display:flex!important;pointer-events:auto!important;}
 #phong-nhac-bar.an{display:none!important}
 #btn-nhac-nen-nhan{pointer-events:auto!important;position:relative;z-index:10}
 #phong-nhac-overlay:not(.mo){pointer-events:none!important;display:none!important}
@@ -6299,7 +6299,7 @@ body:not(.la-chu) #phong-nhac-nut-play{display:flex!important;}
 <div id="phong-nhac-bar" aria-label="Nhạc nền đang phát" onclick="event.stopPropagation()">
   
   <div id="phong-nhac-khung"><div id="phong-nhac-chay-wrap"><div id="phong-nhac-chay"><span id="phong-nhac-ten">Chưa có nhạc</span><span id="phong-nhac-dw" style="color:#FFD214 !important">DW ART <span class="phong-nhac-not" style="color:#fff">♪</span></span></div></div></div>
-  <button type="button" id="phong-nhac-nut-play" class="phong-nhac-vong" onclick="phongNhacBamPlayAdmin(event)" title="Phát / dừng - chỉ admin">▶</button>
+  <button type="button" id="phong-nhac-nut-play" onclick="phongNhacBamPlay(event)" title="Phát / dừng">▶</button>
 </div>
 <div id="phong-nhac-overlay" onclick="event.stopPropagation();if(event.target===this) phongNhacDongPanel()">
   <div id="phong-nhac-panel" onclick="event.stopPropagation()">
@@ -6380,10 +6380,11 @@ body:not(.la-chu) #phong-nhac-nut-play{display:flex!important;}
         if(Array.isArray(d.songs)) meta.songs=d.songs;
         if(typeof d.current==='number') meta.current=d.current;
         luuMetaLocal(); capNhatBar(); renderList();
-        // Admin doi bai: neu may nay dang phat thi chuyen sang bai moi, neu dang dung thi chi doi ten, khong tu phat
-        if(truocCurrent!==meta.current && dangPhat()){
-          var s=meta.songs[meta.current];
-          if(s && s.url && audio){ audio.src=s.url; audio.loop=true; var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }
+        // Cuc bo: admin doi bai chi doi ten o bar, khong tu phat, khong tu doi tieng. May nao muon nghe thi tu bam Play.
+        if(truocCurrent!==meta.current){
+          try{ if(audio){ audio.pause(); } }catch(e){}
+          try{ var _s=meta.songs[meta.current]; if(_s && _s.url && audio){ audio.src=_s.url; audio.loop=true; } }catch(e){}
+          capNhatBar();
         }
       }, function(){});
     }catch(e){}
@@ -6395,7 +6396,7 @@ body:not(.la-chu) #phong-nhac-nut-play{display:flex!important;}
     if(!audio) return;
     if(meta.songs.length===0) return;
     if(meta.current<0) meta.current=0;
-    var s=meta.songs[meta.current]; if(!s || !s.url){ if(laAdmin()){ phongNhacMoPanel(); } return; }
+    var s=meta.songs[meta.current]; if(!s || !s.url){ return; }
     if(dangPhat()){ try{ audio.pause(); }catch(err){} }
     else {
       if(!audio.src || audio.src!==s.url){ audio.src=s.url; audio.loop=true; }
@@ -6404,7 +6405,7 @@ body:not(.la-chu) #phong-nhac-nut-play{display:flex!important;}
     }
     capNhatBar(); renderList();
   };
-  window.phongNhacBamPlayAdmin=window.phongNhacBamPlay;
+  window.phongNhacBamPlayAdmin=window.phongNhacBamPlay; // giu ten cu cho khoi vo, nhung Play da mo cho tat ca
   window.phongNhacMoPanel=function(){ if(!laAdmin()) return; var o=document.getElementById('phong-nhac-overlay'); if(o) o.classList.add('mo'); renderList(); };   window.phongNhacLuu=function(){ try{ luuLenDocRieng(); }catch(e){} phongNhacDongPanel(); };
   window.phongNhacDongPanel=function(){ var o=document.getElementById('phong-nhac-overlay'); if(o) o.classList.remove('mo'); };
   window.phongNhacChonFile=function(){ if(!laAdmin()) return; phongNhacMoPanel(); setTimeout(function(){ var inp=document.getElementById('nhac-link-moi'); if(inp) inp.focus(); }, 80); };
