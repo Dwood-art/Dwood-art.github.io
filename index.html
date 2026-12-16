@@ -4412,6 +4412,7 @@ function khoiTaoFirebaseFirestore(){
       }catch(e){}
       dwStoreDocRef = dwFirestoreDb.collection('dw_art_store').doc('main_store_v4');
       dwLikesDocRef = dwFirestoreDb.collection('dw_art_store').doc('likes_chung_v4');
+      try{ window.dwMusicDocRef = dwFirestoreDb.collection('dw_art_store').doc('nhac_nen_control'); }catch(e){}
       dwMediaColRef = dwFirestoreDb.collection('dw_art_media_v4');
       _dwFirestoreDaKhoiTao = true;
       return true;
@@ -6325,7 +6326,48 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
       localStorage.setItem(META_KEY, JSON.stringify(sach));
       _lastMetaJson=JSON.stringify(sach);
     }catch(e){}
-    if(dongBoLen!==false){ try{ if(typeof capNhatMocThoiGian==='function') capNhatMocThoiGian(); }catch(e){} try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }
+    if(dongBoLen!==false){ try{ if(typeof capNhatMocThoiGian==='function') capNhatMocThoiGian(); }catch(e){} try{ luuLenNhacRieng(); }catch(e){} try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }
+  }
+  window.__nhacLastUpdatedAt=0;
+  function luuLenNhacRieng(){
+    try{
+      if(!laAdmin()) return;
+      if(typeof khoiTaoFirebaseFirestore!=='function') return;
+      if(!khoiTaoFirebaseFirestore()) return;
+      var ref=window.dwMusicDocRef;
+      if(!ref) return;
+      var now=Date.now();
+      window.__nhacLastUpdatedAt=now;
+      ref.set({playing:!!meta.playing, current:meta.current, songs:meta.songs.map(function(s){return {id:s.id||'',name:s.name||'',url:s.url||''};}), updatedAt:now}, {merge:true}).catch(function(){});
+    }catch(e){}
+  }
+  function langNgheNhacRieng(){
+    try{
+      if(typeof khoiTaoFirebaseFirestore!=='function') return;
+      if(!khoiTaoFirebaseFirestore()) return;
+      var ref=window.dwMusicDocRef;
+      if(!ref) return;
+      if(window.__nhacDaNghe) return; window.__nhacDaNghe=true;
+      ref.onSnapshot(function(doc){
+        if(!doc || !doc.exists) return;
+        var d=doc.data()||{};
+        if(!d || typeof d!=='object') return;
+        var ts=d.updatedAt||0;
+        if(ts && ts===window.__nhacLastUpdatedAt) return;
+        if(ts) window.__nhacLastUpdatedAt=ts;
+        var _mTruoc = window._mutedCuaMayNay;
+        if(_mTruoc===null || typeof _mTruoc==='undefined'){ try{ var _vv=localStorage.getItem('dw_muted_rieng'); if(_vv==='1') _mTruoc=true; else if(_vv==='0') _mTruoc=false; window._mutedCuaMayNay=_mTruoc; }catch(e){} }
+        if(Array.isArray(d.songs)) meta.songs=d.songs;
+        if(typeof d.current==='number') meta.current=d.current;
+        if(typeof d.playing==='boolean') meta.playing=d.playing;
+        if(_mTruoc!==null && typeof _mTruoc!=='undefined'){ meta.muted=!!_mTruoc; try{ if(audio) audio.muted=!!_mTruoc; }catch(e){} }
+        try{ localStorage.setItem(META_KEY, JSON.stringify({songs:meta.songs,current:meta.current,muted:!!meta.muted,playing:!!meta.playing})); _lastMetaJson=localStorage.getItem(META_KEY)||''; }catch(e){}
+        capNhatBar(); renderList();
+        var s=meta.songs[meta.current];
+        if(!meta.playing){ try{ if(audio && !audio.paused) audio.pause(); }catch(e){} }
+        else if(s && s.url){ try{ if(!audio) audio=document.getElementById('phong-nhac-audio'); if(audio){ if(!audio.src || audio.src!==s.url){ audio.src=s.url; audio.loop=true; } audio.muted = (_mTruoc!==null && typeof _mTruoc!=='undefined') ? !!_mTruoc : !!meta.muted; if(audio.paused){ var _pp=audio.play(); if(_pp&&_pp.catch) _pp.catch(function(){}); } } }catch(e){} }
+      }, function(err){});
+    }catch(e){}
   }
   window.__phongNhacDongBoTuFirestore=function(){
     try{
@@ -6520,6 +6562,7 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
       }, 1000);
     }catch(e){}
     capNhatBar(); renderList();
+    try{ langNgheNhacRieng(); }catch(e){}
     try{ var obs=new MutationObserver(function(){ capNhatBar(); }); obs.observe(document.body, {attributes:true, attributeFilter:['class']}); }catch(e){}
   }
   function phongNhacDongBoViTri(){
