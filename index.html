@@ -6412,9 +6412,17 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
   }
   function xuLyFile(file){
     if(!file) return; if(meta.songs.length>=5){ alert('Đã đủ 5 bài. Xóa bớt 1 bài rồi thêm bài mới.'); return; }
+    if(file.size && file.size>15*1024*1024){ try{alert('Bài này nặng '+(file.size/1024/1024).toFixed(1)+'MB, up sẽ lâu. Nên nén xuống dưới 5MB để khách nghe nhanh hơn. Vẫn thử up tiếp...');}catch(e){} }
     var id='nhac_'+Date.now()+'_'+Math.floor(Math.random()*10000);
+    // HIEN NGAY cho khach thay dang up, khong de tuong la khong luu duoc
+    try{ var _list=document.getElementById('phong-nhac-list'); if(_list) _list.innerHTML='<div class="phong-nhac-row">Đang up “'+escapeHtml(file.name)+'”... đợi 1 chút, đừng thoát.</div>'; }catch(e){}
+    // FIX KET: khong cho doi metadata - file 45MB tren dien thoai hay bi treo, khong bao gio goi xongThem
+    var _daXongThem=false;
+    function xongThemLan1(dur){ if(_daXongThem) return; _daXongThem=true; xongThem(dur); }
     var tmpUrl=URL.createObjectURL(file);
     var tmpAudio=new Audio(); tmpAudio.preload='metadata'; tmpAudio.src=tmpUrl;
+    // Neu 2s chua co metadata thi van up luon, khong doi nua
+    try{ setTimeout(function(){ xongThemLan1(''); }, 2000); }catch(e){}
     function xongThem(dur){
       // 1. Luu Blob vao vstore chung (duong nhanh nhat, chung voi san pham/gallery) - chi de up len Storage
       // 2. Dong bo len Firestore -> lay LINK, chi luu LINK vao meta
@@ -6459,8 +6467,8 @@ body:not(.la-chu) #phong-nhac-nut-play,body.che-do-khach #phong-nhac-nut-play{di
         }else{ try{alert('Chưa có bộ nhớ chung vstore.');}catch(e){} }
       }catch(e){ try{alert('Không lưu được nhạc.');}catch(e){} }
     }
-    tmpAudio.onloadedmetadata=function(){ var dur=dinhDangThoiGian(tmpAudio.duration); xongThem(dur); };
-    tmpAudio.onerror=function(){ xongThem(''); };
+    tmpAudio.onloadedmetadata=function(){ var dur=dinhDangThoiGian(tmpAudio.duration); xongThemLan1(dur); };
+    tmpAudio.onerror=function(){ xongThemLan1(''); };
   }
   function batDauKhiCham(){
     if(daXinCham) return; daXinCham=true;
