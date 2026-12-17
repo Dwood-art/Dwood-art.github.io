@@ -3418,6 +3418,7 @@ function layUrlTuBoNhoAo(key, cb){
   });
 }
 function xoaKhoiBoNhoAo(key){
+  try{ if(typeof laChu==='function'&&laChu()&&typeof xoaMediaTrenMay==='function') xoaMediaTrenMay(key); if(typeof _dwCacheMediaCloud!=='undefined') delete _dwCacheMediaCloud[key]; }catch(e){}
   return moBoNhoAo().then(function(db){
     return new Promise(function(resolve){
       try{
@@ -4542,6 +4543,8 @@ var _dwFirestoreDangDongBoLen = false;
 var _dwFirestoreDaKhoiTao = false;
 var _dwTimerLuuFirestore = null;
 var _dwCacheMediaCloud = {};
+function maPhienBanMedia(url,d){ try{ if(!url||url.indexOf('http')!==0) return url||''; var ma=((d&&d.updatedAt)||0)+'-'+((d&&d.size)||0); if(!ma||ma==='0-0') return url; return url+(url.indexOf('?')===-1?'?':'&')+'v='+ma; }catch(e){ return url||''; } }
+function xoaMediaTrenMay(key){ try{ if(!key||!khoiTaoFirebaseFirestore()||!dwMediaColRef) return; dwMediaColRef.doc(key).delete().catch(function(){}); try{ if(typeof firebase!=='undefined'&&firebase.storage) firebase.storage().ref('dw_media/'+key).delete().catch(function(){}); }catch(e){} }catch(e){} }
 
 function khoiTaoFirebaseFirestore(){
   if(_dwFirestoreDaKhoiTao) return !!dwFirestoreDb;
@@ -4623,7 +4626,7 @@ function taiMediaTuFirestoreTheoKey(keyAo, cb){
   dwMediaColRef.doc(keyAo).get().then(function(doc){
     if(doc && doc.exists){
       var d = doc.data() || {};
-      var dataUrl = d.downloadUrl || d.dataUrl || d.url || '';
+      var dataUrl = maPhienBanMedia(d.downloadUrl || d.url || '', d) || d.dataUrl || '';
       if(dataUrl){
         _dwCacheMediaCloud[keyAo] = dataUrl;
         try{
@@ -4633,6 +4636,7 @@ function taiMediaTuFirestoreTheoKey(keyAo, cb){
         return;
       }
     }
+    try{ delete _dwCacheMediaCloud[keyAo]; if(typeof _cacheBlobUrlBoNhoAo!=='undefined') delete _cacheBlobUrlBoNhoAo[keyAo]; }catch(e){}
     if(cb) cb('');
   }).catch(function(err){ console.warn('Firestore media read bị chặn - kiểm tra Rules / chưa tạo Database:', keyAo, err && err.code); if(cb) cb(''); });
 }
@@ -4650,17 +4654,15 @@ function dongBoMediaVstoreLenFirestore(dataObj){
   return layDungLuongBoNhoAo().then(function(info){
     var idbMap = {};
     (info.items || []).forEach(function(it){
-      if(it && it.key){
-        idbMap[it.key] = it.blob;
-        if(!seen[it.key]){ seen[it.key] = 1; uniqueKeys.push(it.key); }
-      }
+      if(it && it.key) idbMap[it.key] = it;
     });
+    if(idbMap['sticker_nhan'] && !seen['sticker_nhan']){ seen['sticker_nhan']=1; uniqueKeys.push('sticker_nhan'); }
     if(!uniqueKeys.length) return Promise.resolve();
     var tasks = uniqueKeys.map(function(k){
       return dwMediaColRef.doc(k).get().then(function(doc){
-        // 3 ô vuông + sticker_nhan: key cố định nên luôn ghi đè để ẩn danh thấy ảnh mới nhất. Key khác giữ nguyên.
-        if(k.indexOf('vuong_')!==0 && k!=='sticker_nhan' && doc && doc.exists && ((doc.data() || {}).dataUrl || (doc.data() || {}).downloadUrl)) return;
-        var pBlob = idbMap[k] ? Promise.resolve(idbMap[k]) : layTuBoNhoAo(k);
+        var _it=idbMap[k]||null;
+        if(doc && doc.exists){ var _d=doc.data()||{}; if((_d.downloadUrl||_d.dataUrl) && _it && (_d.updatedAt||0)>=(_it.updatedAt||0) && (!_d.size || _d.size===(_it.size||0))){ _dwCacheMediaCloud[k]=maPhienBanMedia(_d.downloadUrl||'',_d)||_d.dataUrl; return; } }
+        var pBlob = _it ? Promise.resolve(_it.blob) : layTuBoNhoAo(k);
         return pBlob.then(function(blob){
           if(!blob) return;
           // App riêng: up ảnh GỐC lên Storage (không nén), lưu link vào Firestore để máy khác tải nét
@@ -4669,14 +4671,14 @@ function dongBoMediaVstoreLenFirestore(dataObj){
               var stRef = firebase.storage().ref('dw_media/' + k);
               return stRef.put(blob).then(function(){ return stRef.getDownloadURL(); }).then(function(downloadUrl){
                 if(!downloadUrl) return;
-                _dwCacheMediaCloud[k] = downloadUrl;
-                return dwMediaColRef.doc(k).set({ key: k, downloadUrl: downloadUrl, type: blob.type || '', updatedAt: Date.now() }, {merge: true}).catch(function(err){ console.warn('Firestore media sync bị chặn:', k, err && err.code); });
+                _dwCacheMediaCloud[k] = maPhienBanMedia(downloadUrl,{updatedAt:Date.now(),size:blob.size||0});
+                return dwMediaColRef.doc(k).set({ key: k, downloadUrl: downloadUrl, dataUrl: '', type: blob.type || '', size: blob.size||0, updatedAt: Date.now() }, {merge: true}).catch(function(err){ console.warn('Firestore media sync bị chặn:', k, err && err.code); });
               }).catch(function(){
                 if((blob.type||'').indexOf('video/')===0) return;
                 return chuyenBlobThanhDataUrlNho(blob).then(function(dataUrl){
                   if(!dataUrl) return;
                   _dwCacheMediaCloud[k] = dataUrl;
-                  return dwMediaColRef.doc(k).set({ key: k, dataUrl: dataUrl, type: blob.type || '', updatedAt: Date.now() }, {merge: true}).catch(function(){});
+                  return dwMediaColRef.doc(k).set({ key: k, dataUrl: dataUrl, downloadUrl: '', type: blob.type || '', size: blob.size||0, updatedAt: Date.now() }, {merge: true}).catch(function(){});
                 });
               });
             }
@@ -4684,7 +4686,7 @@ function dongBoMediaVstoreLenFirestore(dataObj){
           return chuyenBlobThanhDataUrlNho(blob).then(function(dataUrl){
             if(!dataUrl) return;
             _dwCacheMediaCloud[k] = dataUrl;
-            return dwMediaColRef.doc(k).set({ key: k, dataUrl: dataUrl, type: blob.type || '', updatedAt: Date.now() }, {merge: true}).catch(function(){});
+            return dwMediaColRef.doc(k).set({ key: k, dataUrl: dataUrl, downloadUrl: '', type: blob.type || '', size: blob.size||0, updatedAt: Date.now() }, {merge: true}).catch(function(){});
           });
         });
       }).catch(function(){});
@@ -4834,7 +4836,7 @@ function kiemTraFirestoreCoDuLieu(data){
 
 function dayToanBoDuLieuLocalLenFirestore(forceMigrate){
   if(!khoiTaoFirebaseFirestore() || !dwStoreDocRef) return Promise.resolve(false);
-  if(!forceMigrate && !laChu()){ try{ if(typeof hienThongBaoChiaSe==='function') hienThongBaoChiaSe('Chưa ở chế độ chủ: không đẩy đồng bộ'); }catch(e){} return Promise.resolve(false); }
+  if(!forceMigrate && !laChu()) return Promise.resolve(false);
   _dwFirestoreDangDongBoLen = true;
   var payload = layHetDuLieuShop();
   try{ dongBoMediaVstoreLenFirestore(payload); }catch(e){}
@@ -4879,9 +4881,9 @@ function langNgheNhanDanDuongChinh(){
   _daNgheNhanDan=true;
   dwMediaColRef.doc('sticker_nhan').onSnapshot(function(doc){
     try{
-      if(!doc || !doc.exists) return;
+      if(!doc || !doc.exists){ try{ delete _dwCacheMediaCloud['sticker_nhan']; var _w0=document.getElementById('sticker-nhan-wrap'); var _im0=document.getElementById('sticker-nhan-img'); if(_im0){_im0.removeAttribute('src');_im0.style.display='none';} if(_w0){_w0.style.display='none';_w0.style.visibility='hidden';} }catch(e){} return; }
       var d=doc.data()||{};
-      var url=d.downloadUrl||d.dataUrl||d.url||'';
+      var url=maPhienBanMedia(d.downloadUrl||d.url||'',d)||d.dataUrl||'';
       if(!url) return;
       _dwCacheMediaCloud['sticker_nhan']=url;
       var w=document.getElementById('sticker-nhan-wrap');
@@ -5048,6 +5050,8 @@ function apDungDuLieuShop(data){
       }
     }
     if(cloudTs>localTs){
+      var _giu={'dw_la_chu_':1};
+      for(var i2=localStorage.length-1;i2>=0;i2--){ var k2=localStorage.key(i2); if(k2&&k2.indexOf('dw_')===0&&!(k2 in data)&&k2!==('dw_la_chu_'+K)&&k2!==('dw_che_do_khach_'+K)&&k2!==('dw_active_tab_'+K)&&k2!==('dw_app_version_'+K)&&k2.indexOf('dw_google_drive_backup_')!==0){ localStorage.removeItem(k2); thayDoi=true; } }
       localStorage.setItem('dw_updated_at_'+K,String(cloudTs));
     }
   }catch(e){}
