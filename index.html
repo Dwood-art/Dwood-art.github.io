@@ -687,6 +687,10 @@ body:not(.la-chu) #dem-qua-10-anh,body:not(.la-chu) #nut-cong-qua-10-anh{display
 html body .khung-slideshow-wrap .slide-title-row .slide-title{flex:1 1 auto!important;width:100%!important;text-align:center!important;margin:0!important}
 html body.la-chu .khung-slideshow-wrap .slide-title-row .nut-ba-cham-slide{position:absolute!important;right:8px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important}
 }
+
+@media (max-width:767px){
+html body #phan-home > .nut-them-the{margin-left:32px!important;margin-right:auto!important}
+}
 </style>
 
 </head>
@@ -876,7 +880,7 @@ html body.la-chu .khung-slideshow-wrap .slide-title-row .nut-ba-cham-slide{posit
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <script>
 var K='v4';
-var APP_VERSION='2026.12.17.v78';
+var APP_VERSION='2026.12.17.v80';
 var SVG_AVATAR='';
 var SVG_SLIDE_1='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
 var SVG_SLIDE_2='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
@@ -6766,10 +6770,11 @@ if('serviceWorker' in navigator){
       if(btn.previousElementSibling!==gal) gal.after(btn);
       if(ds && ds.previousElementSibling!==btn) btn.after(ds);
       var khung=gal.querySelector('.slideshow')||gal;
-      var r=khung.getBoundingClientRect(), rh=home.getBoundingClientRect();
-      if(!r.width || !rh.width) return; /* dang an tab Shop: khong do, khong ghim sai */
+      var r=khung.getBoundingClientRect(), rg=gal.getBoundingClientRect(), rh=home.getBoundingClientRect();
+      if(!rh.width) return; /* dang an tab Shop: khong do, khong ghim sai */
       var pad=parseFloat(getComputedStyle(home).paddingLeft)||0;
-      var ml=Math.max(0, Math.round(r.left-rh.left-pad))+'px';
+      var leTraiKhung=r.width?r.left:(rg.left+32); /* Gallery trong: lay le trai du kien cua khung anh */
+      var ml=Math.max(0, Math.round(leTraiKhung-rh.left-pad))+'px';
       if(btn.style.marginLeft!==ml) btn.style.setProperty('margin-left',ml,'important');
       btn.style.setProperty('margin-right','auto','important');
       btn.style.setProperty('margin-top','2px','important');
