@@ -3628,41 +3628,38 @@ var cheDoKiemSoatXoaLink = false;
 
 
 function apDungHieuUngSlide(slides,idxMoi,huong){
-  if(!slides||!slides.length)return;
-  slides.forEach(function(s,i){
-    var isVid=(s.tagName==='VIDEO');
-    if(i===idxMoi){
-      if(huong===0){
-        s.style.transition='none';
-        s.style.transform='translate3d(0,0,0) scale(1)';
-        s.style.filter='blur(0px)';
-        s.style.opacity='1';
+    if(!slides||!slides.length) return;
+    slides.forEach(function(s, i){
+      var isVid = (s.tagName==='VIDEO');
+      if(i===idxMoi){
+        if(huong===0){
+          s.style.transition='none';
+          s.style.transform='translate3d(0,0,0) scale(1)';
+          s.style.filter='blur(0px)';
+          s.style.opacity='1';
+        } else {
+          s.style.transition='none';
+          s.style.transform = huong>0 ? 'translate3d(60px,0,0) scale(1.02)' : 'translate3d(-60px,0,0) scale(1.02)';
+          s.style.filter='blur(10px)';
+          s.style.opacity='0';
+          void s.offsetWidth;
+          s.style.transition='transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease,filter .9s ease';
+          s.style.transform='translate3d(0,0,0) scale(1)';
+          s.style.filter='blur(0px)';
+          s.style.opacity='1';
+        }
+        s.classList.add('hien');
+        if(isVid){ try{ s.play().catch(function(){}); }catch(e){} }
       } else {
-        // Tấm tiếp theo: lướt ngang từ bên phải/trái vào, mờ rồi rõ dần
-        /* CHI-SUA-20261217bo: Lam nhe hieu ung chuyen slide - bo blur, giam dich chuyen 60px->14px, 0.9s->0.6s de het giat manh */
-        s.style.transition='none';
-        s.style.transform=huong>0?'translate3d(14px,0,0) scale(1)':'translate3d(-14px,0,0) scale(1)';
-        s.style.filter='blur(0px)';
+        s.style.transition='transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease,filter .9s ease';
+        s.style.transform = huong===0 ? 'translate3d(0,0,0) scale(1)' : (huong>0 ? 'translate3d(-40px,0,0) scale(0.98)' : 'translate3d(40px,0,0) scale(0.98)');
+        s.style.filter = huong===0 ? 'blur(0px)' : 'blur(6px)';
         s.style.opacity='0';
-        void s.offsetWidth;
-        s.style.transition='transform .6s cubic-bezier(.22,1,.36,1),opacity .6s ease,filter .6s ease';
-        s.style.transform='translate3d(0,0,0) scale(1)';
-        s.style.filter='blur(0px)';
-        s.style.opacity='1';
+        s.classList.remove('hien');
+        if(isVid){ try{ s.pause(); }catch(e){} }
       }
-      s.classList.add('hien');
-      if(isVid){try{s.play().catch(function(){});}catch(e){}}
-    }else{
-      // Tấm cũ: lướt ngang ra ngoài, mờ dần đi
-      s.style.transition='transform .6s cubic-bezier(.22,1,.36,1),opacity .6s ease,filter .6s ease';
-      s.style.transform=huong===0?'translate3d(0,0,0) scale(1)':(huong>0?'translate3d(-10px,0,0) scale(1)':'translate3d(10px,0,0) scale(1)');
-      s.style.filter='blur(0px)';
-      s.style.opacity='0';
-      s.classList.remove('hien');
-      if(isVid){try{s.pause();}catch(e){}}
-    }
-  });
-}
+    });
+  }
 
 function apDungBanhXeNhanh(slides,idxMoi){
   if(!slides||!slides.length)return;
@@ -6531,7 +6528,7 @@ if('serviceWorker' in navigator){
     try{ localStorage.removeItem('dw_nhac_nen_meta_v1_old'); localStorage.removeItem('dw_muted_rieng'); }catch(e){}
     docMeta();
     audio=document.getElementById('phong-nhac-audio');
-    if(audio){ audio.loop=false; audio.muted=false; audio.addEventListener('ended', function(){ if(meta.songs.length===0) return; var thu=0; do{ meta.current=(meta.current+1)%meta.songs.length; thu++; var s=meta.songs[meta.current]; if(s && s.url){ audio.src=s.url; audio.loop=false; var p=audio.play(); if(p&&p.catch) p.catch(function(){}); break; } }while(thu<meta.songs.length); luuMetaLocal(); capNhatBar(); renderList(); }); audio.addEventListener('play', capNhatBar); audio.addEventListener('pause', capNhatBar); }
+    if(audio){ audio.loop=false; audio.muted=false; audio.addEventListener('ended', function(){ if(meta.songs.length===0) return; var thu=0; do{ meta.current=(meta.current+1)%meta.songs.length; thu++; var s=meta.songs[meta.current]; if(s && s.url){ if(audio.src===s.url){ try{audio.currentTime=0;}catch(e){} }else{ audio.src=s.url; } audio.loop=false; var p=audio.play(); if(p&&p.catch) p.catch(function(){}); break; } }while(thu<meta.songs.length); luuMetaLocal(); capNhatBar(); renderList(); }); audio.addEventListener('play', capNhatBar); audio.addEventListener('pause', capNhatBar); }
     capNhatBar(); renderList(); langNgheDocRieng();
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', khoiTao); } else { khoiTao(); }
@@ -6879,83 +6876,9 @@ if('serviceWorker' in navigator){
   }
 })(); </script>
 
-<!-- CHI-SUA-20261217y: Thu hep hieu ung trinh chieu Gallery - luot 20px, mo 3px, khong phong to, 0.55s; tach lop ve -->
 
-<script> (function(){
-  // Ghi de hieu ung goc: giu nguyen logic, chi thu nho bien do de khoi giat trang
-  window.apDungHieuUngSlide = function(slides, idxMoi, huong){
-    if(!slides||!slides.length) return;
-    slides.forEach(function(s, i){
-      var isVid = (s.tagName==='VIDEO');
-      if(i===idxMoi){
-        if(huong===0){
-          s.style.transition='none';
-          s.style.transform='translate3d(0,0,0)';
-          s.style.filter='blur(0px)';
-          s.style.opacity='1';
-        } else {
-          s.style.transition='none';
-          s.style.transform = huong>0 ? 'translate3d(20px,0,0)' : 'translate3d(-20px,0,0)';
-          s.style.filter='blur(3px)';
-          s.style.opacity='0';
-          void s.offsetWidth;
-          s.style.transition='transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease,filter .55s ease';
-          s.style.transform='translate3d(0,0,0)';
-          s.style.filter='blur(0px)';
-          s.style.opacity='1';
-        }
-        s.classList.add('hien');
-        if(isVid){ try{ s.play().catch(function(){}); }catch(e){} }
-      } else {
-        s.style.transition='transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease,filter .55s ease';
-        s.style.transform = huong===0 ? 'translate3d(0,0,0)' : (huong>0 ? 'translate3d(-14px,0,0)' : 'translate3d(14px,0,0)');
-        s.style.filter = huong===0 ? 'blur(0px)' : 'blur(2px)';
-        s.style.opacity='0';
-        s.classList.remove('hien');
-        if(isVid){ try{ s.pause(); }catch(e){} }
-      }
-    });
-  };
-})(); </script>
 
-<!-- CHI-SUA-20261217z: Tra lai hieu ung mo nhu cu (60px, blur 10px, scale 1.02, 0.9s) + nhot lop ve Gallery -->
 
-<script> (function(){
-  // Tra lai dung thong so hieu ung goc
-  window.apDungHieuUngSlide = function(slides, idxMoi, huong){
-    if(!slides||!slides.length) return;
-    slides.forEach(function(s, i){
-      var isVid = (s.tagName==='VIDEO');
-      if(i===idxMoi){
-        if(huong===0){
-          s.style.transition='none';
-          s.style.transform='translate3d(0,0,0) scale(1)';
-          s.style.filter='blur(0px)';
-          s.style.opacity='1';
-        } else {
-          s.style.transition='none';
-          s.style.transform = huong>0 ? 'translate3d(60px,0,0) scale(1.02)' : 'translate3d(-60px,0,0) scale(1.02)';
-          s.style.filter='blur(10px)';
-          s.style.opacity='0';
-          void s.offsetWidth;
-          s.style.transition='transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease,filter .9s ease';
-          s.style.transform='translate3d(0,0,0) scale(1)';
-          s.style.filter='blur(0px)';
-          s.style.opacity='1';
-        }
-        s.classList.add('hien');
-        if(isVid){ try{ s.play().catch(function(){}); }catch(e){} }
-      } else {
-        s.style.transition='transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease,filter .9s ease';
-        s.style.transform = huong===0 ? 'translate3d(0,0,0) scale(1)' : (huong>0 ? 'translate3d(-40px,0,0) scale(0.98)' : 'translate3d(40px,0,0) scale(0.98)');
-        s.style.filter = huong===0 ? 'blur(0px)' : 'blur(6px)';
-        s.style.opacity='0';
-        s.classList.remove('hien');
-        if(isVid){ try{ s.pause(); }catch(e){} }
-      }
-    });
-  };
-})(); </script>
 
 <!-- CHI-SUA-20261217aa: Mo phong to la reset pan/zoom ve giua - het tuột anh xuong duoi -->
 <script> (function(){
