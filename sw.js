@@ -1,4 +1,4 @@
-var CACHE_NAME = 'dw-art-cache-v32';
+var CACHE_NAME = 'dw-art-cache-v33';
 var URLS_TO_CACHE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './preview.jpg'];
 self.addEventListener('install', function(e) {
   self.skipWaiting();
