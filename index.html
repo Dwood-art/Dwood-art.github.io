@@ -417,7 +417,7 @@ body:not(.la-chu) #danh-sach-sp .card-sp .badge-anh,body.che-do-khach #danh-sach
 .goc-chup-o,#khung-vuong-phai .khung-nua-trai,#khung-vuong-phai .khung-nua-giua,#khung-vuong-phai .khung-nua-phai,.tabs-outer .tabs,.tabs .tab,#phan-home .nut-them-the,#phan-shop .nut-them-the,#phan-home .card,#danh-sach-home .card,#phan-shop .card-sp,#danh-sach-home .card-sp,#hop-them-the-home{background-image:none!important;background-size:auto!important;box-shadow:0 4px 14px rgba(0,0,0,0.22)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;background:#000!important}
 body{margin:0;color:#fff;font-family:'Segoe UI','Noto Sans','Be Vietnam Pro','Helvetica Neue',Arial,'DejaVu Sans',sans-serif;padding:0 12px 80px;-webkit-font-smoothing:antialiased;touch-action:pan-y!important;overflow-x:hidden!important;background-attachment:scroll!important;background:transparent!important;background-color:transparent!important;background-image:none!important;-webkit-overflow-scrolling:touch!important;isolation:isolate!important}
-#nen-co-dinh{position:fixed!important;top:0!important;left:0!important;width:100%!important;height:100lvh!important;z-index:-1!important;pointer-events:none!important;overflow:hidden!important;contain:strict!important;transform:translateZ(0)!important;-webkit-transform:translateZ(0)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;background-color:#000!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+#nen-co-dinh{position:fixed!important;top:0!important;left:0!important;width:100%!important;height:100lvh!important;z-index:-2!important;pointer-events:none!important;overflow:hidden!important;contain:strict!important;transform:translateZ(0)!important;-webkit-transform:translateZ(0)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;background-color:#000!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
 body > *:not(#nen-co-dinh){isolation:isolate!important}
 #nen-mo-mau-tu-do,.hop-chia-se-overlay,#hop-phong-to-anh,.nen-mo,.overlay{background:transparent!important;background-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent!important;tap-highlight-color:transparent!important;-webkit-touch-callout:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -747,6 +747,8 @@ html body #phan-home > .nut-them-the{margin-left:32px!important;margin-right:aut
   </div>
   
   
+  <!-- DAU CHIM CUOI TRANG HOME - #111111 BAN CHUAN -->
+  <div class="dw-footer-watermark" style="position:fixed;left:32px;bottom:8px;z-index:-1;pointer-events:none;text-align:left;background:transparent;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1;">© DW ART<div class="slogan-duoi-watermark" style="margin-top:16px;color:#222222;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1;text-align:left;">Credibility is the foundation</div></div>
 </div>
 
 <div id="phan-shop" style="display:none">
@@ -770,6 +772,9 @@ html body #phan-home > .nut-them-the{margin-left:32px!important;margin-right:aut
   <div id="shop-trong"><div style="font-size:36px">📤</div><p style="color:#fff;font-weight:700">Shop đang trống</p><p>Chưa có sản phẩm nào.</p><p></p></div>
   <div id="danh-sach-sp"></div>
   <input type="file" id="file-them-sp" accept="image/*" class="file-an">
+  <!-- DAU CHIM CUOI TRANG SHOP - #111111 BAN CHUAN -->
+  <div class="dw-footer-watermark" style="position:fixed;left:32px;bottom:8px;z-index:-1;pointer-events:none;text-align:left;background:transparent;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1;">© DW ART<div class="slogan-duoi-watermark" style="margin-top:16px;color:#222222;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1;text-align:left;">Credibility is the foundation</div></div>
+
   
   
 </div>
@@ -878,7 +883,7 @@ html body #phan-home > .nut-them-the{margin-left:32px!important;margin-right:aut
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <script>
 var K='v4';
-var APP_VERSION='2026.12.18.v129-song-song-sach';
+var APP_VERSION='2026.12.18.v127-khong-bo-dem';
 var SVG_AVATAR='';
 var SVG_SLIDE_1='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
 var SVG_SLIDE_2='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
@@ -1716,6 +1721,14 @@ function bamLikeGiaLap(maAnh){
   
 }
 /* --- Giữ tên hàm cũ để các chỗ cũ vẫn gọi được, không xóa --- */
+function laySoLikeHienTai(){
+  var n1=demLikeGiaLapChoAnh(MA_ANH_LIKE_CHUNG);
+  var n2=parseInt(getLS('like_count')||'0',10);
+  if(isNaN(n2)||n2<0)n2=0;
+  var n3=parseInt(boNhoTam.likeCount||'0',10);
+  if(isNaN(n3)||n3<0)n3=0;
+  return Math.max(n1,n2,n3);
+}
 function bamFollow(){
   return bamLikeGiaLap(MA_ANH_LIKE_CHUNG);
 }
@@ -4899,7 +4912,6 @@ function dayToanBoDuLieuLocalLenFirestore(forceMigrate){
       pLikes
     ]);
   }).then(function(){
-    /* Khong bao thanh cong: chi bao khi loi */
     return true;
   }).catch(function(err){
     console.warn('Firestore save error:', err);
