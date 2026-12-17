@@ -925,13 +925,15 @@ var setLS=function(k,v){
   _origSetLS(k,v);
   boNhoTam.ghiNhatKy('ghi_storage', k);
   if(k!=='la_chu'&&k!=='che_do_khach'&&k!=='admin_da_xac_thuc'&&k!=='app_version'&&k!=='like_count'&&k!=='da_like'){
-    var emptyVal=(v===''||v==='[]');
-    if(emptyVal){
-      if(layDanhSachDaXoa().indexOf(k)===-1)danhDauDaXoa(k);
-    }else{
-      boDanhDauDaXoa(k);
+    if(typeof laChu==='function' && laChu()){
+      var emptyVal=(v===''||v==='[]');
+      if(emptyVal){
+        if(layDanhSachDaXoa().indexOf(k)===-1)danhDauDaXoa(k);
+      }else{
+        boDanhDauDaXoa(k);
+      }
+      capNhatMocThoiGian();
     }
-    capNhatMocThoiGian();
   }
 };
 
@@ -4693,14 +4695,8 @@ function dongBoMediaVstoreLenFirestore(dataObj){
     var k = m.slice(7);
     if(k && !seen[k]){ seen[k] = 1; uniqueKeys.push(k); }
   });
-  return layDungLuongBoNhoAo().then(function(info){
+  return Promise.resolve().then(function(){
     var idbMap = {};
-    (info.items || []).forEach(function(it){
-      if(it && it.key){
-        idbMap[it.key] = it.blob;
-        if(!seen[it.key]){ seen[it.key] = 1; uniqueKeys.push(it.key); }
-      }
-    });
     if(!uniqueKeys.length) return Promise.resolve();
     var tasks = uniqueKeys.map(function(k){
       return dwMediaColRef.doc(k).get().then(function(doc){
@@ -4878,13 +4874,24 @@ function kiemTraFirestoreCoDuLieu(data){
   );
 }
 
+var _dwCanDayLai=false;
 function dayToanBoDuLieuLocalLenFirestore(forceMigrate){
   if(!khoiTaoFirebaseFirestore() || !dwStoreDocRef) return Promise.resolve(false);
-  if(!forceMigrate && !laChu()) return Promise.resolve(false);
+  if(!laChu()) return Promise.resolve(false);
+  if(_dwFirestoreDangDongBoLen){ _dwCanDayLai=true; return Promise.resolve(false); }
   _dwFirestoreDangDongBoLen = true;
   var payload = layHetDuLieuShop();
   try{ dongBoMediaVstoreLenFirestore(payload); }catch(e){}
   return chuanBiDuLieuFirestoreAnToanAsync(payload).then(function(safePayload){
+    /* Firestore gioi han ~1MB/tai lieu: vuot la bi tu choi nguyen goi. Bo khoa chua chuoi anh data: lon nhat cho den khi vua, va bao ro. */
+    var _boKhoa=[];
+    while(JSON.stringify(safePayload).length > 950*1024){
+      var _lonNhat='', _lonSize=0;
+      Object.keys(safePayload).forEach(function(kk){ var vv=safePayload[kk]; if(typeof vv==='string' && vv.length>_lonSize){ _lonSize=vv.length; _lonNhat=kk; } });
+      if(!_lonNhat) break;
+      _boKhoa.push(_lonNhat); delete safePayload[_lonNhat];
+    }
+    if(_boKhoa.length){ try{ alert('Gói dữ liệu shop quá nặng, đã bỏ qua khóa: '+_boKhoa.join(', ')+'. Hãy up lại phần đó để nó đi đường vstore.'); }catch(e){} }
     safePayload._firestoreUpdatedAt = Date.now();
     safePayload._migratedFromLocal = !!forceMigrate;
     var pLikes = Promise.resolve();
@@ -4898,7 +4905,7 @@ function dayToanBoDuLieuLocalLenFirestore(forceMigrate){
       }, {merge: true}).catch(function(){});
     }
     return Promise.all([
-      dwStoreDocRef.set(safePayload, {merge: true}),
+      dwStoreDocRef.set(safePayload),
       pLikes
     ]);
   }).then(function(){
@@ -4906,10 +4913,10 @@ function dayToanBoDuLieuLocalLenFirestore(forceMigrate){
     return true;
   }).catch(function(err){
     console.warn('Firestore save error:', err);
-    
+    try{ alert('Đồng bộ lên mây bị lỗi: '+((err&&err.code)||(err&&err.message)||'không rõ')+'. Dữ liệu vẫn còn trên máy này, chưa lên được cho khách.'); }catch(e){}
     return false;
   }).finally(function(){
-    setTimeout(function(){ _dwFirestoreDangDongBoLen = false; }, 100);
+    setTimeout(function(){ _dwFirestoreDangDongBoLen = false; if(_dwCanDayLai){ _dwCanDayLai=false; dayToanBoDuLieuLocalLenFirestore(false); } }, 100);
   });
 }
 
@@ -4960,7 +4967,7 @@ function langNgheFirestoreThoiGianThuc(){
       if(_dwFirestoreDangDongBoLen) return;
       var data = doc.data();
       if(!data || typeof data !== 'object') return;
-      if(!kiemTraFirestoreCoDuLieu(data) && kiemTraCoDuLieuLocalCu()){
+      if(!kiemTraFirestoreCoDuLieu(data) && kiemTraCoDuLieuLocalCu() && laChu()){
         dayToanBoDuLieuLocalLenFirestore(true);
         return;
       }
@@ -5048,15 +5055,16 @@ var _dangLuuMenuLon=false; function layHetDuLieuShop(){
   var data={};
   data['dw_updated_at_'+K]=String(layMocThoiGianCapNhat()||Date.now());
   data['dw_deleted_keys_'+K]=JSON.stringify(layDanhSachDaXoa());
+  /* Chi lay khoa noi dung that su dung. Khong lay khoa rac cu, khoa dang nhap, mat khau, trang thai rieng cua may. */
+  var KHOA_DONG_BO=['ten','slogan','avatar','nhan_tin','icons','home','sp','media_codinh_list','link_codinh','link_codinh_list','slide_shop','link_slide','link_slide_list','tieu_de_slide_shop','khung_vuong_phai','khung_vuong_phai_o45','qua_tang_10_anh','sticker_nhan','sticker_nhan_left','sticker_nhan_top','sticker_nhan_size','nen_toan_shop','vi_tri_rieng','tab_home','tab_shop','mau_ten','mau_slogan','style_ten','style_slogan','kich_thuoc_nhan','kich_thuoc_slogan','chu_chung_phong_to','chu_chung_x','chu_chung_y','co_chu_chung','fanpage_standby_config','link_chia_se_app','anh_nhan_dien_chia_se','x_do_big_menu','vi_tri_cham_bo_nho','like_gia_lap_list'];
   try{
     if(window.localStorage){
-      for(var i=0;i<localStorage.length;i++){
-        var k=localStorage.key(i);
-        if(_dangLuuMenuLon && (k==='dw_sticker_nhan'||k==='dw_sticker_nhan_v4'||k==='dw_sticker_nhan_size')){ continue; }
-        if(k&&k.indexOf('dw_')===0&&k.indexOf('dw_google_drive_backup_')!==0&&k!==('dw_la_chu_'+K)&&k!==('dw_active_tab_'+K)){
-          data[k]=localStorage.getItem(k);
-        }
-      }
+      KHOA_DONG_BO.forEach(function(suffix){
+        if(_dangLuuMenuLon && (suffix==='sticker_nhan'||suffix==='sticker_nhan_size')) return;
+        var k='dw_'+suffix+'_'+K;
+        var v=localStorage.getItem(k);
+        if(v!==null) data[k]=v;
+      });
     }
   }catch(e){}
   return data;
@@ -5075,7 +5083,7 @@ function apDungDuLieuShop(data){
     var parsedDel=JSON.parse(data['dw_deleted_keys_'+K]||'[]');
     if(Array.isArray(parsedDel))cloudDeleted=parsedDel;
   }catch(e){}
-  var effectiveDeleted=(cloudTs>localTs)?cloudDeleted:localDeleted.concat(cloudDeleted);
+  var effectiveDeleted=cloudDeleted;
   luuDanhSachDaXoa(effectiveDeleted);
 
   try{
@@ -5089,7 +5097,7 @@ function apDungDuLieuShop(data){
         var isEmptyNew=(newVal===''||newVal==='[]'||newVal===JSON.stringify({link:'',tenViTri:''}));
         var hasLocalNonEmpty=(curVal!==null&&curVal!==''&&curVal!=='[]'&&curVal!==JSON.stringify({link:'',tenViTri:''}));
 
-        if(isDeletedKey&&!isEmptyNew){
+        if(isDeletedKey&&isEmptyNew){
           var emptyTarget=(k.indexOf('dw_icons_')===0||k.indexOf('dw_home_')===0||k.indexOf('dw_sp_')===0||k.indexOf('dw_slide_shop_')===0||k.indexOf('dw_link_codinh_list_')===0||k.indexOf('dw_link_slide_list_')===0||k.indexOf('dw_media_codinh_list_')===0)?'[]':'';
           if(curVal!==emptyTarget){
             localStorage.setItem(k,emptyTarget);
@@ -5103,6 +5111,14 @@ function apDungDuLieuShop(data){
         }
       }
     }
+    /* Khoa da xoa ma tren may khong con gui xuong: xoa luon o may khach, khong giu ban cu */
+    effectiveDeleted.forEach(function(suffix){
+      var kk='dw_'+suffix+'_'+K;
+      if(!(kk in data)){
+        var cur2=localStorage.getItem(kk);
+        if(cur2!==null && cur2!=='' && cur2!=='[]'){ localStorage.setItem(kk,(suffix==='icons'||suffix==='home'||suffix==='sp'||suffix==='slide_shop'||suffix==='link_codinh_list'||suffix==='link_slide_list'||suffix==='media_codinh_list')?'[]':''); thayDoi=true; }
+      }
+    });
     if(cloudTs>localTs){
       localStorage.setItem('dw_updated_at_'+K,String(cloudTs));
     }
@@ -5128,7 +5144,7 @@ function taiTuChoChung(){
       if(!cloudHasData){
         return layDungLuongBoNhoAo().then(function(idbInfo){
           var hasIdb = !!(idbInfo && idbInfo.items && idbInfo.items.length > 0);
-          if(kiemTraCoDuLieuLocalCu() || hasIdb){
+          if(laChu() && (kiemTraCoDuLieuLocalCu() || hasIdb)){
             return dayToanBoDuLieuLocalLenFirestore(true).then(function(){ return false; });
           }
           return false;
