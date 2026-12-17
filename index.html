@@ -6567,7 +6567,7 @@ if('serviceWorker' in navigator){
       var row=document.getElementById('khung-vuong-phai');
       var av=document.getElementById('avatar');
       if(!wrap||!q||!khu||!row||!av) return;
-      if(getComputedStyle(q).display==='none') return;
+      var _quaAn = getComputedStyle(q).display==='none'; /* an danh: hop qua an nhung Vi tri van phai len ngang avatar */
       if(khu.parentNode!==wrap){ wrap.appendChild(khu); }
       khu.style.setProperty('position','absolute','important');
       khu.style.setProperty('margin','0','important');
@@ -6618,10 +6618,12 @@ if('serviceWorker' in navigator){
           if(dsIcon){ dsIcon.style.removeProperty('width'); dsIcon.style.removeProperty('justify-content'); }
         }
       }
-      var rRow=row.getBoundingClientRect();
-      var topQua=(rRow.top - rWrap.top) - q.offsetHeight - 6;
-      q.style.setProperty('top', topQua+'px','important');
-      q.style.setProperty('right','0','important');
+      if(!_quaAn){
+        var rRow=row.getBoundingClientRect();
+        var topQua=(rRow.top - rWrap.top) - q.offsetHeight - 6;
+        q.style.setProperty('top', topQua+'px','important');
+        q.style.setProperty('right','0','important');
+      }
     }catch(e){}
   }
   window.addEventListener('load', function(){ canHoanDoi(); setTimeout(canHoanDoi, 400); setTimeout(canHoanDoi, 1200); });
