@@ -878,7 +878,7 @@ html body #phan-home > .nut-them-the{margin-left:32px!important;margin-right:aut
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <script>
 var K='v4';
-var APP_VERSION='2026.12.18.v128-khong-bao-au';
+var APP_VERSION='2026.12.18.v129-song-song-sach';
 var SVG_AVATAR='';
 var SVG_SLIDE_1='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
 var SVG_SLIDE_2='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
@@ -1716,14 +1716,6 @@ function bamLikeGiaLap(maAnh){
   
 }
 /* --- Giữ tên hàm cũ để các chỗ cũ vẫn gọi được, không xóa --- */
-function laySoLikeHienTai(){
-  var n1=demLikeGiaLapChoAnh(MA_ANH_LIKE_CHUNG);
-  var n2=parseInt(getLS('like_count')||'0',10);
-  if(isNaN(n2)||n2<0)n2=0;
-  var n3=parseInt(boNhoTam.likeCount||'0',10);
-  if(isNaN(n3)||n3<0)n3=0;
-  return Math.max(n1,n2,n3);
-}
 function bamFollow(){
   return bamLikeGiaLap(MA_ANH_LIKE_CHUNG);
 }
@@ -4879,11 +4871,8 @@ function dayToanBoDuLieuLocalLenFirestore(forceMigrate){
   if(_dwFirestoreDangDongBoLen){ _dwCanDayLai=true; return Promise.resolve(false); }
   _dwFirestoreDangDongBoLen = true;
   var payload = layHetDuLieuShop();
-  var _choMedia = Promise.race([
-    Promise.resolve().then(function(){ return dongBoMediaVstoreLenFirestore(payload); }).catch(function(){}),
-    new Promise(function(r){ setTimeout(r, 25000); })
-  ]);
-  return _choMedia.then(function(){ return chuanBiDuLieuFirestoreAnToanAsync(payload); }).then(function(safePayload){
+  try{ dongBoMediaVstoreLenFirestore(payload); }catch(e){}
+  return chuanBiDuLieuFirestoreAnToanAsync(payload).then(function(safePayload){
     /* Firestore gioi han ~1MB/tai lieu: vuot la bi tu choi nguyen goi. Bo khoa chua chuoi anh data: lon nhat cho den khi vua, va bao ro. */
     var _boKhoa=[];
     while(JSON.stringify(safePayload).length > 950*1024){
@@ -4910,7 +4899,7 @@ function dayToanBoDuLieuLocalLenFirestore(forceMigrate){
       pLikes
     ]);
   }).then(function(){
-    /* Khong bao thanh cong nua: chi bao khi loi, tranh bao au */
+    /* Khong bao thanh cong: chi bao khi loi */
     return true;
   }).catch(function(err){
     console.warn('Firestore save error:', err);
@@ -5133,7 +5122,7 @@ function luuLenChoChung(){
   capNhatMocThoiGian();
   if(laChu() && khoiTaoFirebaseFirestore() && dwStoreDocRef){
     if(_dwTimerLuuFirestore) clearTimeout(_dwTimerLuuFirestore);
-    _dwTimerLuuFirestore=setTimeout(function(){ thucThiLuuLenFirestoreNgay(); },700);
+    thucThiLuuLenFirestoreNgay();
   }
 }
 
