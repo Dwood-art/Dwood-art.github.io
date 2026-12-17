@@ -682,6 +682,11 @@ html body #khung-vuong-phai > #khung-nua-trai,html body #khung-vuong-phai > #khu
 }
 
 body:not(.la-chu) #dem-qua-10-anh,body:not(.la-chu) #nut-cong-qua-10-anh{display:none!important}
+
+@media (max-width:767px){
+html body .khung-slideshow-wrap .slide-title-row .slide-title{flex:1 1 auto!important;width:100%!important;text-align:center!important;margin:0!important}
+html body.la-chu .khung-slideshow-wrap .slide-title-row .nut-ba-cham-slide{position:absolute!important;right:8px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important}
+}
 </style>
 
 </head>
@@ -871,7 +876,7 @@ body:not(.la-chu) #dem-qua-10-anh,body:not(.la-chu) #nut-cong-qua-10-anh{display
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <script>
 var K='v4';
-var APP_VERSION='2026.12.11.v44.10';
+var APP_VERSION='2026.12.17.v78';
 var SVG_AVATAR='';
 var SVG_SLIDE_1='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
 var SVG_SLIDE_2='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320"><rect width="600" height="320" fill="#111111"/></svg>');
@@ -970,7 +975,6 @@ function moHopChiaSeNenTang(){ var url=layLinkChiaSeHienTai(); var el=document.g
 function dongHopChiaSeNenTang(){ var hop=document.getElementById('hop-chia-se-nang-cao'); if(hop) hop.classList.remove('mo'); }
 function chiaSeQuaNenTang(kenh){ var url=layLinkChiaSeHienTai(); var tieuDe=(document.getElementById('ten-thuong-hieu')&&document.getElementById('ten-thuong-hieu').textContent)||'DW ART'; var encUrl=encodeURIComponent(url); var encText=encodeURIComponent(tieuDe+' '+url); dongHopChiaSeNenTang(); if(kenh==='copy'){ saoChepLinkChiaSeImLang(url); return; } if(kenh==='more'){ if(navigator.share&&/^https?:/i.test(url)){ try{ var p=navigator.share({title:tieuDe,text:tieuDe,url:url}); if(p&&p.catch){ p.catch(function(err){ if(err&&err.name!=='AbortError') saoChepLinkChiaSeImLang(url); }); } return; }catch(e){} } saoChepLinkChiaSeImLang(url); return; } var target=''; if(kenh==='facebook') target='https://www.facebook.com/sharer/sharer.php?u='+encUrl; else if(kenh==='messenger'){ try{ var a=document.createElement('a'); a.href='fb-messenger://share?link='+encUrl; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ window.open('https://www.facebook.com/sharer/sharer.php?u='+encUrl,'_blank','noopener,noreferrer'); },900); }catch(e){ target='https://www.facebook.com/sharer/sharer.php?u='+encUrl; } return; } else if(kenh==='zalo') target='https://zalo.me/share?url='+encUrl; else if(kenh==='telegram') target='https://t.me/share/url?url='+encUrl+'&text='+encodeURIComponent(tieuDe); else if(kenh==='whatsapp') target='https://wa.me/?text='+encText; else if(kenh==='x') target='https://twitter.com/intent/tweet?url='+encUrl+'&text='+encodeURIComponent(tieuDe); else if(kenh==='email'){ window.location.href='mailto:?subject='+encodeURIComponent(tieuDe)+'&body='+encText; return; } else if(kenh==='sms'){ window.location.href='sms:?body='+encText; return; } if(target){ try{ window.open(target,'_blank','noopener,noreferrer'); }catch(e){ window.location.href=target; } } }
 function chiaSeLinkPhanMem(){ moHopChiaSeNenTang(); }
-
 
 
 function dongTatCaMenu(){ try{ if(typeof huyXemTruocStickerNhan==='function') huyXemTruocStickerNhan(); }catch(e){} var mb=document.getElementById('menu-bo-nho-tren'); if(mb) mb.style.display='none'; 
@@ -1225,7 +1229,6 @@ function rgbSangHSL(r,g,b){
   if(mx!==mn){ var d=mx-mn; s=l>0.5?d/(2-mx-mn):d/(mx+mn); if(mx===rr)h=(gg-bb)/d+(gg<bb?6:0); else if(mx===gg)h=(bb-rr)/d+2; else h=(rr-gg)/d+4; h*=60; }
   return {h:h,s:s,l:l};
 }
-
 
 
 function capNhatChamMau7(){
@@ -1828,7 +1831,7 @@ function luuIcons(){var arr=[];document.querySelectorAll('#danh-sach-icon-moi .i
 function taiIcons(){try{var _w=document.getElementById('danh-sach-icon-moi');if(_w)_w.innerHTML='';var list=JSON.parse(getLS('icons')||'[]');var _s={};var _loc=[];list.forEach(function(o){var _n=(o.link||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/$/,'');if(_n&&_s[_n])return;if(_n)_s[_n]=1;_loc.push(o)});if(_loc.length!==list.length)setLS('icons',JSON.stringify(_loc));_loc.forEach(function(o){taoIcon(o.link||'',o.icon||'')})}catch(e){}}
 
 var iconHomeTam='';
-function themTheHomeMoi(){if(!laChu())return;var h=document.getElementById('hop-them-the-home');var t=document.getElementById('o-ten-the-home-moi');var l=document.getElementById('o-link-the-home-moi');if(t)t.value='';if(l)l.value='';iconHomeTam='';var pv=document.getElementById('xem-truoc-icon-the-home');if(pv)pv.style.display='none';h.style.display='block';/* CHI-SUA-20261217bw: Hop Them the nam GIUA man hinh (ngang) + DUOI Gallery 70px, ca dien thoai + desktop - bo kep keo len tren (la nguyen nhan chong len Gallery) */try{var gal=document.getElementById('khung-gallery-online');var top=8;if(gal){var r=gal.getBoundingClientRect();top=r.bottom+70;}if(top>window.innerHeight-24)top=window.innerHeight-24;if(top<8)top=8;h.style.setProperty('top',top+'px','important');h.style.setProperty('left',(window.innerWidth/2)+'px','important');h.style.setProperty('transform','translateX(-50%)','important');}catch(e){}if(t)t.focus()}
+function themTheHomeMoi(){if(!laChu())return;var h=document.getElementById('hop-them-the-home');var t=document.getElementById('o-ten-the-home-moi');var l=document.getElementById('o-link-the-home-moi');if(t)t.value='';if(l)l.value='';iconHomeTam='';var pv=document.getElementById('xem-truoc-icon-the-home');if(pv)pv.style.display='none';h.style.display='block';try{var gal=document.getElementById('khung-gallery-online');var top=8;if(gal){var r=gal.getBoundingClientRect();top=r.bottom+70;}if(top>window.innerHeight-24)top=window.innerHeight-24;if(top<8)top=8;h.style.setProperty('top',top+'px','important');h.style.setProperty('left',(window.innerWidth/2)+'px','important');h.style.setProperty('transform','translateX(-50%)','important');}catch(e){}if(t)t.focus()}
 function dongHopThemTheHome(){document.getElementById('hop-them-the-home').style.display='none'}
 function taiIconTheHome(){var f=document.getElementById('file-icon-the-home-moi');f.onchange=function(){var file=f.files[0];if(!file)return;nenAnhFileThongMinh(file,function(dataUrl){iconHomeTam=dataUrl;var pv=document.getElementById('xem-truoc-icon-the-home');if(pv){pv.src=dataUrl;pv.style.display='block'}})};f.click()}
 function luuTheHomeMoi(){var tEl=document.getElementById('o-ten-the-home-moi');var lEl=document.getElementById('o-link-the-home-moi');var _rawTen=(tEl?tEl.value:'');var ten=_rawTen.trim()? _rawTen:'';var link=(lEl?lEl.value:'').trim();if(!ten){if(tEl)tEl.focus();return}taoCardHome({ten:ten,link:link,icon:iconHomeTam||''});luuHome();try{iconHomeTam='';}catch(e){}try{if(typeof dongHopThemTheHome==='function')dongHopThemTheHome();}catch(e){}}
@@ -2157,8 +2160,7 @@ function luuSp(){
   setLS('sp',JSON.stringify(arr));
   try{ capNhatMapBoNhoAo(); }catch(e){}
   luuLenChoChung();
-  // PATCH DONG BO: ép đẩy ảnh sản phẩm (vstore:sp_...) lên Firestore ngay để trình duyệt khác tải về được, không chờ debounce
-  try{ if(typeof dongBoMediaVstoreLenFirestore==='function' && typeof layHetDuLieuShop==='function'){ dongBoMediaVstoreLenFirestore(layHetDuLieuShop()); } }catch(e){}
+    try{ if(typeof dongBoMediaVstoreLenFirestore==='function' && typeof layHetDuLieuShop==='function'){ dongBoMediaVstoreLenFirestore(layHetDuLieuShop()); } }catch(e){}
 }
 
 function taiSp(){
@@ -3106,7 +3108,7 @@ function apDungViTriChamBoNho(){
   try{
     var nut=document.querySelector('.nut-ba-cham-bo-nho-tren'); if(!nut) return;
     var vt=layViTriChamBoNho();
-    /* CHI-SUA-20261217bm: Kep vi tri da luu vao trong man hinh - nut tung bi keo ra ngoai man hinh nen bien mat, gio luon hien lai trong man hinh */
+    
     if(vt){ var hh=window.innerHeight||800, ww=window.innerWidth||390; var t2=Math.min(Math.max(8,vt.top),Math.max(8,hh-28)); var l2=Math.min(Math.max(8,vt.left),Math.max(8,ww-28)); nut.style.top=t2+'px'; nut.style.left=l2+'px'; }
     var m=document.getElementById('menu-bo-nho-tren'); if(!m) return;
     var topCham=parseInt(nut.style.top||'64'), leftCham=parseInt(nut.style.left||'12');
@@ -3186,8 +3188,7 @@ function taoInputFileMoi(accept){
    Giới hạn MAP CỨNG: 6.00 GB = 6442450944 bytes. Vượt là chặn, không fail im lặng.
    localStorage chỉ giữ chữ + key vstore:, còn bytes ảnh/video nằm trong IndexedDB.
 */
-var GIOI_HAN_BO_NHO_AO = 6 * 1024 * 1024 * 1024; // 6.00 GB - PATCH: nâng bộ nhớ tạm / bộ nhớ ảo lên 6G
-var _dbBoNhoAo = null;
+var GIOI_HAN_BO_NHO_AO = 6 * 1024 * 1024 * 1024; var _dbBoNhoAo = null;
 var _cacheBlobUrlBoNhoAo = {};
 function dinhDangMB(bytes){ if(bytes>=1024*1024*1024) return (bytes/1024/1024/1024).toFixed(2)+' GB'; return (bytes/1024/1024).toFixed(2)+' MB'; }
 function moBoNhoAo(){
@@ -3396,8 +3397,7 @@ function layUrlTuBoNhoAo(key, cb){
   var k = key.slice(7);
   if(_cacheBlobUrlBoNhoAo[k]){ if(cb)cb(_cacheBlobUrlBoNhoAo[k]); return; }
   var daGoi=false;
-  var timer=setTimeout(function(){ if(!daGoi){ daGoi=true; if(cb)cb(_cacheBlobUrlBoNhoAo[k]||''); } }, 15000); // PATCH DONG BO: Facebook WebView tải Firestore chậm, chờ 15s thay vì 3s
-  layTuBoNhoAo(k).then(function(blob){
+  var timer=setTimeout(function(){ if(!daGoi){ daGoi=true; if(cb)cb(_cacheBlobUrlBoNhoAo[k]||''); } }, 15000);   layTuBoNhoAo(k).then(function(blob){
     if(daGoi) return;
     if(!blob){
       taiMediaTuFirestoreTheoKey(k, function(cloudUrl){
@@ -4314,8 +4314,7 @@ function ganSrcBoNhoAoChoEl(el, srcGoc){
       try{ el.removeAttribute('data-dang-cho-vstore'); }catch(e){}
       if(u){ try{ el.src=u; el.style.opacity='1'; if(el.tagName==='VIDEO'){ try{el.load();}catch(e){} } }catch(e){} }
       else {
-        // PATCH DONG BO: thử lại từ cloud 3 lần (1s, 2.5s, 5s) vì trình duyệt Facebook tải Firestore chậm / chập chờn, không để biểu tượng vỡ
-        var _retryCount = 0;
+                var _retryCount = 0;
         var _retryDelays = [1000, 2500, 5000];
         (function thuLai(){
           if(_retryCount >= _retryDelays.length) return;
@@ -4656,7 +4655,6 @@ function dongBoMediaVstoreLenFirestore(dataObj){
     (info.items || []).forEach(function(it){
       if(it && it.key) idbMap[it.key] = it;
     });
-    if(idbMap['sticker_nhan'] && !seen['sticker_nhan']){ seen['sticker_nhan']=1; uniqueKeys.push('sticker_nhan'); }
     if(!uniqueKeys.length) return Promise.resolve();
     var tasks = uniqueKeys.map(function(k){
       return dwMediaColRef.doc(k).get().then(function(doc){
@@ -4874,28 +4872,36 @@ function thucThiLuuLenFirestoreNgay(){
 }
 
 
-var _daNgheNhanDan=false;
-function langNgheNhanDanDuongChinh(){
-  if(_daNgheNhanDan) return;
-  if(!khoiTaoFirebaseFirestore() || !dwMediaColRef) return;
-  _daNgheNhanDan=true;
-  dwMediaColRef.doc('sticker_nhan').onSnapshot(function(doc){
-    try{
-      if(!doc || !doc.exists){ try{ delete _dwCacheMediaCloud['sticker_nhan']; var _w0=document.getElementById('sticker-nhan-wrap'); var _im0=document.getElementById('sticker-nhan-img'); if(_im0){_im0.removeAttribute('src');_im0.style.display='none';} if(_w0){_w0.style.display='none';_w0.style.visibility='hidden';} }catch(e){} return; }
-      var d=doc.data()||{};
-      var url=maPhienBanMedia(d.downloadUrl||d.url||'',d)||d.dataUrl||'';
-      if(!url) return;
-      _dwCacheMediaCloud['sticker_nhan']=url;
-      var w=document.getElementById('sticker-nhan-wrap');
-      var im=document.getElementById('sticker-nhan-img');
-      if(!w||!im) return;
-      if(document.body.classList.contains('dang-xem-anh-phong-to')) return;
-      im.src=url; im.style.display='block';
-      w.style.display='block'; w.style.visibility='visible';
-      try{ apDungKichThuocStickerNhan(); }catch(e){}
-      try{ apDungViTriStickerNhan(); khoiTaoKeoStickerNhan(); }catch(e){}
-    }catch(e){}
-  },function(){});
+var _keyNgheNhanDan='';
+var _huyNgheNhanDan=null;
+function langNgheNhanDanDuongChinh(key){
+  try{
+    if(!key){ var cur=''; try{ cur=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){} if(cur.indexOf('vstore:')===0) key=cur.slice(7); }
+    if(!key || key===_keyNgheNhanDan) return;
+    if(!khoiTaoFirebaseFirestore() || !dwMediaColRef) return;
+    if(_huyNgheNhanDan){ try{_huyNgheNhanDan();}catch(e){} _huyNgheNhanDan=null; }
+    _keyNgheNhanDan=key;
+    _huyNgheNhanDan=dwMediaColRef.doc(key).onSnapshot(function(doc){
+      try{
+        if(key!==_keyNgheNhanDan) return;
+        var cur2=''; try{ cur2=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){}
+        if(cur2!=='vstore:'+key) return;
+        if(!doc || !doc.exists) return; /* chua up xong, khong an nhan dan */
+        var d=doc.data()||{};
+        var url=maPhienBanMedia(d.downloadUrl||d.url||'',d)||d.dataUrl||'';
+        if(!url) return;
+        _dwCacheMediaCloud[key]=url;
+        var w=document.getElementById('sticker-nhan-wrap');
+        var im=document.getElementById('sticker-nhan-img');
+        if(!w||!im) return;
+        if(document.body.classList.contains('dang-xem-anh-phong-to')) return;
+        if(im.getAttribute('src')!==url) im.src=url;
+        im.style.display='block'; w.style.display='block'; w.style.visibility='visible';
+        try{ apDungKichThuocStickerNhan(); }catch(e){}
+        try{ apDungViTriStickerNhan(); khoiTaoKeoStickerNhan(); }catch(e){}
+      }catch(e){}
+    },function(){});
+  }catch(e){}
 }
 
 function langNgheFirestoreThoiGianThuc(){
@@ -5050,8 +5056,6 @@ function apDungDuLieuShop(data){
       }
     }
     if(cloudTs>localTs){
-      var _giu={'dw_la_chu_':1};
-      for(var i2=localStorage.length-1;i2>=0;i2--){ var k2=localStorage.key(i2); if(k2&&k2.indexOf('dw_')===0&&!(k2 in data)&&k2!==('dw_la_chu_'+K)&&k2!==('dw_che_do_khach_'+K)&&k2!==('dw_active_tab_'+K)&&k2!==('dw_app_version_'+K)&&k2.indexOf('dw_google_drive_backup_')!==0){ localStorage.removeItem(k2); thayDoi=true; } }
       localStorage.setItem('dw_updated_at_'+K,String(cloudTs));
     }
   }catch(e){}
@@ -5134,7 +5138,7 @@ function renderTatCaDuLieu(){
   var _at=getLS('active_tab');
   capNhatNutHomeShopNgay(_at==='shop'?'shop':'home');
   try{caiVuotChuyenTab();}catch(e){}
-  try{ var _stk=''; try{ _stk=getLS('sticker_nhan')||''; }catch(e){} if(!_stk){ try{ _stk=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} } if(!_stk){ try{ var _daXoaStk2=(typeof layDanhSachDaXoa==='function' && layDanhSachDaXoa().indexOf('sticker_nhan')!==-1); if(!_daXoaStk2) _stk=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } if(!_stk){ try{ var _daXoaStk3=(typeof layDanhSachDaXoa==='function' && layDanhSachDaXoa().indexOf('sticker_nhan')!==-1); if(!_daXoaStk3) _stk='vstore:sticker_nhan'; }catch(e){} } if(_stk) hienStickerNhan(_stk); try{ apDungKichThuocStickerNhan(); }catch(e){} try{ apDungViTriStickerNhan(); }catch(e){} }catch(e){}
+  try{ var _stk=''; try{ _stk=getLS('sticker_nhan')||''; }catch(e){} if(!_stk){ try{ _stk=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} } if(!_stk){ try{ var _daXoaStk2=(typeof layDanhSachDaXoa==='function' && layDanhSachDaXoa().indexOf('sticker_nhan')!==-1); if(!_daXoaStk2) _stk=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } if(_stk) hienStickerNhan(_stk); try{ apDungKichThuocStickerNhan(); }catch(e){} try{ apDungViTriStickerNhan(); }catch(e){} }catch(e){}
   capNhatKyHieuCheDo();
   try{ hienNenToanShop(); }catch(e){}
 }
@@ -6096,6 +6100,7 @@ function hienStickerNhan(src){ try{ if(document.body.classList.contains('dang-xe
      try{ w.style.display='block'; w.style.visibility='visible'; }catch(e){}
      try{
        var _kStk=src.slice(7);
+       try{ if(typeof langNgheNhanDanDuongChinh==='function') langNgheNhanDanDuongChinh(_kStk); }catch(e){}
        if(typeof _cacheBlobUrlBoNhoAo!=='undefined' && _cacheBlobUrlBoNhoAo[_kStk]){
          try{ im.src=_cacheBlobUrlBoNhoAo[_kStk]; im.style.display='block'; }catch(e){}
          try{ apDungViTriStickerNhan(); khoiTaoKeoStickerNhan(); }catch(e){}
@@ -6541,28 +6546,10 @@ if('serviceWorker' in navigator){
 
 <!-- HET PHONG NHAC -->
 
-<!-- CHI-SUA-20261217: ten+slogan sat avatar, khong can giua -->
 
 
-<!-- CHI-SUA-20261217b: slogan can giua theo nhan + cum len 40px + canh le trai Gallery -->
 
 
-<!-- CHI-SUA-20261217c: Goc Chup 5 anh 1 hang ngang, nho hon, canh le Gallery -->
-
-
-<!-- CHI-SUA-20261217d: Khung Goc Chup (khung-vuong-phai) 3 o -> 5 o 1 hang -->
-
-
-<!-- CHI-SUA-20261217e: O qua + nho bang dung 1 o ngoai cung ben phai cua hang 5 o, nam ngay tren o do -->
-
-
-<!-- CHI-SUA-20261217f: Ha o qua + xuong, nam sat ngay tren dau o anh phai cung -->
-
-
-<!-- CHI-SUA-20261217g: Khe ho day o qua -> dau o anh phai cung = 6-7px, bang khe giua 5 o -->
-
-
-<!-- CHI-SUA-20261217o: Hoan doi - cum Vi tri len cho hop qua (ngang avatar), hop qua ve tren dau o anh vuong phai cung -->
 <script> (function(){
   function canHoanDoi(){
     try{
@@ -6582,23 +6569,23 @@ if('serviceWorker' in navigator){
       var tamAv=rAv.top + rAv.height/2;
       var topVT=(tamAv - rWrap.top) - khu.offsetHeight/2 + 4; // xuong them 4px cho dung tam avatar
       khu.style.setProperty('top', topVT+'px','important');
-      /* CHI-SUA-20261217ap: Vi tri - sat ngay sau NHAN (do theo chu DW ART, khong do theo khung), chuan 34px = 10px khoang cach + 24px nut 3 cham tho ra trai the - tranh de len chu nhu v29 */
+      
       var chuNhan=document.getElementById('ten-thuong-hieu');
       var leftVT = chuNhan ? (chuNhan.getBoundingClientRect().right - rWrap.left + 34) : 150;
-      if(window.innerWidth>=768) leftVT += 60; /* CHI-SUA-20261217bc: DESKTOP ONLY - cum Vi tri + hang icon sang phai 60px (hang icon bam mep phai cum Vi tri nen tu di theo). Dien thoai giu nguyen */
+      if(window.innerWidth>=768) leftVT += 60; 
       khu.style.setProperty('left', leftVT+'px','important');
       khu.style.setProperty('right','auto','important');
-      /* CHI-SUA-20261217aq: DESKTOP ONLY - hang icon len chung hang voi Vi tri, noi duoi sang phai. Dien thoai giu nguyen V30 */
+      
       var iconRow=document.querySelector('.icon-row');
       var dsIcon=document.getElementById('danh-sach-icon-moi');
       if(window.innerWidth>=768){
         if(iconRow){
           if(iconRow.parentNode!==wrap){ wrap.appendChild(iconRow); }
           var rKhu=khu.getBoundingClientRect();
-          var leftIcon=(rKhu.right - rWrap.left) + 82; /* CHI-SUA-20261217as: icon sang phai them 40px (42 -> 82) */ /* CHI-SUA-20261217ar: icon sang phai them 30px (12 -> 42) de het de len qua cau */
+          var leftIcon=(rKhu.right - rWrap.left) + 82;  
           var _globe=khu.querySelector('.qua-cau-quay');
           var tamCau=_globe ? (_globe.getBoundingClientRect().top + _globe.getBoundingClientRect().height/2) : tamAv;
-          var topIcon=(tamCau - rWrap.top) - iconRow.offsetHeight/2; /* CHI-SUA-20261217as: canh giua dung tam qua cau */
+          var topIcon=(tamCau - rWrap.top) - iconRow.offsetHeight/2; 
           iconRow.style.setProperty('position','absolute','important');
           iconRow.style.setProperty('top', topIcon+'px','important');
           iconRow.style.setProperty('left', leftIcon+'px','important');
@@ -6639,7 +6626,6 @@ if('serviceWorker' in navigator){
   }
 })(); </script>
 
-<!-- CHI-SUA-20261217i: Can nut Like vao dung tam o anh ngoai cung ben trai -->
 <script>
 (function(){
   function canNutLike(){
@@ -6651,7 +6637,7 @@ if('serviceWorker' in navigator){
       var cell=document.getElementById('khung-nua-trai');
       if(!khungLike||!cell) return;
       khungLike.style.transform='none';
-      /* CHI-SUA-20261217bb: DESKTOP ONLY - Like + so likes xuong nam phia tren o 1, cung day voi hop qua, cach hang Goc Chup 6px. Dien thoai giu nguyen */
+      
       if(window.innerWidth>=768 && wrap && row){
         khungLike.style.setProperty('position','absolute','important');
         khungLike.style.setProperty('z-index','5','important');
@@ -6696,10 +6682,6 @@ if('serviceWorker' in navigator){
 })();
 </script>
 
-<!-- CHI-SUA-20261217j: Cum Like + 5 o + o qua rong bang khung Gallery, 2 mep thang hang -->
-
-
-<!-- CHI-SUA-20261217l: Dich chu Goc Chup sang dung tam o anh thu 2 tu trai -->
 <script>
 (function(){
   function canChuGocChup(){
@@ -6711,7 +6693,7 @@ if('serviceWorker' in navigator){
       var cell=document.getElementById('khung-nua-giua');
       if(!chu||!cell) return;
       chu.style.transform='none';
-      /* CHI-SUA-20261217bb: DESKTOP ONLY - chu Goc Chup xuong nam phia tren o 2, cung day voi hop qua, cach hang Goc Chup 6px. Dien thoai giu nguyen */
+      
       if(window.innerWidth>=768 && hop && wrap && row){
         requestAnimationFrame(function(){
           try{
@@ -6747,53 +6729,6 @@ if('serviceWorker' in navigator){
 })();
 </script>
 
-<!-- CHI-SUA-20261217m: The Vi tri - qua cau ra ngoai ben phai chu, khung chi om vua chu -->
-
-
-<!-- CHI-SUA-20261217n: The Vi tri - khung nho hon, chu nhat bo goc, chu nho hon -->
-
-
-<!-- CHI-SUA-20261217p: Cum Vi tri - bo khung, qua cau 70% (36px), chu 70% (9px) -->
-
-
-<!-- CHI-SUA-20261217q: Cum Vi tri - nut 3 cham sang trai ghim + chu, khong de chu -->
-
-
-<!-- CHI-SUA-20261217r: Nut Them the Home - thu vua chu, xuong duoi Gallery goc trai -->
-
-<script> (function(){
-  function duaNutThemTheXuong(){
-    try{
-      var btn=document.querySelector('#phan-home > .nut-them-the');
-      var gal=document.getElementById('khung-gallery-online');
-      var ds=document.getElementById('danh-sach-home');
-      var home=document.getElementById('phan-home');
-      if(!btn||!gal||!home) return;
-      // Nut Them the nam goc trai ben DUOI Gallery, the duoc them nam duoi nut
-      if(btn.previousElementSibling!==gal){ gal.after(btn); }
-      if(ds && ds.previousElementSibling!==btn){ btn.after(ds); }
-      var khungAnh=gal.querySelector('.slideshow');
-      var leTrai=khungAnh ? (khungAnh.getBoundingClientRect().left - home.getBoundingClientRect().left) : (gal.getBoundingClientRect().left - home.getBoundingClientRect().left);
-      btn.style.setProperty('margin-left', leTrai+'px','important');
-    }catch(e){}
-  }
-  document.addEventListener('DOMContentLoaded', duaNutThemTheXuong);
-  window.addEventListener('load', function(){ duaNutThemTheXuong(); setTimeout(duaNutThemTheXuong, 400); setTimeout(duaNutThemTheXuong, 1200); });
-  window.addEventListener('resize', duaNutThemTheXuong);
-  setTimeout(duaNutThemTheXuong, 2000);
-})(); </script>
-
-<!-- CHI-SUA-20261217s: The Home - icon ra ngoai trai khung, khung chi om ten the, an link; nut Them the len goc tren-trai Gallery -->
-
-
-<!-- CHI-SUA-20261217t: The Home - icon bo khung, khung ten the vuong bo goc 10px; nut Them the goc trai ben duoi Gallery -->
-
-
-<!-- CHI-SUA-20261217u: The Home - icon 36px gom vao trong cum, canh giua ca cum; nut Them the sat mep Gallery -->
-
-
-<!-- CHI-SUA-20261217v: The Home - khung the rong bang nhau = the rong nhat + 20px, chu can giua trong khung -->
-
 <script> (function(){
   function canKhungTheBangNhau(){
     try{
@@ -6819,71 +6754,37 @@ if('serviceWorker' in navigator){
   }
 })(); </script>
 
-<!-- CHI-SUA-20261217w: Nut Them the - khung vuong bo 10px giong the, rong bang the, canh giua cung truc -->
-
+<!-- Nut Them the: mot duong duy nhat, can le trai khung anh Gallery -->
 <script> (function(){
-  // Ghi de ham cu: nut can le trai Gallery, khong khoa giua, khong ep rong bang the
-  window.duaNutThemTheXuong = function(){};
-  var _canKhungCu = null;
-  function dongBoNutVoiThe(){
+  function canNutThemThe(){
     try{
       var btn=document.querySelector('#phan-home > .nut-them-the');
-      if(!btn) return;
-      var gal2=document.querySelector('#khung-gallery-online .slideshow');
-      var home2=document.getElementById('phan-home');
-      var leTrai2=(gal2&&home2)?(gal2.getBoundingClientRect().left-home2.getBoundingClientRect().left):32;
-      btn.style.setProperty('margin-left',leTrai2+'px','important');
+      var gal=document.getElementById('khung-gallery-online');
+      var ds=document.getElementById('danh-sach-home');
+      var home=document.getElementById('phan-home');
+      if(!btn||!gal||!home) return;
+      if(btn.previousElementSibling!==gal) gal.after(btn);
+      if(ds && ds.previousElementSibling!==btn) btn.after(ds);
+      var khung=gal.querySelector('.slideshow')||gal;
+      var r=khung.getBoundingClientRect(), rh=home.getBoundingClientRect();
+      if(!r.width || !rh.width) return; /* dang an tab Shop: khong do, khong ghim sai */
+      var pad=parseFloat(getComputedStyle(home).paddingLeft)||0;
+      var ml=Math.max(0, Math.round(r.left-rh.left-pad))+'px';
+      if(btn.style.marginLeft!==ml) btn.style.setProperty('margin-left',ml,'important');
       btn.style.setProperty('margin-right','auto','important');
       btn.style.setProperty('margin-top','2px','important');
-      btn.style.removeProperty('width');
     }catch(e){}
   }
-  document.addEventListener('DOMContentLoaded', dongBoNutVoiThe);
-  window.addEventListener('load', function(){ dongBoNutVoiThe(); setTimeout(dongBoNutVoiThe, 400); setTimeout(dongBoNutVoiThe, 1200); });
-  window.addEventListener('resize', dongBoNutVoiThe);
+  document.addEventListener('DOMContentLoaded',canNutThemThe);
+  window.addEventListener('load',function(){canNutThemThe();setTimeout(canNutThemThe,400);setTimeout(canNutThemThe,1200);});
+  window.addEventListener('resize',canNutThemThe);
+  document.addEventListener('click',function(){setTimeout(canNutThemThe,60);setTimeout(canNutThemThe,350);},true);
   if(typeof MutationObserver!=='undefined'){
-    try{
-      var wrap=document.getElementById('danh-sach-home');
-      if(wrap){ new MutationObserver(function(){ setTimeout(dongBoNutVoiThe, 150); }).observe(wrap, {childList:true, subtree:true}); }
-    }catch(e){}
+    try{ var home=document.getElementById('phan-home'); if(home) new MutationObserver(function(){setTimeout(canNutThemThe,60);}).observe(home,{attributes:true,attributeFilter:['style','class']}); }catch(e){}
+    try{ var ds=document.getElementById('danh-sach-home'); if(ds) new MutationObserver(function(){setTimeout(canNutThemThe,120);}).observe(ds,{childList:true}); }catch(e){}
   }
 })(); </script>
 
-<!-- CHI-SUA-20261217x: Nut Them the - kinh den trong suot giong khung the, khoa canh giua + rong bang the -->
-
-<script> (function(){
-  function dongBoNut(){
-    try{
-      var btn=document.querySelector('#phan-home > .nut-them-the');
-      if(!btn) return;
-      var gal3=document.querySelector('#khung-gallery-online .slideshow');
-      var home3=document.getElementById('phan-home');
-      var leTrai3=(gal3&&home3)?(gal3.getBoundingClientRect().left-home3.getBoundingClientRect().left):32;
-      var ml=leTrai3+'px';
-      if(btn.style.marginLeft!==ml) btn.style.setProperty('margin-left',ml,'important');
-      if(btn.style.marginRight!=='auto') btn.style.setProperty('margin-right','auto','important');
-      if(btn.style.marginTop!=='2px') btn.style.setProperty('margin-top','2px','important');
-      if(btn.style.width) btn.style.removeProperty('width');
-    }catch(e){}
-  }
-  document.addEventListener('DOMContentLoaded', dongBoNut);
-  window.addEventListener('load', function(){ dongBoNut(); setTimeout(dongBoNut, 400); setTimeout(dongBoNut, 1200); setTimeout(dongBoNut, 2500); });
-  window.addEventListener('resize', dongBoNut);
-  if(typeof MutationObserver!=='undefined'){
-    try{
-      var wrap=document.getElementById('danh-sach-home');
-      if(wrap){ new MutationObserver(function(){ setTimeout(dongBoNut, 150); }).observe(wrap, {childList:true, subtree:true}); }
-      var btn0=document.querySelector('#phan-home > .nut-them-the');
-      if(btn0){ new MutationObserver(function(){ setTimeout(dongBoNut, 30); }).observe(btn0, {attributes:true, attributeFilter:['style']}); }
-    }catch(e){}
-  }
-})(); </script>
-
-
-
-
-
-<!-- CHI-SUA-20261217aa: Mo phong to la reset pan/zoom ve giua - het tuột anh xuong duoi -->
 <script> (function(){
   function resetPhongToVeGiua(){
     try{
@@ -6910,7 +6811,6 @@ if('serviceWorker' in navigator){
   }
 })(); </script>
 
-<!-- CHI-SUA-20261217ac: Doi anh phong to len 35px bang JS inline !important - khong luat CSS nao de duoc, gan lai moi lan mo + doi anh -->
 <script> (function(){
   function doiLen35(){
     try{
@@ -6939,48 +6839,8 @@ if('serviceWorker' in navigator){
   }catch(e){}
 })(); </script>
 
-<!-- CHI-SUA-20261217ad: Thanh phat nhac - DW ART thanh DW music; nut play 34px xuong 28px bang khung ten chu chay -->
-
-<!-- CHI-SUA-20261217ae: Giao dien DESKTOP full man hinh (min-width 768px) - khong cot giua, khong dung CSS dien thoai -->
 
 
-<!-- CHI-SUA-20261217af: DESKTOP sua 4 loi - Gallery het cat anh, hop qua thang hang o vuong, bo khoang chet hang Goc Chup, avatar het nhap nhay -->
-
-
-<!-- CHI-SUA-20261217ag: DESKTOP hop qua = dung 1 o vuong Goc Chup + nam sat tren dau o vuong cuoi (nhu dien thoai). Chi trong @media, khong dung CSS dien thoai -->
-
-
-<!-- CHI-SUA-20261217ah: DESKTOP hop qua vuong dung (go height 96px cua v16) + neo mep TRAI trung o vuong cuoi. Chi trong @media, khong dung CSS dien thoai, giu khung trong suot -->
-
-
-<!-- CHI-SUA-20261217ai: DESKTOP chu GALLERY + nut 3 cham vao goc phai BEN TRONG khung, bo dem vao goc trai BEN TRONG khung. Chi trong @media, khong dung CSS dien thoai -->
-
-
-<!-- CHI-SUA-20261217aj: DESKTOP tach chu GALLERY ra khoi nut 3 cham - moi dua mot toa do rieng neo vao khung Gallery. Nut an di chu van dung yen, khong chay ra le phai. Nut doi that su sang trai 30px (8px -> 38px). Chi trong @media, khong dung CSS dien thoai -->
-
-
-
-<!-- CHI-SUA-20261217ak: DESKTOP thu chu GALLERY + nut 3 cham xuong con 70% (chu 16px -> 11px, nut 18px -> 13px). Giu nguyen toa do tach rieng tu v24: nut an di chu van dung yen. Chi trong @media, khong dung CSS dien thoai -->
-
-
-
-<!-- CHI-SUA-20261217al: DESKTOP cuu nut 3 cham - rule cu position:static (4 class) dang de nut bep o mep TRAI. Dung selector 4 class + 2 the (manh hon) de ghi de: nut ve absolute goc phai, 13px 70%. Menu theo nut. Chu giu right:58px. Chi trong @media, khong dung CSS dien thoai -->
-
-
-
-<!-- CHI-SUA-20261217am: 5 O GOC CHUP THANH KINH DEN TRONG SUOT - CHO CA DIEN THOAI VA DESKTOP (khong chi desktop). Ghi de cac rule cu: 0.58 den hon, #222 den dac, cham bi radial-gradient, vien dashed -->
-
-
-
-<!-- CHI-SUA-20261217an: 5 O GOC CHUP THAT (khung-nua-*) THANH KINH DEN TRONG SUOT - CA DIEN THOAI VA DESKTOP. Ghi de rule cuoi file background:#0c0c0c (1,1,0) bang selector (1,1,2) + nam cuoi cung. Xoa ca cham bi radial. O trong hop cai dat (.goc-chup-o) giu nguyen nhu v27 -->
-
-
-
-<!-- CHI-SUA-20261217ap: Hang icon giu hang rieng duoi slogan, chi keo sat len ngay duoi cum tren - khong chung hang, khong tran man hinh -->
-
-
-
-<!-- CHI-SUA-20261217aq: DESKTOP ONLY - nhan + slogan sang trai 40px sat Avatar. Dien thoai giu nguyen V30 -->
 
 
 </body>
