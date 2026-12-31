@@ -22,14 +22,14 @@
 <meta property="og:site_name" content="DW ART">
 <meta property="og:title" content="Store">
 <meta property="og:description" content="DW ART">
-<meta property="og:url" content="https://dwood-art.github.io/">
-<meta property="og:image" content="https://dwood-art.github.io/preview.jpg?v=20261213">
+<meta property="og:url" content="https://daculawood.art/">
+<meta property="og:image" content="https://daculawood.art/preview.jpg?v=20261213">
 <meta property="og:image:width" content="1440">
 <meta property="og:image:height" content="756">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Store">
 <meta name="twitter:description" content="DW ART">
-<meta name="twitter:image" content="https://dwood-art.github.io/preview.jpg?v=20261213">
+<meta name="twitter:image" content="https://daculawood.art/preview.jpg?v=20261213">
 
 <style>
 @keyframes nhap-nhay-like{0%{transform:scale(1);background:transparent}50%{transform:scale(1.12);background:rgba(255,215,0,0.35);border-color:#FFD700}100%{transform:scale(1);background:transparent}}
@@ -971,10 +971,10 @@ function capNhatHienThiGmailAdmin(){
 }
 
 /* ================= CHIA SẺ LINK (CHỈ DÀNH CHO ADMIN) ================= */
-var DEFAULT_SHARE_URL = 'https://dwood-art.github.io/';
+var DEFAULT_SHARE_URL = (/^https?:$/.test(window.location.protocol) ? window.location.origin : 'https://daculawood.art') + '/';
 function layLinkChiaSeHienTai(){
   var custom=(getLS('link_chia_se_app')||'').trim();
-  if(custom)return chuanHoaUrl(custom);
+  if(custom && custom.indexOf('dwood-art.github.io')===-1)return chuanHoaUrl(custom);
   return DEFAULT_SHARE_URL;
 }
 function hienThongBaoChiaSe(msg){ try{ var el=document.getElementById('thong-bao-chia-se'); if(!el){ el=document.createElement('div'); el.id='thong-bao-chia-se'; el.className='thong-bao-chia-se'; document.body.appendChild(el); } el.textContent=msg||'Đã sao chép link chia sẻ'; el.style.display='block'; clearTimeout(el._t); el._t=setTimeout(function(){ el.style.display='none'; },1800); }catch(e){} }
@@ -6203,7 +6203,7 @@ function xemTruocStickerNhan(e){ try{ var _input=e.target; var file=_input&&_inp
 var ANH_NHAN_DIEN_EP_VERSION="2026-12-12-nhan-dien-1";
 var _phienAnhNhanDien=0;
 function layAnhNhanDienChiaSe(){ try{ return getLS('anh_nhan_dien_chia_se')||''; }catch(e){ return ''; } }
-function hienAnhNhanDienChiaSe(){ try{ var custom=layAnhNhanDienChiaSe(); var img=document.getElementById('anh-nhan-dien-xem-truoc'); var src=custom||'https://dwood-art.github.io/preview.jpg?v=20261213'; if(img) img.src=src; }catch(e){} }
+function hienAnhNhanDienChiaSe(){ try{ var custom=layAnhNhanDienChiaSe(); var img=document.getElementById('anh-nhan-dien-xem-truoc'); var src=custom||'https://daculawood.art/preview.jpg?v=20261213'; if(img) img.src=src; }catch(e){} }
 function epAnhNhanDienChiaSe(){ try{ var v=''; try{ v=getLS('anh_nhan_dien_ep_version')||''; }catch(e){} if(v===ANH_NHAN_DIEN_EP_VERSION) return; try{ if(typeof setLS==='function'){ setLS('anh_nhan_dien_chia_se',''); setLS('anh_nhan_dien_ep_version', ANH_NHAN_DIEN_EP_VERSION); } }catch(e){} hienAnhNhanDienChiaSe(); try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} }catch(e){} }
 function layKichThuocNhan(){ try{ var v=parseInt(getLS('kich_thuoc_nhan')||''); if(!isNaN(v)) return Math.max(60,Math.min(150,v)); return 100; }catch(e){ return 100; } }
 function layKichThuocSlogan(){ try{ var v=parseInt(getLS('kich_thuoc_slogan')||''); if(!isNaN(v)) return Math.max(60,Math.min(150,v)); return layKichThuocNhan(); }catch(e){ return 100; } }
