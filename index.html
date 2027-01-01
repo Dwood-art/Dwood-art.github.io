@@ -6778,6 +6778,12 @@ function taiLuoiBaiMusic(){
   function ve(ds){
     var luoi=document.getElementById('luoi-bai-music'); if(!luoi||!ds.length){_daTaiLuoiMusic=false;return;}
     try{localStorage.setItem('dw_luoi_pl_dw_music',JSON.stringify(ds));}catch(e){}
+    try{
+      if(ds.length>1&&typeof laChu==='function'&&laChu()&&!window._daDayPlaylistMay&&typeof khoiTaoFirebaseFirestore==='function'&&khoiTaoFirebaseFirestore()&&dwFirestoreDb){
+        window._daDayPlaylistMay=true;
+        dwFirestoreDb.collection('dw_art_store').doc('playlist_music_v4').set({items:ds,updatedAt:Date.now()},{merge:true}).catch(function(){window._daDayPlaylistMay=false;});
+      }
+    }catch(e){}
     luoi.innerHTML='';
     ds.forEach(function(it){
       var the=document.createElement('div'); the.style.cursor='pointer';
@@ -6788,20 +6794,28 @@ function taiLuoiBaiMusic(){
     });
   }
   try{var cu=JSON.parse(localStorage.getItem('dw_luoi_pl_dw_music')||'[]');if(cu.length)ve(cu);}catch(e){}
+  try{
+    if(typeof khoiTaoFirebaseFirestore==='function'&&khoiTaoFirebaseFirestore()&&dwFirestoreDb){
+      dwFirestoreDb.collection('dw_art_store').doc('playlist_music_v4').get().then(function(doc){
+        if(doc&&doc.exists){var d=doc.data()||{};if(Array.isArray(d.items)&&d.items.length)ve(d.items);}
+      }).catch(function(){});
+    }
+  }catch(e){}
   var feeds=[
     'https://www.youtube.com/feeds/videos.xml?playlist_id=PLYvDpWvVRU_4'
   ];
   var duong=[];
   feeds.forEach(function(feed){
+    duong.push('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed));
     duong.push('https://api.allorigins.win/raw?url='+encodeURIComponent(feed));
     duong.push('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed));
     duong.push('https://corsproxy.io/?url='+encodeURIComponent(feed));
   });
   function layMot(url){
     return new Promise(function(xong,hong){
-      var huy=new AbortController();setTimeout(function(){huy.abort();},6000);
+      var huy=new AbortController();setTimeout(function(){huy.abort();},12000);
       fetch(url,{signal:huy.signal}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(x){
-        if(x.trim().charAt(0)==='{'){try{x=JSON.parse(x).contents||x;}catch(e){}}
+        if(x.trim().charAt(0)==='{'){try{var _j=JSON.parse(x);if(Array.isArray(_j.items)&&_j.items.length){var _ds=[];_j.items.forEach(function(it){var m=(it.link||'').match(/[?&]v=([\w-]{6,})/);if(m&&(it.link||'').indexOf('/shorts/')===-1)_ds.push({vid:m[1],title:it.title||''});});if(_ds.length){xong(_ds);return;}}x=_j.contents||x;}catch(e){}}
         var doc=new DOMParser().parseFromString(x,'text/xml');var ds=[];
         doc.querySelectorAll('entry').forEach(function(e){
           var id=e.getElementsByTagName('yt:videoId')[0];
@@ -6814,12 +6828,41 @@ function taiLuoiBaiMusic(){
       }).catch(hong);
     });
   }
-  var conLai=duong.length,daVe=false;
-  duong.forEach(function(url){
-    layMot(url).then(function(ds){if(!daVe){daVe=true;ve(ds);}}).catch(function(){
-      if(--conLai===0&&!daVe)_daTaiLuoiMusic=false;
+  var apiDuong=[
+    'https://pipedapi.kavin.rocks/playlists/PLYvDpWvVRU_4',
+    'https://pipedapi.adminforge.de/playlists/PLYvDpWvVRU_4',
+    'https://inv.nadeko.net/api/v1/playlists/PLYvDpWvVRU_4',
+    'https://invidious.nerdvpn.de/api/v1/playlists/PLYvDpWvVRU_4'
+  ];
+  function layApi(url){
+    return new Promise(function(xong,hong){
+      var huy=new AbortController();setTimeout(function(){huy.abort();},12000);
+      fetch(url,{signal:huy.signal}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+        var ds=[];var arr=(j&&(j.relatedStreams||j.videos))||[];
+        arr.forEach(function(v){
+          var vid=v.videoId||'';var u=v.url||'';
+          if(!vid&&u){var m=u.match(/[?&]v=([\w-]{6,})/);if(m)vid=m[1];}
+          if(vid&&u.indexOf('/shorts/')===-1)ds.push({vid:vid,title:v.title||''});
+        });
+        if(ds.length)xong(ds);else hong(0);
+      }).catch(hong);
     });
-  });
+  }
+  var lanThu=0;
+  function chayLay(){
+    lanThu++;
+    var tatCa=duong.map(function(u){return layMot(u);}).concat(apiDuong.map(function(u){return layApi(u);}));
+    var conLai=tatCa.length,daVe=false;
+    tatCa.forEach(function(pr){
+      pr.then(function(ds){if(!daVe){daVe=true;ve(ds);}}).catch(function(){
+        if(--conLai===0&&!daVe){
+          if(lanThu<3)setTimeout(chayLay,3000);
+          else _daTaiLuoiMusic=false;
+        }
+      });
+    });
+  }
+  chayLay();
 }
 (function(){
   function dongMusic(){var m=document.getElementById('phan-music');if(m)m.style.display='none';document.body.classList.remove('dang-music');var khung=document.getElementById('khung-chuyen-tab');if(khung)khung.style.display='';var bm=document.getElementById('nut-music');if(bm){bm.classList.remove('tab-trang');bm.setAttribute('aria-pressed','false');}}
