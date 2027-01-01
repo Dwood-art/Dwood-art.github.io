@@ -782,7 +782,6 @@ body:not(.dang-music) #phan-home,body:not(.dang-music) #phan-shop{padding-bottom
     <input type="file" id="file-avatar-music" accept="image/*" style="display:none">
 <div class="music-hang-nut"><div class="khung-like"><button class="nut-follow" onclick="bamFollow()"><span>Like</span><span id="so-follow-music">+0</span></button></div><a class="music-nut-theodoi" href="https://www.youtube.com/@dw.a.r.t?sub_confirmation=1" target="_blank" rel="noopener">Quan tâm</a></div>
 <div class="music-khung"><iframe id="khung-youtube-music" title="DW music" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <p style="text-align:center;color:#888;font-size:12px;margin:12px 0 4px">Bấm ▶ để nghe · Chọn bài ở danh sách dưới đây</p>
     <div id="luoi-bai-music"></div>
   </div>
 </div>
@@ -1492,7 +1491,7 @@ function luuTenTuDo(){ /* Luu lon luu HET - nhan/slogan + PNG tam qua DUONG LINK
     setLS('mau_ten', mauTamTen);
     document.title = val.replace(/\n+/g,' ') + ' - Store';
   }
-  try{ _dangLuuMenuLon=false; }catch(e){} try{ luuLenChoChung(); }catch(e){} /* Dong bo nhanh that: xoa debounce cu roi day Firestore ngay, tranh day 2 lan */ try{ if(typeof _dwTimerLuuFirestore!=='undefined' && _dwTimerLuuFirestore) clearTimeout(_dwTimerLuuFirestore); }catch(e){} try{ if(typeof thucThiLuuLenFirestoreNgay==='function') thucThiLuuLenFirestoreNgay(); }catch(e){} try{ var _pngDaLuu=''; try{ _pngDaLuu=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){} if(_pngDaLuu) hienStickerNhan(_pngDaLuu); hienPngThuNho(_pngDaLuu); }catch(e){}
+  try{ _dangLuuMenuLon=false; }catch(e){} try{ luuLenChoChung(); }catch(e){} /* Dong bo nhanh that: xoa debounce cu roi day Firestore ngay, tranh day 2 lan */ try{ if(typeof _dwTimerLuuFirestore!=='undefined' && _dwTimerLuuFirestore) clearTimeout(_dwTimerLuuFirestore); }catch(e){} try{ if(typeof thucThiLuuLenFirestoreNgay==='function') thucThiLuuLenFirestoreNgay(); }catch(e){} try{ var _pngDaLuu=''; try{ _pngDaLuu=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){} if(_pngDaLuu){ try{ if(typeof boDanhDauDaXoa==='function') boDanhDauDaXoa('sticker_nhan'); }catch(e){} hienStickerNhan(_pngDaLuu); [700,2000,4500].forEach(function(ms){ setTimeout(function(){ try{ var _p2=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; if(_p2){ if(typeof boDanhDauDaXoa==='function') boDanhDauDaXoa('sticker_nhan'); hienStickerNhan(_p2); } }catch(e){} },ms); }); } hienPngThuNho(_pngDaLuu); }catch(e){}
   }
   try{
     if(typeof _stickerNhanFile!=='undefined' && _stickerNhanFile){
@@ -1504,7 +1503,7 @@ function luuTenTuDo(){ /* Luu lon luu HET - nhan/slogan + PNG tam qua DUONG LINK
           luuAnhSanPhamVaoBoNhoAo(_f, function(srcLuu){
             try{
               if(srcLuu==='__DAY__'){ try{ alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ rồi up lại.'); }catch(e){} }
-              else if(srcLuu && typeof setLS==='function') setLS('sticker_nhan', srcLuu);
+              else if(srcLuu && typeof setLS==='function'){ setLS('sticker_nhan', srcLuu); try{ if(typeof boDanhDauDaXoa==='function') boDanhDauDaXoa('sticker_nhan'); }catch(e){} }
             }catch(e){}
             try{ if(_cuSticker && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(_cuSticker) && _cuSticker!==srcLuu) xoaKhoiBoNhoAo(_cuSticker.slice(7)); }catch(e){}
             luuPhanConLaiTenTuDo();
@@ -6233,7 +6232,7 @@ function hienStickerNhan(src){ try{ if(document.body.classList.contains('dang-xe
   }catch(e){} }
 var _stickerNhanTam=null; var _stickerNhanFile=null; /* File PNG goc tren may chu, chi luu khi bam Luu lon - de dua ve duong link vstore nhu Gallery/SP Moi */ /* Khung thu nho PNG - nam ben trai nut Gan PNG, chi xem trong bang cai dat */
 function hienPngThuNho(val){ try{ var box=document.getElementById('khung-png-thu-nho'); var el=document.getElementById('png-thu-nho-noi-dung'); if(!box||!el) return; var v=(val!==undefined?val:(typeof _stickerNhanTam!=='undefined'&&_stickerNhanTam?_stickerNhanTam:'')); if(!v){ try{ v=getLS('sticker_nhan')||localStorage.getItem('dw_sticker_nhan_v4')||localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } if(v){ el.innerHTML=''; var im=document.createElement('img'); im.style.cssText='width:100%;height:100%;object-fit:contain;display:block'; el.appendChild(im); box.style.borderColor='#FFD700'; if(typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(v)){ try{ var _kThu=v.slice(7); if(typeof _cacheBlobUrlBoNhoAo!=='undefined' && _cacheBlobUrlBoNhoAo[_kThu]){ im.src=_cacheBlobUrlBoNhoAo[_kThu]; } else { im.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; if(typeof layUrlTuBoNhoAo==='function') layUrlTuBoNhoAo(v, function(u){ if(u) im.src=u; }); } }catch(e){ im.src=v; } } else { im.src=v; } } else { el.innerHTML='PNG'; box.style.borderColor='rgba(255,255,255,0.35)'; } }catch(e){} }
-function xemTruocStickerNhan(e){ try{ var _input=e.target; var file=_input&&_input.files&&_input.files[0]; if(!file) return; function tuChoiPng(msg){ try{ _stickerNhanTam=null; _stickerNhanFile=null; }catch(err){} try{ var _el=document.getElementById('png-thu-nho-noi-dung'); if(_el) _el.textContent=msg||'Chỉ nhận PNG thật'; }catch(err){} try{ if(_input) _input.value=''; }catch(err){} } var phien=++_phienStickerNhan; function sauKhiKiemChuKyLaPng(){ try{ if(phien!==_phienStickerNhan) return; _stickerNhanFile=file; try{ var _uNhanh=''; try{ _uNhanh=URL.createObjectURL(file); }catch(e){} _stickerNhanTam=_uNhanh||''; try{ hienPngThuNho(_uNhanh); }catch(err2){} try{ hienStickerNhan(_uNhanh); }catch(err3){} try{ window._pngDangChinh=true; document.body.classList.remove('dang-xem-anh-phong-to'); var _wGan=document.getElementById('sticker-nhan-wrap'); if(_wGan){ if(_wGan.parentNode!==document.body) document.body.appendChild(_wGan); _wGan.dataset.anKhiMoAnh=''; _wGan.style.setProperty('display','block','important'); _wGan.style.setProperty('visibility','visible','important'); _wGan.style.setProperty('pointer-events','auto','important'); _wGan.style.position='fixed'; _wGan.style.zIndex='2147483647'; _wGan.style.left=Math.round(window.innerWidth/2-40)+'px'; _wGan.style.top='90px'; _wGan.style.width='80px'; _wGan.style.height='80px'; var _imGan=document.getElementById('sticker-nhan-img'); if(_imGan){ _imGan.src=_uNhanh; _imGan.style.setProperty('display','block','important'); } } }catch(err5){} /* GAN MOT PHAT LA LUU LUON nhu file cu: dua PNG vao bo nho ao + ghi sticker_nhan + dong bo dam may ngay, hien ra ngoai cho chinh size, nut Luu lon chi chot lai ten/slogan/size */ try{ if(typeof luuAnhSanPhamVaoBoNhoAo==='function'){ var _cuGan=''; try{ _cuGan=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){} luuAnhSanPhamVaoBoNhoAo(file, function(srcLuu){ try{ if(phien!==_phienStickerNhan) return; if(srcLuu==='__DAY__'){ try{ alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ rồi up lại.'); }catch(e){} return; } if(srcLuu && typeof setLS==='function'){ setLS('sticker_nhan', srcLuu); _stickerNhanFile=null; _stickerNhanTam=null; try{ if(_cuGan && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(_cuGan) && _cuGan!==srcLuu) xoaKhoiBoNhoAo(_cuGan.slice(7)); }catch(e){} try{ hienStickerNhan(srcLuu); }catch(e){} try{ hienPngThuNho(srcLuu); }catch(e){} try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} } }catch(e){} }, 'sticker_nhan'); } }catch(err4){} }catch(err){} }catch(err){} } try{ var _dau=file.slice(0,8); if(_dau && typeof _dau.arrayBuffer==='function'){ _dau.arrayBuffer().then(function(buf){ try{ var u=new Uint8Array(buf); var laPngThat=(u.length>=8 && u[0]===0x89 && u[1]===0x50 && u[2]===0x4E && u[3]===0x47 && u[4]===0x0D && u[5]===0x0A && u[6]===0x1A && u[7]===0x0A); if(!laPngThat){ tuChoiPng('Chỉ nhận PNG thật'); return; } sauKhiKiemChuKyLaPng(); }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }).catch(function(){ tuChoiPng('Chỉ nhận PNG thật'); }); } else { var _rd2=new FileReader(); _rd2.onload=function(){ try{ var buf2=_rd2.result; var u2=new Uint8Array(buf2); var laPng2=(u2.length>=8 && u2[0]===0x89 && u2[1]===0x50 && u2[2]===0x4E && u2[3]===0x47 && u2[4]===0x0D && u2[5]===0x0A && u2[6]===0x1A && u2[7]===0x0A); if(!laPng2){ tuChoiPng('Chỉ nhận PNG thật'); return; } sauKhiKiemChuKyLaPng(); }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }; _rd2.onerror=function(){ tuChoiPng('Chỉ nhận PNG thật'); }; _rd2.readAsArrayBuffer(_dau); } }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }catch(err){} } function huyXemTruocStickerNhan(){ try{ if(!_stickerNhanTam && !_stickerNhanFile) return; _stickerNhanTam=null; try{ _stickerNhanFile=null; }catch(e){} try{ hienPngThuNho(); }catch(e){} try{ var f0=document.getElementById('file-sticker-nhan'); if(f0) f0.value=''; }catch(e){} var daLuu=''; try{ daLuu=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} if(!daLuu){ try{ var daXoa=false; try{ if(typeof layDanhSachDaXoa==='function') daXoa=layDanhSachDaXoa().indexOf('sticker_nhan')!==-1; }catch(e){} if(!daXoa) daLuu=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } hienStickerNhan(daLuu||''); }catch(e){} }
+function xemTruocStickerNhan(e){ try{ var _input=e.target; var file=_input&&_input.files&&_input.files[0]; if(!file) return; function tuChoiPng(msg){ try{ _stickerNhanTam=null; _stickerNhanFile=null; }catch(err){} try{ var _el=document.getElementById('png-thu-nho-noi-dung'); if(_el) _el.textContent=msg||'Chỉ nhận PNG thật'; }catch(err){} try{ if(_input) _input.value=''; }catch(err){} } var phien=++_phienStickerNhan; function sauKhiKiemChuKyLaPng(){ try{ if(phien!==_phienStickerNhan) return; _stickerNhanFile=file; try{ var _uNhanh=''; try{ _uNhanh=URL.createObjectURL(file); }catch(e){} _stickerNhanTam=_uNhanh||''; try{ hienPngThuNho(_uNhanh); }catch(err2){} try{ hienStickerNhan(_uNhanh); }catch(err3){} try{ window._pngDangChinh=true; document.body.classList.remove('dang-xem-anh-phong-to'); var _wGan=document.getElementById('sticker-nhan-wrap'); if(_wGan){ if(_wGan.parentNode!==document.body) document.body.appendChild(_wGan); _wGan.dataset.anKhiMoAnh=''; _wGan.style.setProperty('display','block','important'); _wGan.style.setProperty('visibility','visible','important'); _wGan.style.setProperty('pointer-events','auto','important'); _wGan.style.position='fixed'; _wGan.style.zIndex='2147483647'; _wGan.style.left=Math.round(window.innerWidth/2-40)+'px'; _wGan.style.top='90px'; _wGan.style.width='80px'; _wGan.style.height='80px'; var _imGan=document.getElementById('sticker-nhan-img'); if(_imGan){ _imGan.src=_uNhanh; _imGan.style.setProperty('display','block','important'); } } }catch(err5){} /* GAN MOT PHAT LA LUU LUON nhu file cu: dua PNG vao bo nho ao + ghi sticker_nhan + dong bo dam may ngay, hien ra ngoai cho chinh size, nut Luu lon chi chot lai ten/slogan/size */ try{ if(typeof luuAnhSanPhamVaoBoNhoAo==='function'){ var _cuGan=''; try{ _cuGan=(typeof getLS==='function'?getLS('sticker_nhan'):'')||''; }catch(e){} luuAnhSanPhamVaoBoNhoAo(file, function(srcLuu){ try{ if(phien!==_phienStickerNhan) return; if(srcLuu==='__DAY__'){ try{ alert('Bộ nhớ ảo đã đầy 6.00 GB! Hãy xóa bớt ảnh cũ rồi up lại.'); }catch(e){} return; } if(srcLuu && typeof setLS==='function'){ setLS('sticker_nhan', srcLuu); try{ if(typeof boDanhDauDaXoa==='function') boDanhDauDaXoa('sticker_nhan'); }catch(e){} _stickerNhanFile=null; _stickerNhanTam=null; try{ if(_cuGan && typeof laKeyBoNhoAo==='function' && laKeyBoNhoAo(_cuGan) && _cuGan!==srcLuu) xoaKhoiBoNhoAo(_cuGan.slice(7)); }catch(e){} try{ hienStickerNhan(srcLuu); }catch(e){} try{ hienPngThuNho(srcLuu); }catch(e){} try{ if(typeof luuLenChoChung==='function') luuLenChoChung(); }catch(e){} try{ if(typeof dayNhanhNhuTheSp==='function') dayNhanhNhuTheSp(); }catch(e){} } }catch(e){} }, 'sticker_nhan'); } }catch(err4){} }catch(err){} }catch(err){} } try{ var _dau=file.slice(0,8); if(_dau && typeof _dau.arrayBuffer==='function'){ _dau.arrayBuffer().then(function(buf){ try{ var u=new Uint8Array(buf); var laPngThat=(u.length>=8 && u[0]===0x89 && u[1]===0x50 && u[2]===0x4E && u[3]===0x47 && u[4]===0x0D && u[5]===0x0A && u[6]===0x1A && u[7]===0x0A); if(!laPngThat){ tuChoiPng('Chỉ nhận PNG thật'); return; } sauKhiKiemChuKyLaPng(); }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }).catch(function(){ tuChoiPng('Chỉ nhận PNG thật'); }); } else { var _rd2=new FileReader(); _rd2.onload=function(){ try{ var buf2=_rd2.result; var u2=new Uint8Array(buf2); var laPng2=(u2.length>=8 && u2[0]===0x89 && u2[1]===0x50 && u2[2]===0x4E && u2[3]===0x47 && u2[4]===0x0D && u2[5]===0x0A && u2[6]===0x1A && u2[7]===0x0A); if(!laPng2){ tuChoiPng('Chỉ nhận PNG thật'); return; } sauKhiKiemChuKyLaPng(); }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }; _rd2.onerror=function(){ tuChoiPng('Chỉ nhận PNG thật'); }; _rd2.readAsArrayBuffer(_dau); } }catch(err){ tuChoiPng('Chỉ nhận PNG thật'); } }catch(err){} } function huyXemTruocStickerNhan(){ try{ if(!_stickerNhanTam && !_stickerNhanFile) return; _stickerNhanTam=null; try{ _stickerNhanFile=null; }catch(e){} try{ hienPngThuNho(); }catch(e){} try{ var f0=document.getElementById('file-sticker-nhan'); if(f0) f0.value=''; }catch(e){} var daLuu=''; try{ daLuu=localStorage.getItem('dw_sticker_nhan_v4')||''; }catch(e){} if(!daLuu){ try{ var daXoa=false; try{ if(typeof layDanhSachDaXoa==='function') daXoa=layDanhSachDaXoa().indexOf('sticker_nhan')!==-1; }catch(e){} if(!daXoa) daLuu=localStorage.getItem('dw_sticker_nhan')||''; }catch(e){} } hienStickerNhan(daLuu||''); }catch(e){} }
 var ANH_NHAN_DIEN_EP_VERSION="2026-12-12-nhan-dien-1";
 var _phienAnhNhanDien=0;
 function layAnhNhanDienChiaSe(){ try{ return getLS('anh_nhan_dien_chia_se')||''; }catch(e){ return ''; } }
@@ -6797,27 +6796,30 @@ function taiLuoiBaiMusic(){
     duong.push('https://api.allorigins.win/raw?url='+encodeURIComponent(feed));
     duong.push('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed));
     duong.push('https://corsproxy.io/?url='+encodeURIComponent(feed));
-    duong.push('https://api.allorigins.win/get?url='+encodeURIComponent(feed));
-    duong.push('https://api.cors.lol/?url='+encodeURIComponent(feed));
-    duong.push('https://corsproxy.org/?'+encodeURIComponent(feed));
   });
-  function thu(n){
-    if(n>=duong.length){_daTaiLuoiMusic=false;return;}
-    fetch(duong[n]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(x){
-      if(x.trim().charAt(0)==='{'){try{x=JSON.parse(x).contents||x;}catch(e){}}
-      var doc=new DOMParser().parseFromString(x,'text/xml');
-      var ds=[];
-      doc.querySelectorAll('entry').forEach(function(e){
-        var id=e.getElementsByTagName('yt:videoId')[0];
-        var t=e.getElementsByTagName('title')[0];
-        var lk=e.getElementsByTagName('link')[0];
-        var href=lk?lk.getAttribute('href')||'':'';
-        if(id&&href.indexOf('/shorts/')===-1)ds.push({vid:id.textContent.trim(),title:t?t.textContent:''});
-      });
-      if(ds.length)ve(ds);else thu(n+1);
-    }).catch(function(){thu(n+1);});
+  function layMot(url){
+    return new Promise(function(xong,hong){
+      var huy=new AbortController();setTimeout(function(){huy.abort();},6000);
+      fetch(url,{signal:huy.signal}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(x){
+        if(x.trim().charAt(0)==='{'){try{x=JSON.parse(x).contents||x;}catch(e){}}
+        var doc=new DOMParser().parseFromString(x,'text/xml');var ds=[];
+        doc.querySelectorAll('entry').forEach(function(e){
+          var id=e.getElementsByTagName('yt:videoId')[0];
+          var t=e.getElementsByTagName('title')[0];
+          var lk=e.getElementsByTagName('link')[0];
+          var href=lk?lk.getAttribute('href')||'':'';
+          if(id&&href.indexOf('/shorts/')===-1)ds.push({vid:id.textContent.trim(),title:t?t.textContent:''});
+        });
+        if(ds.length)xong(ds);else hong(0);
+      }).catch(hong);
+    });
   }
-  thu(0);
+  var conLai=duong.length,daVe=false;
+  duong.forEach(function(url){
+    layMot(url).then(function(ds){if(!daVe){daVe=true;ve(ds);}}).catch(function(){
+      if(--conLai===0&&!daVe)_daTaiLuoiMusic=false;
+    });
+  });
 }
 (function(){
   function dongMusic(){var m=document.getElementById('phan-music');if(m)m.style.display='none';document.body.classList.remove('dang-music');var khung=document.getElementById('khung-chuyen-tab');if(khung)khung.style.display='';var bm=document.getElementById('nut-music');if(bm){bm.classList.remove('tab-trang');bm.setAttribute('aria-pressed','false');}}
