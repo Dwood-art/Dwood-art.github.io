@@ -940,6 +940,7 @@ body:not(.dang-music) #phan-music .music-khung.thu-nho{width:1px!important;heigh
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 var K='v4';
 var APP_VERSION='2026.12.18.v127-khong-bo-dem';
@@ -1208,8 +1209,7 @@ function bamNutAdminAn(e){
   hienHopHoi('Nhập mật khẩu Admin:','',function(v){
     if(v===null)return;
     if((v||'').trim()===mk){
-      kichHoatAdminTrucTiep();
-      moMenuAdminAn(e);
+      dangNhapGoogleChu(e);
     }else{
       hienHopHoi('Sai mật khẩu!','',function(){});
     }
@@ -6987,6 +6987,60 @@ doi();
     }catch(e){ return Promise.resolve(0); }
   };
   setTimeout(function(){ window.quetRacDamMay(false); },20000);
+})();
+</script>
+
+<script>
+(function(){
+ var GMAIL_CHU='dacula.art@gmail.com';
+ function layAuth(){
+   if(typeof firebase==='undefined'||!firebase.auth)return null;
+   try{
+     if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+     return firebase.auth();
+   }catch(e){return null;}
+ }
+ window.dangNhapGoogleChu=function(e){
+   var auth=layAuth();
+   if(!auth){kichHoatAdminTrucTiep();moMenuAdminAn(e);return;}
+   var u=auth.currentUser;
+   if(u&&(u.email||'').toLowerCase()===GMAIL_CHU){
+     try{_origSetLS('admin_gmail',u.email);}catch(x){}
+     kichHoatAdminTrucTiep();moMenuAdminAn(e);return;
+   }
+   var provider=new firebase.auth.GoogleAuthProvider();
+   provider.setCustomParameters({login_hint:GMAIL_CHU});
+   auth.signInWithPopup(provider).then(function(res){
+     var email=((res.user&&res.user.email)||'').toLowerCase();
+     if(email===GMAIL_CHU){
+       try{_origSetLS('admin_gmail',res.user.email);}catch(x){}
+       kichHoatAdminTrucTiep();moMenuAdminAn(e);
+     }else{
+       auth.signOut();
+       hienHopHoi('Gmail này không phải chủ shop!','',function(){});
+     }
+   }).catch(function(err){
+     if(err&&(err.code==='auth/popup-blocked'||err.code==='auth/popup-closed-by-user'||err.code==='auth/cancelled-popup-request')){
+       try{sessionStorage.setItem('dw_cho_dang_nhap_google','1');}catch(x){}
+       auth.signInWithRedirect(provider);
+     }else{
+       hienHopHoi('Đăng nhập Google lỗi: '+((err&&err.code)||err),'',function(){});
+     }
+   });
+ };
+ function kiemTraSauRedirect(){
+   var auth=layAuth(); if(!auth)return;
+   auth.getRedirectResult().then(function(res){
+     var cho=false; try{cho=sessionStorage.getItem('dw_cho_dang_nhap_google')==='1';sessionStorage.removeItem('dw_cho_dang_nhap_google');}catch(x){}
+     var u=(res&&res.user)||auth.currentUser;
+     if(cho&&u&&(u.email||'').toLowerCase()===GMAIL_CHU){
+       try{_origSetLS('admin_gmail',u.email);}catch(x){}
+       kichHoatAdminTrucTiep();
+     }
+   }).catch(function(){});
+ }
+ if(document.readyState==='complete')setTimeout(kiemTraSauRedirect,800);
+ else window.addEventListener('load',function(){setTimeout(kiemTraSauRedirect,800);});
 })();
 </script>
 </body>
